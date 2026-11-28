@@ -14,12 +14,20 @@ does not restate them — it runs them in order and stops at the first that fail
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 
+*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`origin/dev` unless the project set another). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
+
 ## Step 0 — Where you are
 
-`git branch --show-current`. On `dev`, `qa`, `uat` or `main` (or a detached HEAD),
+`git branch --show-current`. On a protected branch (`python devtools/book.py config --json protected_branches`) or a
+detached HEAD,
 **stop**: a pull request opens from a work branch only. `git status --porcelain`
 must print nothing — uncommitted work is not what was reviewed; send the person to
 `/book:commit`.
+
+**The Git host.** `git remote get-url origin`: **`book pr` works with Bitbucket only** (`bitbucket.org`), whatever packs the Book installed. On any other host, Steps 1–3 still run — the verdict, the local CI and
+the description — and the result is the draft: say in one line that the person opens the pull request on
+that host themselves, and that nothing there checks the READY verdict or the Local CI section for them.
+Answering review comments needs Bitbucket too.
 
 ## Step 1 — A READY verdict for HEAD
 
@@ -88,7 +96,7 @@ results with the skip count, hand checks, open D/Q ids; then notes for FE/QA, "n
   anything shaped like a key (`[A-Z][A-Z0-9]+-\d+` — `UTF-8` counts too); leave it out
   otherwise. Read the issue with `book jira <key>`; link it, do not copy it.
 - **Effort:** the start of the work comes from the person, or the first commit's date
-  (`git log origin/dev..HEAD --reverse --format=%ad | head -1`) if they confirm it;
+  (`git log <base_ref>..HEAD --reverse --format=%ad | head -1`) if they confirm it;
   the rounds are the `/book:self-review` runs it took to reach READY.
 - **Title:** imperative, and a Jira key right after the type when there is one
   (CLAUDE.md, *Git*).
@@ -105,8 +113,8 @@ git push -u origin <branch>
 python devtools/book.py pr open --title "<title>" --body-file <draft path>
 ```
 
-The PR opens in the person's name into `dev` — never `--destination qa`, `uat` or
-`main`. A refusal names what is missing (no push, no READY or Local CI PASS for HEAD,
+The PR opens in the person's name into the base branch — never `--destination` another
+protected branch. A refusal names what is missing (no push, no READY or Local CI PASS for HEAD,
 a description section): fix that and run it again; never work around it. A guard
 refusal: report it and stop.
 

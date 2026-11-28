@@ -4,8 +4,7 @@ description: >
   Use before trusting an FSD section, chasing a question or releasing, or when asked whether the
   client's documents are current (the FSD and its comments, QA artifacts, Q&A, the release plan:
   requirements/read-me.txt). `all` checks every live source and leads with UP TO DATE, STALE or COULD
-  NOT VERIFY. Not for carrying a change through the Book (book:sync-sources). Formerly
-  /requirements-check.
+  NOT VERIFY. Not for carrying a change through the Book (book:sync-sources).
 ---
 
 > **One source or all of them.** Named sources (or the ones a question is about): the
@@ -167,10 +166,11 @@ the first write.
 **At most one capture per source per week** (Monday to Sunday) — the *Cadence* in
 `requirements/read-me.txt`. Before capturing, run
 `git fetch origin`, then `requirements status` again: its `capture:` field says whether this
-week's capture is taken — on `origin/dev`, this branch, or an unmerged `origin/chore/docs-*`
+week's capture is taken — on `<base_ref>`, this branch, or an unmerged `origin/chore/docs-*`
 branch (an open capture counts too). Only snapshot files count — a saved
 `comment-threads - <date>.md` is a record, not the week's capture. If the fetch fails, stop:
-a stale `origin/dev` cannot answer this. `check-protected-paths.py` fails a second capture of
+a stale `<base_ref>` cannot answer this.
+*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`origin/dev` unless the project set another). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.* `check-protected-paths.py` fails a second capture of
 a source in one week, so a capture this field says is taken will not merge.
 
 - **None this week, and this is the weekly sweep** (`all`), or the person asked to take

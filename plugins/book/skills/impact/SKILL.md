@@ -4,8 +4,7 @@ description: >
   Use when asked what a change reaches — "what does this branch touch", "what does this FSD change land
   on". Lists the modules, requirement ids, tests to run, FE guides, plans and generated docs to update,
   and the risk tier. Changes no code. Not for a review (book:self-review) or an audit (book:fact-check).
-  Formerly /change-impact.
-allowed-tools: Read, Grep, Glob, Bash(python3 devtools/book.py impact*), Bash(python devtools/book.py impact*), Bash(git diff*), Bash(git log*), Bash(git status*), Bash(sh devtools/checks/ci-local.sh*)
+allowed-tools: Read, Grep, Glob, Bash(python3 devtools/book.py impact*), Bash(python devtools/book.py impact*), Bash(git diff*), Bash(git log*), Bash(git status*), Bash(git grep*), Bash(python devtools/book.py config*), Bash(python3 devtools/book.py config*), Bash(sh devtools/checks/ci-local.sh*)
 ---
 
 # Impact analyzer
@@ -15,23 +14,29 @@ Answers one question: **what does this change reach?** The deterministic part is
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 
+*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`origin/dev` unless the project set another). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
+
 ## Input — one of
 
-- **The current branch** (default): everything that differs from `origin/dev`,
+- **The current branch** (default): everything that differs from `<base_ref>`,
   committed or not.
 - **Paths** the change will touch, before any code exists.
 - **An FSD section** (for an FSD revision or a curveball): `python3 devtools/book.py impact
-  --block "<section name or page>"` prints only that section's block of
-  `docs/Audit/spec-traceability.md` (written by `/book:fact-check`; never read the whole file). Take the
-  code paths its rows cite, and analyse those paths. A section with no rows is unbuilt —
-  say so, and name the plan that would own it from `docs/project.md`.
+  --block "<section name or page>"` prints only that section's rows of the requirements record (written
+  by `/book:fact-check`; never read the whole record): the register, `docs/requirements/`, in a Book from
+  1.6, else `docs/Audit/spec-traceability.md`. **A 1.6 Book whose `book impact --block` still answers from
+  `docs/Audit/spec-traceability.md`** (a Book before the fix for Book D106) reads a retired stub, and its
+  "no block names" is no answer: search the register yourself, `git grep -n -i "<section name>" --
+  docs/requirements/`. Take the code paths and tests its rows and plan tasks lead to, and analyse those.
+  A section with no rows is unbuilt — say so, and name the plan that would own it from `docs/project.md`.
 
 ## Steps
 
 1. **Run the map.** `python3 devtools/book.py impact [paths…]`. It gives
    the modules (from `factory.toml`), each module's integration-test filter, FE guide
    and plan, the cross-cutting paths no module owns, the requirement ids the
-   traceability matrix ties to the changed files, and the generated docs to regenerate.
+   requirements record ties to the changed files, and the generated docs to regenerate. In a 1.6 Book
+   that prints none, the ids are the module's rows in `docs/requirements/<module>.md`.
 2. **Add what the map cannot see** — each only if the change reaches it:
    - **Callers in other modules.** A delete guard, a lookup, a shared handler another
      module calls into: a grep for the type name under `src/`. Each caller's module joins the list — its tests run too

@@ -1,11 +1,12 @@
 ---
 name: fact-check
-allowed-tools: Read, Grep, Glob, Edit(docs/Audit/**), Write(docs/Audit/**), Bash(git log*), Bash(git show*), Bash(git diff*), Bash(git grep*), Bash(git ls-files*), Bash(git rev-parse*), Bash(git fetch*), Bash(pdftotext *), Bash(ls *), Bash(python3 devtools/book.py fsd-page*), Bash(python devtools/book.py fsd-page*), Bash(diff *)
+allowed-tools: Read, Grep, Glob, Edit(docs/Audit/**), Write(docs/Audit/**), Edit(docs/requirements/**), Write(docs/requirements/**), Bash(git log*), Bash(git show*), Bash(git diff*), Bash(git grep*), Bash(git ls-files*), Bash(git rev-parse*), Bash(git fetch*), Bash(python devtools/book.py config*), Bash(python3 devtools/book.py config*), Bash(pdftotext *), Bash(ls *), Bash(python3 devtools/book.py fsd-page*), Bash(python devtools/book.py fsd-page*), Bash(diff *), Bash(python devtools/checks/check-book.py*), Bash(python3 devtools/checks/check-book.py*)
 description: >
   Use when asked whether the code matches the FSD, whether a plan captured everything it requires, or to
-  build the traceability matrix under docs/Audit/ — before a release, after a module is Built. One
-  module or the whole project. Not for a branch review (book:self-review) or docs against code
-  (book:check-docs). Formerly /fsd-audit.
+  build the requirements record (the register in a 1.6 Book) — before a release, after a module is Built, or
+  `before-build`, to list the test each requirement owes. Not for a branch review (book:self-review) or
+  docs against code (book:check-docs).
+argument-hint: "[module | all | before-build <module>]"
 ---
 
 You are auditing whether **the FSD, the plan and the code say the same thing**,
@@ -15,7 +16,22 @@ code review: quality, performance, style and security are someone else's
 skill unless they change what the FSD asked for.
 
 **The FSD is immutable here. It wins every conflict, and this skill never edits
-it.** Everything this skill writes goes under **`docs/Audit/`** and nowhere else.
+it.** Everything this skill writes goes under **`docs/Audit/`** and, in a Book from 1.6,
+the requirements register **`docs/requirements/`** — nowhere else.
+
+## Which record: the register or the old matrix
+
+| The Book | The requirement rows go in | Report and findings |
+|---|---|---|
+| **From 1.6** — `docs/requirements/` exists | **The requirements register**: `docs/requirements/<module>.md`, one per module, the table `\| Id \| FSD \| Requirement \| Plan task \| Tests \| Status \| Verified at \| Note \|` and an *Untraced behaviour* table `\| Id \| Code \| What it does \| Status \| Note \|`; long evidence in `docs/requirements/evidence/<module>.md`. The rules: `.claude/book/docs.md`, *Requirements register* | `docs/Audit/spec-compliance-audit.md`, `docs/Audit/spec-audit-findings.md` |
+| **Before 1.6** — no register | The matrix, `docs/Audit/spec-traceability.md` ([templates](references/audit-templates.md)) | the same two files |
+
+In a 1.6 Book `docs/Audit/spec-traceability.md` is a retired one-line stub: **never write rows to it**. A
+1.6 Book whose matrix still holds rows and has no register is converted first (`/book:upgrade`, `book
+requirements import`): say so and stop. In the register, new ids take `[requirements] id_prefix`
+(`python devtools/book.py config requirements.id_prefix`); an id already there — a converted `PLN-…` one
+too — is kept. *FSD* is the section and the versions (`§2.7.1 · V11–V15`); *Verified at* is `<commit>
+<date>`; `python devtools/checks/check-book.py` holds the shape and the statuses.
 
 **Evidence or UNVERIFIED.** Never "implemented", "covered" or "compliant" from a
 related feature existing, a plan saying so, or a comment claiming it.
@@ -40,17 +56,19 @@ otherwise readable section is `UNVERIFIED` with the reason.
 | **Answered questions** | `docs/open-questions.md` — a dated BA answer outranks any plan text written before it | *Resolved* holds one line per answered question, by topic — the rule in force; the full record is `docs/archive/questions-resolved.md`. `project.md` Part 3 (latest) and `docs/archive/requirements-history.md` (earlier) for what moved between FSD revisions |
 | **Code** | `src/…/Domain/Features/`, `Application/Features/<Feature>/` (commands, queries, validators, `<Feature>Errors`), `Application/Abstractions/`, `API/Endpoints/`, `Persistence/` (configurations, repositories, migrations) | Trace the path: endpoint → handler → domain → repository → schema |
 | **Tests** | `tests/UnitTests` (domain rules), `ArchitectureTests` (guardrails), `IntegrationTests` (real database) | Test names are sentences; a test is evidence only if it exercises the behaviour named in the requirement |
-| **Existing audit** | `docs/Audit/` — the three files below, if present | Update, never recreate |
+| **Existing record** | The register (`docs/requirements/`) or, before 1.6, the matrix; and `docs/Audit/`'s report and findings | Update, never recreate |
 | **Adjacent owners** | `docs/defects.md`, `docs/qa-artifact-test-suite.md`, `docs/api/fe-api-coverage.md`, `docs/open-questions.md` | **Reference by id; never restate or re-log** |
 
 **Where the writes go.** A standalone audit is a general refresh
 (docs/CLAUDE.md, *Which branch a doc change goes on*) — check the branch before the first write.
 
-**Audit a commit, not a working tree.** Record it as `origin/dev@<sha>`
-(`git rev-parse --short origin/dev`) unless told to audit another branch, and
+**Audit a commit, not a working tree.** Record it as `<base_ref>@<sha>`
+(`git rev-parse --short <base_ref>`) unless told to audit another branch, and
 if the checkout you are reading from is on a different branch, say so and
 confirm it holds the same commit. A local checkout on someone else's feature
-branch is not `dev`.
+branch is not the base branch.
+
+*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`origin/dev` unless the project set another). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
 
 ---
 
@@ -89,6 +107,33 @@ own search, a list that opts out of paging).
 **FE-only requirements** (navigation, toasts, frozen columns, blank-state
 headings) are `NOT_APPLICABLE` **with the reason stated** — and the backend's
 half, if any (the data the screen needs), still gets its own row.
+
+## Before build: the tests a module owes
+
+`/book:fact-check before-build <module>` runs on a **planned, not yet built** module, so its tests are
+written before its code (`.claude/book/tests.md`: each acceptance criterion has a test tagged with it, and
+the error cases the requirement names are criteria too). It is the same matrix, started early — one list of
+requirements, not a second one in the plan.
+
+1. **Pass 1 only (FSD → Plan)**, on the module's sections, with the extraction and IDs below. Passes 2 and 3
+   have no code to read yet.
+2. **One row per requirement**, `NOT_BUILT` in the register (`MISSING`, `Code evidence` `—`, in the old
+   matrix), and in *Tests* (*Test evidence*) the test it owes, prefixed `planned:` — a name in the project's test style that states the behaviour, and the
+   cases: the success path; each validation and its FSD message word for word; each limit and default; the
+   role allowed and the one refused (authorization §2); a second tenant, account or user that must not see
+   or change it, where the data is scoped; a fixed query count for a list. One test may cover several
+   rows; a row the backend cannot test is `NOT_BACKEND` (`NOT_APPLICABLE`) with its reason.
+3. **Nobody reads them as gaps.** In the register `NOT_BUILT` already says so. In the old matrix the
+   block header says `before build`, the FSD revision and the plan's date.
+4. **The plan's Tasks cite the ids** — each `BE` task names the requirement ids it delivers — so
+   `/book:self-review` and the after-build audit check the same list. The plan does not copy the rows.
+5. **Where:** on the feature's own branch, with its plan (docs/CLAUDE.md, *Which branch a doc change goes
+   on*). A requirement pass 1 finds the plan missing or reinterpreting is a finding, as always; a gap in
+   the FSD is a question for `open-questions.md`.
+
+After the build, the normal audit re-checks these rows: a `planned:` test that now exists and passes makes
+the row `VERIFIED`, with the test's real name in *Tests*; one never written leaves it `BUILT` (`PARTIAL`
+with `Test: none`).
 
 ---
 
@@ -147,6 +192,20 @@ Say which two disagreed; never quietly pick.
 | `UNVERIFIED` | Could not be determined from what is available | say what would settle it |
 | `NOT_APPLICABLE` | Not this repository's to implement | the reason |
 
+**In the register** these judgements are written with its own statuses:
+
+| The audit found | Register | Old matrix |
+|---|---|---|
+| In code, and a test proves it | `VERIFIED` — *Tests* names the test, *Verified at* the commit and date | `VERIFIED` |
+| In code, all or part, with no proving test | `BUILT` — the Note says what is missing | `PARTIAL` |
+| Not built, no deferral | `NOT_BUILT` | `MISSING` |
+| Code does something different | `CONTRADICTED` — the Note names its defect (`/book:raise` it first) | `CONTRADICTED` |
+| Behaviour no requirement asks for | a row in *Untraced behaviour*, `UNTRACED` (`ACCEPTED` with the decision) | `UNTRACED` |
+| Not this repository's | `NOT_BACKEND` — the reason in the Note | `NOT_APPLICABLE` |
+| Deferred by a decision | `DEFERRED` — the release or reason in the Note | a *Deliberately not built* entry |
+| The FSD changed since *Verified at* | `REVERIFY`, until re-checked | — |
+| Could not be determined | the status stays as it was; the Note says *not verified at `<commit>`: `<why>`*, and the report lists it | `UNVERIFIED` |
+
 **Code existing is not `VERIFIED`.** An endpoint, a DTO field or a validator
 rule with no test naming the behaviour is `PARTIAL` with `Test: none`.
 
@@ -157,11 +216,12 @@ first action on it is a test that observes it.
 
 ---
 
-## Outputs — `docs/Audit/`, and only there
+## Outputs — the register and `docs/Audit/`, and only there
 
-Three files, templates in [`references/audit-templates.md`](references/audit-templates.md):
+Templates in [`references/audit-templates.md`](references/audit-templates.md):
 
-- **`spec-traceability.md`** — the matrix, one row per ID.
+- **The rows:** the register, `docs/requirements/<module>.md` (a 1.6 Book), or `spec-traceability.md`, the
+  matrix, one row per ID (before 1.6).
 - **`spec-compliance-audit.md`** — the report: date, FSD version, plan dates,
   commit audited, scope, then findings by pass. **No score, rating or
   percentage** — a number hides the row that failed.
@@ -169,7 +229,9 @@ Three files, templates in [`references/audit-templates.md`](references/audit-tem
   with its own lifecycle (`Open` → `Resolved <date>` / `Superseded`).
 
 **Updating an existing audit:** keep the IDs, keep history, flip statuses
-with a date, mark resolved findings resolved. Nothing obsolete stays presented
+with a date, mark resolved findings resolved. In the register a row says what is true now — its status,
+*Verified at* and Note — and the change that moved it is in the commit, not the row (the register's
+rules). Nothing obsolete stays presented
 as current; nothing current is deleted to make room.
 
 **Boundaries.** A defect already in `docs/defects.md` is cited as `D<nn>`,
@@ -189,7 +251,8 @@ reinterpreted?), Plan → Code (all built? what is missing?), Code → FSD
 (conforming? what is untraced?), Tests (which requirements have no meaningful
 test evidence?), and the counts per status. **Never write "fully compliant"
 while any material row is `MISSING`, `CONTRADICTED`, `UNTRACED` or
-`UNVERIFIED`.**
+`UNVERIFIED`** — in the register, `NOT_BUILT`, `BUILT`, `CONTRADICTED`, `UNTRACED`, `REVERIFY`, or not
+verified. Then `python devtools/checks/check-book.py`, which fails a register row out of shape.
 
 ---
 
@@ -205,16 +268,18 @@ while any material row is `MISSING`, `CONTRADICTED`, `UNTRACED` or
 | "A related feature covers it" | Which requirement, which line, which test? |
 | "FE-only" with no reason | `NOT_APPLICABLE` carries its reason or it is `UNVERIFIED` |
 | "Close enough" | `CONTRADICTED` beats close enough. `MISSING` beats implied |
-| "I'll audit the checkout I'm on" | Name the commit of `dev` |
+| "I'll audit the checkout I'm on" | Name the commit of the base branch |
 
 ---
 
 ## What next
 
-- **`MISSING` or `CONTRADICTED` in a completed module:** a `docs/defects.md` row each, today
+- **`MISSING`, `NOT_BUILT` or `CONTRADICTED` in a completed module:** a `docs/defects.md` row each, today
   (CLAUDE.md, Features).
 - **A requirement the FSD leaves open:** a question in `docs/open-questions.md` with a recommendation,
   never a guess in the plan.
 - **`UNVERIFIED`:** name what could not be checked, and run the audit again once it can be.
-- **The matrix changed:** it lands through a pull request, like any other doc.
-- **In a flow** (`/book:flow`): `new-fsd-revision` → `/book:check-guides`; `finish-feature` → `/book:check-guides`; `spec-says-x` → `/book:raise`; `qa-build` → `/book:check-permissions`.
+- **The register or the matrix changed:** it lands through a pull request, like any other doc.
+- **After `before-build`:** write each task's `planned:` tests first, then the code; `/book:impact` for
+  what the module reaches.
+- **In a flow** (`/book:flow`): `new-feature` → `/book:impact`; `new-fsd-revision` → `/book:check-guides`; `finish-feature` → `/book:check-guides`; `spec-says-x` → `/book:raise`; `qa-build` → `/book:check-permissions`.

@@ -4,6 +4,10 @@ Three files under `docs/Audit/`. Each has one job; nothing is restated between
 them — the matrix carries evidence, the report carries the narrative, the
 findings file carries the actions. Cross-reference by ID.
 
+**A Book from 1.6 keeps its rows in the requirements register** (`docs/requirements/<module>.md`, the
+skill's *Which record*), not in the matrix below: there the matrix is a retired stub, and only the
+report and the findings templates apply.
+
 ---
 
 ## `docs/Audit/spec-traceability.md`

@@ -4,8 +4,7 @@ description: >
   Use before a feature gets code — "plan the Invoices module", "start the plan for §7", "write the
   design for this feature". Starts its plan from docs/plans/_template.md: the FSD sections it claims,
   read and quoted; its row in project.md Part 1; its Tasks in build order with role and status. A gap
-  becomes a question, never a guess. Not for a feature already planned (edit its plan). Formerly
-  /plan-feature.
+  becomes a question, never a guess. Not for a feature already planned (edit its plan).
 argument-hint: <feature or FSD section>
 allowed-tools: Read, Grep, Glob, Bash(git status*), Bash(git log*), Bash(git show*), Bash(git fetch*), Bash(git branch*), Bash(python devtools/checks/gen-task-rollup.py*), Bash(python3 devtools/checks/gen-task-rollup.py*), Bash(python devtools/checks/check-book.py*), Bash(python3 devtools/checks/check-book.py*)
 ---
@@ -69,6 +68,8 @@ is discussed first, and the plan changes in the same commit as the code.
 ## What next
 
 - Screens to build: **`/book:outline-api`** for §6.
+- Before the first code: **`/book:fact-check before-build`**, the tests each requirement owes; the Tasks
+  cite their ids.
 - Questions raised: chase them; **`/book:sync-sources`** when answers land.
 - Approved: build task by task; **`/book:impact`** before the first pull request.
 - **In a flow** (`/book:flow`): `new-feature` → `/book:outline-api`.

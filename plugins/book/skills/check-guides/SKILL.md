@@ -45,9 +45,11 @@ and do nothing else. (A Book before v1.3.0 may lack `[book] packs`: then the pac
 owns that. A guide that agrees with the code but maybe not with the FSD is listed for `/book:fact-check`, never
 "fixed" here.
 
-**Read from `origin/dev`** (`git fetch origin dev` first), never the working tree: the guides are
+*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`origin/dev` unless the project set another). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
+
+**Read from `<base_ref>`** (`git fetch origin` first), never the working tree: the guides are
 published from what has merged, and a dirty checkout hides drift. State the commit in the report. In Git
-Bash on Windows, `git show origin/dev:<path>` needs `MSYS_NO_PATHCONV=1` in front, or the `:` path is
+Bash on Windows, `git show <base_ref>:<path>` needs `MSYS_NO_PATHCONV=1` in front, or the `:` path is
 rewritten and git says *unknown revision*; the script calls git directly and is unaffected.
 
 `requirements/` is read-only evidence. A guide is never edited to match the FSD where the code differs:
@@ -58,7 +60,7 @@ that is a code finding (a `defects.md` row, or `/book:fact-check`), not a guide 
 ## Step 1 — The mechanical lists
 
 ```
-python "${CLAUDE_SKILL_DIR}/scripts/guides_check.py" [--ref origin/dev] [--json]
+python "${CLAUDE_SKILL_DIR}/scripts/guides_check.py" --ref <base_ref> [--json]
 ```
 
 Also run `python devtools/checks/gen-api-contracts.py --check` where the stack has a generator: a stale
@@ -77,7 +79,7 @@ The script prints, per guide, **candidates, never verdicts**:
 | `F-MISSING` | a request field of a route the guide documents that it never names (nor api-conventions does) | missing |
 | `F-UNKNOWN` | a key in an example that no field, parameter, convention or source identifier spells | a stale example |
 | `E-UNKNOWN` | an error code the guide names that the source never returns | stale |
-| `ID-OPEN` | **an open question shown as settled**: cited with nothing near it saying it is open | stale: the FE may build on a rule that can still change |
+| `ID-OPEN` | **an open question shown as settled, or an open defect as fixed**: cited with nothing near it saying it is open | stale: the FE may build on a rule that can still change |
 | `ID-STALE` | a cited D or Q id whose own words call it open when it is closed, or the reverse | stale |
 | `ID-UNKNOWN` | a cited id no ledger holds (a link to a ledger, or past the last id taken) | incorrect |
 | `AGE` | commits on the guide's sources since the guide was last edited | code it has not seen: read them |
@@ -109,7 +111,7 @@ Read **only** what the script flagged, plus each guide's behaviour sections, at 
 settles them:
 
 1. **Each flag:** open both sides at the cited lines. Drop a false one and say why in one line.
-2. **`AGE`:** `git log <last edit>..origin/dev -- <its sources>` (the JSON's `age.sources`), then each
+2. **`AGE`:** `git log <last edit>..<base_ref> -- <its sources>` (the JSON's `age.sources`), then each
    commit's diff. A comment, a test or an unreachable path is no finding; a changed rule, field, code or
    limit is.
 3. **`ID-OPEN`:** read the question's recommendation and what is built. If the guide describes what is

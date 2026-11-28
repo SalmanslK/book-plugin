@@ -1,22 +1,28 @@
 ---
 name: raise
 description: >
-  Use when a defect is confirmed or the requirements leave something open — "raise a defect for this",
-  "log this as a bug", "ask the BA about X", "add a question". Writes the defects.md row or the
-  open-questions.md section in the house shape, with the next free id across every branch, and drafts
-  any FSD comment without posting it. Not for fixing the defect.
-argument-hint: defect | question
+  Use when a defect is confirmed or the requirements leave something open — "log this as a bug", "ask
+  the BA about X" — to sort a batch (QA findings, call notes), or to close a fixed defect ("close D12").
+  Writes each entry in the house shape with the next free id, a batch only once approved, and moves a
+  fixed row to the archive. Drafts FSD comments, never posts them. Not for fixing the defect.
+argument-hint: defect | question | <a list to sort> | close <D id>
 allowed-tools: Read, Grep, Glob, Bash(git status*), Bash(git log*), Bash(git show*), Bash(git fetch*), Bash(git branch*), Bash(python "${CLAUDE_SKILL_DIR}/scripts/next_id.py"*), Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/next_id.py"*), Bash(python devtools/checks/check-book.py*), Bash(python3 devtools/checks/check-book.py*), Bash(python devtools/book.py config*), Bash(python3 devtools/book.py config*)
 ---
 
-# /book:raise defect | question — one row, written right
+# /book:raise defect | question | a list | close — each row written right
 
 *`${CLAUDE_SKILL_DIR}` below is this skill's folder, the one that holds this `SKILL.md` (the base directory shown when the skill loads). If it reaches you unexpanded, write that folder's absolute path in its place; never run a command with the literal text.*
 
 A defect or a question exists only once it is in its ledger: a finding left in a chat or a pull request
-dies with it. This skill writes **one** entry, in the shape `docs/CLAUDE.md` sets (*Defects*,
-*Questions*, *Ids — D, Q*), so the checks pass on the first try. It never fixes the defect and never
-answers the question.
+dies with it. This skill writes entries in the shape `docs/CLAUDE.md` sets (*Defects*, *Questions*,
+*Ids — D, Q*), so the checks pass on the first try. It never fixes the defect and never answers the
+question.
+
+| Asked for | Do |
+|---|---|
+| One defect or one question | Steps 1–4 below |
+| **A list** — QA findings, FE reports, review notes, a call's or an email's points | [A batch](#a-batch-sort-first-then-write-what-is-approved), then steps 1–4 for what is approved |
+| **`close <D id>`** — the fix is committed or merged | [Close a fixed defect](#close-a-fixed-defect) |
 
 **Defect or question?** A defect surprised us: the code is wrong against the FSD, an answer or its own
 contract. A question is something the requirements do not settle, for the BA or the client. A
@@ -88,9 +94,66 @@ entry. **Which branch:** a defect the current work found or fixes stays on the w
 on its own goes on a `chore/docs-<slug>` branch cut from the base with `--no-track` (`docs/CLAUDE.md`,
 *Which branch a doc change goes on*). Commit only when asked; the id goes in the fixing commit's message.
 
+## A batch: sort first, then write what is approved
+
+**The FSD stays the only source of a requirement** (the Book's rules: *The FSD is the source of truth and wins every conflict*). A point
+from a call, an email or a chat is evidence that something needs asking or fixing, never an answer: a
+"decision" made outside the FSD becomes a **question** with its FSD comment drafted, and it is settled
+only once it is in the FSD text (`docs/CLAUDE.md`, *Questions*: `RESOLVED` needs *In FSD text*).
+
+1. **Split the input into points**, one finding or one ask each; keep the reporter's words and where it
+   came from (the source: `qa`, `fe`, `ba-product`, `developer` …).
+2. **Check each against its owners**, never from memory: the FSD section (highest revision), *Resolved*
+   and the open questions, the open and fixed defects, the plan's Tasks and status — and the code, for a
+   point that claims the code is wrong.
+3. **Sort each into exactly one**, with a one-line reason:
+
+   | Sort | When | What happens |
+   |---|---|---|
+   | **Defect** | The code is wrong against the FSD, an answer or its own contract, in a feature we claimed built | A row (step 3) |
+   | **Question** | The FSD does not settle it, or the point says something the FSD does not | A question with a recommendation, and its FSD comment drafted |
+   | **Duplicate** | An open or fixed `D`/`Q` already says it | The id; nothing written. A "fixed" one that recurs is a new defect, `regression` |
+   | **Scope** | A missing requirement in a feature not yet claimed built | The plan that would own it; nothing written here |
+   | **Elsewhere** | A QA case, an unbuilt FE endpoint, a deliberate trade-off | Its owner named (the QA suite's own tracker, `fe-api-coverage.md`, *Known trade-offs*); nothing written here |
+   | **Not a defect** | The behaviour is what the FSD says | The FSD words that show it, to send back |
+   | **Unclear** | Not enough to tell | The one question to ask the reporter |
+
+4. **Show the table and stop.** Point, sort, reason, evidence (FSD section, id, `path:line`), and for
+   each defect and question the entry you would write. Write nothing until the person approves; they may
+   approve some rows and not others.
+5. **Write what is approved:** one `next_id.py` run, then consecutive ids from what it printed, in the
+   table's order; then step 3's shapes and one step 4 check for the lot. Say which rows were not written.
+
+## Close a fixed defect
+
+The rule is `docs/CLAUDE.md`, *Defects*: when it is fixed, the full row moves to
+`docs/archive/defects-closed.md` and a one-line entry goes under *Fixed* in `docs/defects.md`. **Never
+delete a row, never reuse an id.**
+
+1. **Re-verify, never close from a commit message.** Open the code the row names and the fix; name the
+   test that proves it (for a bug, the one that failed first) and show it passing, or say it was not run.
+   Only part fixed: the row stays open as `Partial`, its Note saying what is left. Not fixed: say so, and
+   stop.
+2. **Where, and when:** on the fix's own branch, once the fix and its test are written and **before
+   `/book:self-review`**, so the review covers the closing change and `/book:commit` lands it with the fix.
+   (Closing after the review moves HEAD and voids the READY verdict `/book:ship` needs.) A defect already
+   fixed by something merged: a `chore/docs-<slug>` branch cut from the base with `--no-track`, citing
+   that PR.
+3. **Move the row** into the archive's table, using that table's own columns: Status `Fixed`, and what
+   fixed it in *Fixed in* where the table has it, else at the end of the Note — *Fixed in
+   `fix/<id>-<slug>`* (the branch: its PR number does not exist yet; `/book:progress` puts the PR in once
+   it merges), or *Fixed in PR #n* for one already merged. Keep the row's words.
+4. **Add the *Fixed* line** in `docs/defects.md`, in id order: `- **D<n>** — <what it was, in a few
+   words>. Fixed in <commit, PR or release>.`
+5. **Check:** `python devtools/checks/check-book.py`. Show the moved row and the new line. Commit only when
+   asked; the message names the id.
+
 ## What next
 
-- A defect to fix now: a `fix/<id>-<slug>` branch; its commit names the id.
+- A defect to fix now: a `fix/<id>-<slug>` branch; its commit names the id; once it is fixed,
+  **`/book:raise close <id>`** on that branch.
+- A batch sorted: the defects to fix, each through the `fix-defect` flow; the questions to chase.
+- A defect closed: the next `/book:release-notes` lists it under *What is fixed*.
 - A question that blocks a plan: the plan lists it; `/book:check-sources` before chasing the answer.
 - An answer arrived: `/book:sync-sources` moves it to *Resolved* and carries it through the Book.
 - **In a flow** (`/book:flow`): `answers-arrived` → `/book:impact`; `qa-artifacts-changed` → `/book:progress`; `new-feature` → done; `fix-defect` → `/book:self-review`; `spec-says-x` → `/book:write-for`; `dev-deploy` → done.

@@ -5,7 +5,6 @@ description: >
   FSD", "a new FSD version landed, update everything". End to end: refresh every source, record new
   answers, defects and questions, carry each FSD change into the plans, FE guides and QA suite, then
   book:check-consistency, book:trim and book:fact-check. Not for one step alone (use that step's skill).
-  Formerly /requirements-sync.
 ---
 
 # /book:sync-sources — requirements → docs → code
@@ -146,6 +145,13 @@ text, proposed text and source, then applies the fixes to its own files.
 - **A built module's plan** notes the change and points at the defect; an unbuilt plan absorbs it,
   tasks included.
 - **A new FSD self-contradiction** becomes a question, not a quiet choice.
+- **The requirements register** (a Book from 1.6, `docs/requirements/`): each row whose FSD section
+  changed in substance, and was verified on an older revision, becomes `REVERIFY` until `/book:fact-check`
+  re-checks it; its *FSD* cell's versions run to the new revision where the words did not change. A
+  requirement the revision adds is a new `NOT_BUILT` row; one it removes keeps its row and id, the Note
+  naming the revision that removed it — the register has no status for *removed*, so ask the person which
+  one the project uses, never pick one (the register's rules: `.claude/book/docs.md`, *Requirements
+  register*).
 - **Rules files** (CLAUDE.md, the skills): factual corrections go to the person first.
 
 Commit.

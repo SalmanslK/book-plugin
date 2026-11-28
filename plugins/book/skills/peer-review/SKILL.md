@@ -4,7 +4,7 @@ description: >
   Use when an open Bitbucket pull request needs reviewing — "/book:peer-review", "review PR #NN" — and
   the findings should be posted to it as inline comments after confirmation. Checks conformance to the
   FSD and our docs, then correctness. Never approves, merges, declines or edits a PR, and never prints
-  the API token. Before a PR exists, use book:self-review. Formerly /review-pr.
+  the API token. Before a PR exists, use book:self-review.
 ---
 
 *`${CLAUDE_SKILL_DIR}` below is this skill's folder, the one that holds this `SKILL.md` (the base directory shown when the skill loads). If it reaches you unexpanded, write that folder's absolute path in its place; never run a command with the literal text.*
@@ -100,6 +100,10 @@ newlines and quotes break. **If the tool reports no credential, say so and stop*
 ## Process
 
 ### Step 1 — Resolve the PR
+
+**The Git host first.** `git remote get-url origin`: **`book pr` works with Bitbucket only** (`bitbucket.org`), whatever packs the Book installed. Not Bitbucket: stop before reading anything, and say so in one
+line — this skill posts through `book pr`; `/book:self-review` on the PR's branch gives the same review
+in the terminal.
 
 `book.py pr show --number <id>` with `pr=<id>`; without it, `book.py pr show`
 finds the open PR whose source branch is the current branch. The tool reads the

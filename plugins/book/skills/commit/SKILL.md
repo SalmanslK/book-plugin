@@ -3,16 +3,19 @@ name: commit
 description: >
   Use when the user asks to commit their changes ("/book:commit", "commit this") on a work branch.
   Reviews the branch first, stops on blockers, then commits in logical groups with short human-style
-  messages and no Claude/Anthropic attribution. Never on dev, qa, uat or main.
+  messages and no Claude/Anthropic attribution. Never on a protected branch.
 ---
 
 Follow these steps exactly.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 
+*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`origin/dev` unless the project set another). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
+
 ## Step 0 — Where you are
 
-`git branch --show-current`. On `dev`, `qa`, `uat` or `main`, **stop**: CLAUDE.md
+`git branch --show-current`. On a protected branch (`python devtools/book.py config --json protected_branches`:
+`dev`, `qa`, `uat` and `main` in most Books), **stop**: CLAUDE.md
 forbids committing there. Say so and offer `git checkout -b <branch>`, which keeps
 the changes.
 
@@ -24,7 +27,7 @@ Take the fingerprint of what is about to be committed:
 python devtools/book.py fingerprint
 ```
 
-It fetches, then hashes the change against `origin/dev` — committed, uncommitted and
+It fetches, then hashes the change against `<base_ref>` — committed, uncommitted and
 untracked — the same command `/book:self-review` prints its `Fingerprint:` from, stacked
 branch or not. **It must print a hash**: a failed fetch or no merge base stops here, and
 you say so. The READY review's `Fingerprint:` is what Step 5 records the verdict with. Never
@@ -68,7 +71,7 @@ a migration and its regenerated ERD.
 
 **A general doc refresh is not this branch's** (docs/CLAUDE.md, *Which branch a doc change goes on*).
 If a doc group holds one, leave it uncommitted, name it in the Result, and offer
-`git checkout --no-track -b chore/docs-<slug> origin/dev` for it.
+`git checkout --no-track -b chore/docs-<slug> <base_ref>` for it.
 
 For each group: `git add` only its files, write its message (Step 3), commit
 (Step 4). The Step 1 review covered the whole change; it is not repeated per group.

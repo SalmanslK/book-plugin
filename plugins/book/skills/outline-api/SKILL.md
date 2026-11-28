@@ -4,7 +4,7 @@ description: >
   Use when a module or screen is about to be built — "draft the API for Account Settings". Draws the API
   from the wireframes and the FSD (every endpoint, its request, response, errors and permission) into
   the plan's §6, and raises a question for what the FSD does not settle. Not for an API already built
-  (api-contracts.md) or code against the FSD (book:fact-check). Formerly /api-contract-draft.
+  (api-contracts.md) or code against the FSD (book:fact-check).
 ---
 
 # /book:outline-api — the API a screen needs, before anyone builds it
@@ -106,6 +106,7 @@ For each endpoint, write:
 
 ## What next
 
-- The contract agreed: `/book:impact` on the plan's FSD section, then build the plan's Tasks.
+- The contract agreed: `/book:fact-check before-build` for the tests each requirement owes, then `/book:impact`
+  on the plan's FSD section, then build the plan's Tasks.
 - Questions raised: they wait in `open-questions.md`; `/book:check-sources` before chasing one.
-- **In a flow** (`/book:flow`): `new-feature` → `/book:impact`.
+- **In a flow** (`/book:flow`): `new-feature` → `/book:fact-check`.

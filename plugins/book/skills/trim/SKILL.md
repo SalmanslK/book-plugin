@@ -3,7 +3,7 @@ name: trim
 description: >
   Use when docs feel bloated, repetitive or hard to navigate, or check-book.py warns a document is
   over size: trims, dedupes and restructures, losing nothing load-bearing. Reports before changing; applies only what the person approves. Not for deciding which
-  of two disagreeing sources is right (book:check-consistency, book:check-docs). Formerly /docs-trim.
+  of two disagreeing sources is right (book:check-consistency, book:check-docs).
 ---
 
 *`${CLAUDE_SKILL_DIR}` below is this skill's folder, the one that holds this `SKILL.md` (the base directory shown when the skill loads). If it reaches you unexpanded, write that folder's absolute path in its place; never run a command with the literal text.*

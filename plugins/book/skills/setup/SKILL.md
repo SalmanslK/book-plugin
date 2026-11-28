@@ -5,7 +5,7 @@ description: >
   here", "is this repo ready", "verify the Book". Asks the person for every answer, runs `book
   init` (creates only what is absent) and `book verify`, and reports READY, READY WITH GAPS or
   NOT READY. Not for taking a Book to a newer template (book:upgrade) or fixing what verify finds in the
-  documents. Formerly /book-setup.
+  documents.
 ---
 
 # /book:setup — a Book that is set up, or a list of what is not

@@ -4,7 +4,7 @@ description: >
   Use when a project's Book should move to a newer template release — "upgrade the Book", "take the new
   release". Runs the drift report, stops on conflicts, applies what the project never changed, carries
   the new settings by hand, then verify, review, local CI and the pull request. Not for a new Book or
-  verifying one (/book:setup). Formerly /book-upgrade.
+  verifying one (/book:setup).
 allowed-tools: Read, Grep, Glob, Bash(git status*), Bash(git log*), Bash(git diff*), Bash(git fetch*), Bash(git show*), Bash(git branch --show-current*), Bash(python devtools/book.py verify*), Bash(python3 devtools/book.py verify*), Bash(python devtools/checks/check-*), Bash(python3 devtools/checks/check-*), Bash(python devtools/checks/run-self-tests.py*), Bash(python3 devtools/checks/run-self-tests.py*), Bash(sh devtools/checks/ci-local.sh*), Bash(python devtools/book.py upgrade*), Bash(python3 devtools/book.py upgrade*), Bash(python devtools/book.py defects*), Bash(python3 devtools/book.py defects*), Bash(python devtools/book.py requirements*), Bash(python3 devtools/book.py requirements*), Bash(git tag -l*), Bash(git tag --list*)
 ---
 
@@ -134,7 +134,7 @@ both, file by file.
   - `python devtools/book.py defects classify`, then `--apply` once the person has read it: each open
     defect's Type and Source;
   - `python devtools/book.py requirements import`, then `--apply`, where the project has
-    `docs/Audit/spec-traceability.md` and no register yet: the requirements register. Read its own CONFIRM
+    `docs/Audit/spec-traceability.md` and no register yet: the requirements register, `docs/requirements/`. Read its own CONFIRM
     lines (an id held twice, a pass section to merge into its modules, columns kept in the evidence
     appendix); it is not OK when an audit cell was lost or a link broke;
   - `python devtools/checks/check-rules.py --write`: the enforced-rules table, which now names the

@@ -129,6 +129,117 @@ class UpgradeSkillTests(unittest.TestCase):
         self.assertIn("| `RETIRED` |", text)
 
 
+def skill(name: str) -> str:
+    return (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
+
+
+def front(name: str) -> str:
+    return skill(name).split("\n---", 1)[0]
+
+
+class BaseBranchTests(unittest.TestCase):
+    """The base branch is the project's `base_ref` (the Book's rules, Git), not a fixed `origin/dev`."""
+
+    CORE = ("self-review", "commit", "ship", "progress", "impact", "fact-check", "check-guides", "check-sources")
+
+    def test_the_core_skills_read_the_base_from_the_settings(self):
+        for name in self.CORE:
+            with self.subTest(name):
+                text = skill(name)
+                self.assertIn("python devtools/book.py config base_ref", text)
+                self.assertEqual(text.count("origin/dev"), 1, "only as the default the settings line names")
+                self.assertIn("(`origin/dev` unless the project set another)", text)
+
+    def test_commit_and_ship_name_the_protected_branches_from_the_settings(self):
+        for name in ("commit", "ship"):
+            # A list prints only with --json: without it `book config` refuses a list or a table.
+            self.assertIn("python devtools/book.py config --json protected_branches", skill(name), name)
+
+
+class DefectLifecycleTests(unittest.TestCase):
+    """A fixed defect is closed by /book:raise, before the review, and /book:progress adds its PR (0.8.0)."""
+
+    def test_raise_closes_a_defect_by_moving_it_never_deleting_it(self):
+        text = skill("raise")
+        self.assertIn("close <D id>", front("raise"))
+        section = text.split("## Close a fixed defect", 1)[1].split("\n## ", 1)[0]
+        for promise in ("docs/archive/defects-closed.md", "**Re-verify, never close from a commit message.**",
+                        "**before\n   `/book:self-review`**", "`Partial`", "**Never\ndelete a row, never reuse an id.**"):
+            self.assertIn(promise, text if promise.startswith("**Never") else section, promise)
+
+    def test_the_fix_defect_flow_closes_before_the_review(self):
+        steps = (SKILLS / "flow" / "flows" / "fix-defect.md").read_text(encoding="utf-8").split("## Steps", 1)[1]
+        self.assertLess(steps.index("`/book:raise close`"), steps.index("`/book:self-review`"))
+
+    def test_progress_adds_the_pr_and_never_closes_a_defect_itself(self):
+        text = skill("progress")
+        self.assertIn("never close a defect here", text)
+        self.assertIn("**`/book:raise close <id>`**", text)
+
+    def test_a_batch_is_sorted_and_approved_before_anything_is_written(self):
+        section = skill("raise").split("## A batch", 1)[1].split("\n## ", 1)[0]
+        for promise in ("**The FSD stays the only source of a requirement**", "**Show the table and stop.**",
+                        "one `next_id.py` run", "**Duplicate**", "**Elsewhere**"):
+            self.assertIn(promise, section, promise)
+
+
+class TrackerTests(unittest.TestCase):
+    def test_progress_only_suggests_and_reads_the_tracker_read_only(self):
+        section = skill("progress").split("### 5. The work tracker", 1)[1].split("\n### ", 1)[0]
+        self.assertIn("Claude never creates, edits, moves or comments on a ticket", section)
+        self.assertIn("python devtools/book.py jira <key>", section)
+        self.assertNotRegex(section, r"book\.py jira \S+ (create|edit|transition|comment)")
+
+
+class BeforeBuildTests(unittest.TestCase):
+    def test_fact_check_lists_the_owed_tests_in_the_one_matrix(self):
+        section = skill("fact-check").split("## Before build", 1)[1].split("\n## ", 1)[0]
+        for promise in ("`MISSING`", "`planned:`", "`before build`", "The plan does not copy the rows"):
+            self.assertIn(promise, section, promise)
+        self.assertIn("before-build <module>", front("fact-check"))
+
+    def test_new_feature_runs_it_after_the_api_outline(self):
+        steps = (SKILLS / "flow" / "flows" / "new-feature.md").read_text(encoding="utf-8")
+        self.assertLess(steps.index("`/book:outline-api`"), steps.index("`/book:fact-check before-build`"))
+        self.assertLess(steps.index("`/book:fact-check before-build`"), steps.index("`/book:impact`"))
+
+
+REGISTER_STATUSES = ("NOT_BUILT", "BUILT", "VERIFIED", "CONTRADICTED", "NOT_BACKEND", "DEFERRED", "REVERIFY")
+
+
+class RegisterTests(unittest.TestCase):
+    """From Book 1.6 the requirements register (docs/requirements/) is the record; the old matrix is a stub."""
+
+    def test_every_file_that_names_the_old_matrix_also_names_the_register(self):
+        stale = [path.relative_to(SKILLS).as_posix() for path in sorted(SKILLS.rglob("*.md"))
+                 if "spec-traceability" in (text := path.read_text(encoding="utf-8")) and "docs/requirements" not in text]
+        self.assertEqual(stale, [], "a 1.6 Book keeps its rows in docs/requirements/<module>.md")
+
+    def test_fact_check_writes_the_register_with_its_own_statuses(self):
+        text = skill("fact-check")
+        section = text.split("## Which record", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("**never write rows to it**", section)
+        self.assertIn("`docs/requirements/<module>.md`", section)
+        for status in REGISTER_STATUSES:
+            self.assertIn(f"`{status}`", text, status)
+        self.assertIn("Edit(docs/requirements/**)", front("fact-check"))
+        self.assertIn("`NOT_BUILT` in the register", text.split("## Before build", 1)[1])
+
+    def test_sync_sources_marks_a_changed_requirement_reverify(self):
+        self.assertIn("becomes `REVERIFY` until `/book:fact-check`", skill("sync-sources"))
+
+    def test_impact_does_not_trust_a_block_read_from_the_retired_matrix(self):
+        text = skill("impact")
+        self.assertIn('git grep -n -i "<section name>" -- docs/requirements/', " ".join(text.split()))
+        self.assertIn("Bash(git grep*)", front("impact"))
+
+
+class GitHostTests(unittest.TestCase):
+    def test_the_skills_that_use_book_pr_check_the_host_first(self):
+        for name in ("ship", "peer-review"):
+            self.assertIn("**`book pr` works with Bitbucket only**", skill(name), name)
+
+
 class CommandNameTests(unittest.TestCase):
     def test_no_skill_or_agent_runs_the_command_by_its_old_name(self):
         # From 0.6.0 every Book that pins the plugin is on template 1.5.0, where factory.py is no command:

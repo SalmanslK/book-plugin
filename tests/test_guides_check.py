@@ -167,7 +167,8 @@ class GuidesCheckTests(RepoTestCase):
 
     def test_ids_are_judged_against_the_ledgers(self):
         found = self.findings(self.run_check(), "farms.md")
-        self.assertTrue(any(k == "ID-OPEN" and t.startswith("Q1 ") for k, t in found), found)
+        self.assertTrue(any(k == "ID-OPEN" and t.startswith("Q1 ") and t.endswith("an open question shown as settled")
+                            for k, t in found), found)
         self.assertTrue(any(k == "ID-STALE" and t.startswith("Q2 is resolved") for k, t in found), found)
         unknown = [t for k, t in found if k == "ID-UNKNOWN"]
         self.assertEqual(1, len(unknown), unknown)

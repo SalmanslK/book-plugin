@@ -44,7 +44,7 @@ commit this build deploys**:
 | **Fixed defects** | ids that moved to *Fixed* in `docs/defects.md` (or into its archive) in the range |
 | **Known gaps** | defects still open, and questions still open in `docs/open-questions.md`, that touch a feature in this build |
 | **Changes for the front end** | `git diff <from>..<to> -- docs/api/api-contracts.md` (routes, fields, permissions added, changed or removed) and the guides in `docs/fe-integration-guides/` that changed |
-| **What QA should test** | each feature's and fix's acceptance criteria or test cases from its plan, and `docs/qa-artifact-test-suite.md` rows if the Book has one |
+| **What QA should test** | each feature's requirement rows — the register, `docs/requirements/<module>.md`, in a Book from 1.6, else `docs/Audit/spec-traceability.md` (the requirement, and the test that proves it) — each fixed defect's row, and `docs/qa-artifact-test-suite.md` rows if the Book has one |
 
 Merge commits and their pull request titles help you find things, but **a feature or fix is listed only
 when its owner document says so.** A commit message is not a status.

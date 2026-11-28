@@ -3,8 +3,7 @@ name: update-docs
 description: >
   Use when, and only when, the code is already known to be right and the docs have lagged: brings the documentation, FE guides included, in line with what the code does. Code wins on behaviour, never on intent.
   Applies changes and reports them. Not for when it is not certain which side is wrong
-  (book:check-docs), nor docs against each other (book:check-consistency). Formerly
-  /docs-update-from-code.
+  (book:check-docs), nor docs against each other (book:check-consistency).
 ---
 
 You are bringing this repository's documentation back in line with its code.

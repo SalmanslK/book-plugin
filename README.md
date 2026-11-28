@@ -26,18 +26,18 @@ and its own helper scripts through `${CLAUDE_SKILL_DIR}`.
 | `/book:plan` | Starts a feature's plan from the template | `/plan-feature` |
 | `/book:outline-api` | Drafts the API a screen needs, before it is built | `/api-contract-draft` |
 | `/book:impact` | Lists what a change reaches, and the tests to run | `/change-impact` |
-| `/book:raise` | Writes one defect or question, with the next free id | — |
+| `/book:raise` | Writes one defect or question with the next free id, sorts a batch before writing what is approved, and closes a fixed defect | — |
 | `/book:self-review` | Reviews a branch before its commit or pull request | `/review-branch` |
 | `/book:peer-review` | Reviews an open pull request and posts the findings | `/review-pr` |
 | `/book:commit` | Reviews, then commits in logical groups | — |
 | `/book:ship` | Runs the local CI and opens the pull request when asked | — |
-| `/book:fact-check` | Checks the code and the plans against the FSD | `/fsd-audit` |
+| `/book:fact-check` | Checks the code and the plans against the FSD; `before-build` lists the test each requirement owes | `/fsd-audit` |
 | `/book:check-docs` | Checks the docs against the code, both ways | `/docs-vs-code` |
 | `/book:check-permissions` | Checks who may do what: the FSD's role rules against authorization §2 and the code; reports gaps, writes nothing | — (new in 0.4.0) |
 | `/book:update-docs` | Brings the docs in line with code known to be right | `/docs-update-from-code` |
 | `/book:check-consistency` | Finds docs that disagree or repeat each other | `/docs-consistency` |
 | `/book:trim` | Trims and restructures the docs without losing anything | `/docs-trim` |
-| `/book:progress` | Brings the task lists up to date with what merged | `/project-progress` |
+| `/book:progress` | Brings the task lists, and fixed defects' PRs, up to date with what merged; suggests (read-only) what the work tracker lacks | `/project-progress` |
 | `/book:write-for` | A short message for a named non-engineer | — |
 
 The agents are `book:reviewer` (formerly `book-reviewer`) and `book:tester` (formerly `book-tester`).
@@ -60,7 +60,10 @@ Book template v1.6.0 to v1.6.3 need this plugin at 0.7.0 or later (its `plugin_m
 0.7.0 the scripts read a Book's settings through its own loader (`devtools/factory/book_config.py`:
 `factory.toml` over the Book's defaults, from template 1.6) and an older Book's `factory.toml` as before;
 `/book:raise` writes a defect's Type and Source and a question's State where the ledgers have them, and
-`/book:check-sources` proposes each question's State.
+`/book:check-sources` proposes each question's State. From 0.8.0 the skills take the base branch from a Book's
+`base_ref` and the protected branches from its settings, not a fixed `dev`; `/book:raise close` closes a fixed
+defect before its review; `/book:fact-check before-build` writes the tests a module owes into the matrix before
+its code; and `/book:progress` suggests tickets, never creating one. In a 1.6 Book `/book:fact-check` writes the requirements register (`docs/requirements/`), `/book:sync-sources` marks a changed requirement `REVERIFY`, and `/book:ship` and `/book:peer-review` check the Git host first, as `book pr` works with Bitbucket only.
 
 ## Use it
 
@@ -75,7 +78,7 @@ A project names it in its shared `.claude/settings.json` (`extraKnownMarketplace
 ## Change it
 
 Edit the skills here, bump `version` in `plugins/book/.claude-plugin/plugin.json`, and run these before
-committing. Push this plugin's release tag (v0.7.1) before the boilerplate release whose settings pin it (v1.6.0).
+committing. Push this plugin's release tag (v0.8.0) before the boilerplate release whose settings pin it (v1.6.0).
 
 ```
 python tests/run.py

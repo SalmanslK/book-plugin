@@ -3,7 +3,7 @@ name: check-consistency
 description: >
   Use when documents may disagree with each other: a rename, heavy doc edits, or a docs branch before its PR. Finds duplication, contradictions, terminology drift and missing links between docs, and
   reports before changing anything. Not for docs against code
-  (book:check-docs) or bloat (book:trim). Formerly /docs-consistency.
+  (book:check-docs) or bloat (book:trim).
 allowed-tools: Read, Grep, Glob, Bash(git diff*), Bash(git log*), Bash(git ls-files*), Bash(git grep*), Bash(python3 devtools/checks/check-book.py*), Bash(python devtools/checks/check-book.py*), Bash(git branch --show-current)
 ---
 

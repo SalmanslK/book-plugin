@@ -736,8 +736,8 @@ def check(repo: Path, ref: str) -> dict:
             if ledgers.status.get(ident) == "open":
                 around = re.sub(r"\s+", " ", re.sub(r"\]\([^)]*\)", "]", " ".join(g.lines[max(0, number - 2):number + 1])))
                 if not OPEN_MARK.search(around):
-                    found.append(finding("ID-OPEN", number, f"{ident} is open; nothing near it says so — "
-                                         "an open question shown as settled"))
+                    shown = "an open defect shown as fixed" if ident.startswith("D") else "an open question shown as settled"
+                    found.append(finding("ID-OPEN", number, f"{ident} is open; nothing near it says so — {shown}"))
             elif ident not in ledgers.status and (int(ident[1:]) > highest.get(ident[0], 0) or re.search(
                     rf"\[{ident}\]\([^)]*(?:open-questions|defects)", g.text)):
                 # Only a citation: a link to a ledger, or an id past the last one taken. `D1` in "D1 to D7"

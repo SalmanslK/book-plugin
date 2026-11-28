@@ -5,7 +5,7 @@
 
 ## Steps
 
-1. Read the task in the plan; write the code and the tests that prove it.
+1. Read the task in the plan; write first the tests its requirement rows are `planned:` for (the register, `docs/requirements/<module>.md`; before Book 1.6, `docs/Audit/spec-traceability.md`), see them fail, then the code.
 2. ⏸ `/book:self-review` — in a fresh session or a subagent; fix and review again until READY.
 3. `/book:commit` — only the reviewed work: the fingerprint must match.
 4. ✋ `/book:ship` — local CI and the description; the PR when the person asks.
