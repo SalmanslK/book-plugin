@@ -6,7 +6,7 @@ description: >
   read and quoted; its row in project.md Part 1; its Tasks in build order with role and status. A gap
   becomes a question, never a guess. Not for a feature already planned (edit its plan).
 argument-hint: <feature or FSD section>
-allowed-tools: Read, Grep, Glob, Bash(git status*), Bash(git log*), Bash(git show*), Bash(git fetch*), Bash(git branch*), Bash(python devtools/checks/gen-task-rollup.py*), Bash(python3 devtools/checks/gen-task-rollup.py*), Bash(python devtools/checks/check-book.py*), Bash(python3 devtools/checks/check-book.py*)
+allowed-tools: Read, Grep, Glob
 ---
 
 # /book:plan — a plan before the code

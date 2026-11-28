@@ -5,7 +5,7 @@ description: >
   it to the client", "a note for the QA lead". The answer first, at most five plain points, no
   unexplained id or term. Drafts only; never sends. Not for docs in the repository or a build's release
   notes.
-allowed-tools: Read, Grep, Glob, Bash(git log*), Bash(git show*), Bash(git diff*)
+allowed-tools: Read, Grep, Glob
 ---
 
 You are writing **a short message for one reader who is not an engineer**: a project manager, the

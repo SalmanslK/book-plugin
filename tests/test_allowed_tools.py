@@ -1,24 +1,42 @@
 """
-Every command a skill tells Claude to run is one its `allowed-tools` pre-approves, so a skill never stops to
-ask for its own steps (Book D60). The commands are read from the skill's SKILL.md and its references/: each
-inline code span that starts with a program the skills run, and each line of a fenced `sh` block.
+From 1.0.0 the plugin holds no script and its skills pre-approve nothing beyond reading (`Read`, `Grep`,
+`Glob`). The read-only commands they run are approved by the Book's own `.claude/settings.json` (Book 1.7.0;
+`tests/fixtures/book-shared-approvals.json` is its `permissions.allow`, copied at each release), which applies to
+every session, so it holds nothing that changes anything. Every command a skill tells Claude to run is either
+approved there, or named in ASKS with why it asks: a skill stops to ask only for its own steps that change
+something (Book D60, which said a skill never stops to ask, is kept for every read-only step).
 
-`${CLAUDE_SKILL_DIR}` is left as written on both sides: Claude Code substitutes it in the body and in the
-Bash rules of `allowed-tools` alike (the Skills docs), so the two still match after it is resolved.
+The commands are read from the skill's SKILL.md and its references/: each inline code span that starts with a
+program the skills run, and each line of a fenced `sh` block.
 """
 from __future__ import annotations
 
+import json
 import re
 import unittest
 from pathlib import Path
 
-SKILLS = Path(__file__).resolve().parents[1] / "plugins" / "book" / "skills"
+HERE = Path(__file__).resolve().parent
+SKILLS = HERE.parent / "plugins" / "book" / "skills"
+SHARED = json.loads((HERE / "fixtures" / "book-shared-approvals.json").read_text(encoding="utf-8"))
+READ_ONLY = {"Read", "Grep", "Glob"}
 PROGRAMS = ("python", "python3", "git", "sh", "pdftotext", "dotnet", "gh", "curl", "rclone", "pwsh")
 INLINE = re.compile(r"(?<!`)`([^`\n]+(?:\n[^`\n]+)?)`(?!`)")
 FENCE = re.compile(r"^```(?:sh|bash|shell)\n(.*?)^```", re.M | re.S)
-# Commands a skill names but does not run itself, each with why.
-NOT_RUN = {
+# The skills whose every read-only step runs without asking (before 1.0.0, the ones with their own
+# allowed-tools). The others ask for each command, as they always did.
+NO_ASK_SKILLS = ("check-consistency", "check-docs", "check-guides", "check-permissions", "fact-check", "impact",
+                 "plan", "raise", "release-notes", "self-review", "upgrade", "write-for")
+# Commands those skills give that ask, each with why: each changes something, so no shared approval may hold it.
+ASKS = {
     ("*", "python devtools/book.py <command>"): "the line naming the Book's command, not a step",
+    ("self-review", "python devtools/book.py reviewed READY --fingerprint <hash>"):
+        "records the verdict `book pr open` requires: approved everywhere, any session could record one",
+    ("upgrade", "python devtools/book.py upgrade --target <project>"):
+        "the drift report; its pattern would also allow `--apply`",
+    ("upgrade", "python devtools/book.py upgrade --target <project> --apply"): "writes the new template's files",
+    ("upgrade", "python devtools/book.py requirements import"): "writes the requirements register",
+    ("upgrade", "python devtools/checks/check-rules.py --write"): "rewrites the rules table",
 }
 
 
@@ -27,10 +45,9 @@ def frontmatter(text: str) -> str:
     return match.group(1) if match else ""
 
 
-def bash_patterns(text: str) -> list[str] | None:
-    """The Bash rules of `allowed-tools`, or None when the skill sets none (every tool then asks or is allowed)."""
+def tools(text: str) -> list[str] | None:
     match = re.search(r"^allowed-tools:\s*(.+)$", frontmatter(text), re.M)
-    return re.findall(r"Bash\(([^)]*)\)", match.group(1)) if match else None
+    return [t.strip() for t in match.group(1).split(",")] if match else None
 
 
 def commands(text: str) -> set[str]:
@@ -56,6 +73,10 @@ def allowed(command: str, patterns: list[str]) -> bool:
     return False
 
 
+def shared_bash() -> list[str]:
+    return [m.group(1) for r in SHARED if (m := re.fullmatch(r"Bash\((.+)\)", r))]
+
+
 def skill_text(folder: Path) -> str:
     parts = [(folder / "SKILL.md").read_text(encoding="utf-8")]
     parts += [path.read_text(encoding="utf-8") for path in sorted((folder / "references").rglob("*.md"))]
@@ -63,27 +84,33 @@ def skill_text(folder: Path) -> str:
 
 
 class AllowedToolsTests(unittest.TestCase):
-    def test_every_command_a_skill_gives_is_pre_approved(self):
+    def test_no_skill_pre_approves_more_than_reading(self):
         skills = sorted(path.parent for path in SKILLS.glob("*/SKILL.md"))
         self.assertGreater(len(skills), 20)
+        wider = {f.name: sorted(set(t) - READ_ONLY) for f in skills
+                 if (t := tools((f / "SKILL.md").read_text(encoding="utf-8"))) and set(t) - READ_ONLY}
+        self.assertEqual(wider, {})
+
+    def test_every_read_only_step_of_those_skills_is_approved_by_the_book(self):
+        patterns = shared_bash()
         gaps = []
-        for folder in skills:
-            main = (folder / "SKILL.md").read_text(encoding="utf-8")
-            patterns = bash_patterns(main)
-            if patterns is None:
-                continue
-            for command in sorted(commands(skill_text(folder))):
-                if (folder.name, command) in NOT_RUN or ("*", command) in NOT_RUN:
+        for name in NO_ASK_SKILLS:
+            for command in sorted(commands(skill_text(SKILLS / name))):
+                if (name, command) in ASKS or ("*", command) in ASKS:
                     continue
                 if not allowed(command, patterns):
-                    gaps.append(f"{folder.name}: `{command}`")
-        self.assertEqual(gaps, [], "add a Bash(...) rule to the skill's allowed-tools, or name it in NOT_RUN")
+                    gaps.append(f"{name}: `{command}`")
+        self.assertEqual(gaps, [], "approve it in the Book's .claude/settings.json if it only reads, else name it in ASKS")
+
+    def test_no_step_that_asks_is_approved_by_the_book(self):
+        approved = [f"{skill}: `{command}`" for (skill, command) in ASKS
+                    if skill != "*" and allowed(command, shared_bash())]
+        self.assertEqual(approved, [])
 
     def test_the_matcher_follows_claude_codes_rules(self):
         self.assertTrue(allowed("git diff --stat", ["git diff*"]))
         self.assertTrue(allowed("git fetch", ["git fetch *"]), "a trailing ` *` matches the bare command")
         self.assertFalse(allowed("git fetchall", ["git fetch *"]))
-        self.assertTrue(allowed('python "${CLAUDE_SKILL_DIR}/scripts/x.py" a', ['python "${CLAUDE_SKILL_DIR}/scripts/x.py"*']))
         self.assertFalse(allowed("python devtools/book.py upgrade --target x", ["python devtools/book.py verify*"]))
 
     def test_the_reader_finds_inline_and_fenced_commands_and_skips_prose(self):

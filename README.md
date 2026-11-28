@@ -11,8 +11,10 @@ with the plugin's name in front: `/book:self-review`, `/book:commit`, `/book:che
   must protect everyone who opens it, whether or not they installed this plugin. They come from the
   Book boilerplate.
 
-A skill reads a project's files by their path from the project's root (`CLAUDE.md`, `docs/project.md`),
-and its own helper scripts through `${CLAUDE_SKILL_DIR}`.
+A skill reads a project's files by their path from the project's root (`CLAUDE.md`, `docs/project.md`).
+From 1.0.0 the plugin holds no script: the skills run the Book's own (`devtools/skills/`, Book 1.7.0 and
+later), and pre-approve nothing beyond reading; the Book's `.claude/settings.json` approves the read-only
+commands they run.
 
 ## The skills
 
@@ -63,7 +65,7 @@ Book template v1.6.0 to v1.6.3 need this plugin at 0.7.0 or later (its `plugin_m
 `/book:check-sources` proposes each question's State. From 0.8.0 the skills take the base branch from a Book's
 `base_ref` and the protected branches from its settings, not a fixed `dev`; `/book:raise close` closes a fixed
 defect before its review; `/book:fact-check before-build` writes the tests a module owes into the matrix before
-its code; and `/book:progress` suggests tickets, never creating one. In a 1.6 Book `/book:fact-check` writes the requirements register (`docs/requirements/`), `/book:sync-sources` marks a changed requirement `REVERIFY`, and `/book:ship` and `/book:peer-review` check the Git host first, as `book pr` works with Bitbucket only. 0.8.1 changes no skill: the plugin's README says what it runs and sends, with example prompts, troubleshooting and support, and `PRIVACY.md` is its privacy policy, for Anthropic's plugin directory. From 0.9.0 the plugin works on any codebase: `/book:setup` fetches the Book release it names (v1.6.8) into a repository that has none, and every other skill, in a repository without a Book, offers `/book:setup` instead of failing.
+its code; and `/book:progress` suggests tickets, never creating one. In a 1.6 Book `/book:fact-check` writes the requirements register (`docs/requirements/`), `/book:sync-sources` marks a changed requirement `REVERIFY`, and `/book:ship` and `/book:peer-review` check the Git host first, as `book pr` works with Bitbucket only. 0.8.1 changes no skill: the plugin's README says what it runs and sends, with example prompts, troubleshooting and support, and `PRIVACY.md` is its privacy policy, for Anthropic's plugin directory. From 0.9.0 the plugin works on any codebase: `/book:setup` fetches the Book release it names (v1.7.0) into a repository that has none, and every other skill, in a repository without a Book, offers `/book:setup` instead of failing.
 
 ## Use it
 
@@ -78,7 +80,7 @@ A project names it in its shared `.claude/settings.json` (`extraKnownMarketplace
 ## Change it
 
 Edit the skills here, bump `version` in `plugins/book/.claude-plugin/plugin.json`, and run these before
-committing. Push this plugin's release tag (v0.9.0) before the boilerplate release whose settings pin it (v1.6.0).
+committing. Push this plugin's release tag (v1.0.0) before the boilerplate release whose settings pin it (v1.6.0).
 
 ```
 python tests/run.py
@@ -86,13 +88,10 @@ claude plugin validate plugins/book
 claude plugin validate .
 ```
 
-`tests/run.py` runs the self-tests of the skills' helper scripts and then `tests/check_skills.py`, which
+`tests/run.py` runs the plugin's self-tests and then `tests/check_skills.py`, which
 checks every skill and agent loads: frontmatter, names, a `## What next` section, each description at
 most 1,024 characters and all of them together under 9,000. It needs Python 3.11 or later and git, and
-nothing else. A helper script finds the project from the folder it is run in (its git top level) and
-reads the ledgers with that project's own `devtools/checks/ledger_ids.py` (and `/book:check-guides`, the
-owner rule with its `devtools/checks/check-fe-guides.py`); the tests use copies of them from the
-boilerplate in `tests/fixtures/`.
+nothing else. The skills' scripts, and their self-tests, are in the Book boilerplate's `devtools/skills/`.
 
 ## Licence
 

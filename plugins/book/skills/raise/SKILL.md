@@ -6,14 +6,13 @@ description: >
   Writes each entry in the house shape with the next free id, a batch only once approved, and moves a
   fixed row to the archive. Drafts FSD comments, never posts them. Not for fixing the defect.
 argument-hint: defect | question | <a list to sort> | close <D id>
-allowed-tools: Read, Grep, Glob, Bash(git status*), Bash(git log*), Bash(git show*), Bash(git fetch*), Bash(git branch*), Bash(python "${CLAUDE_SKILL_DIR}/scripts/next_id.py"*), Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/next_id.py"*), Bash(python devtools/checks/check-book.py*), Bash(python3 devtools/checks/check-book.py*), Bash(python devtools/book.py config*), Bash(python3 devtools/book.py config*)
+allowed-tools: Read, Grep, Glob
 ---
 
 # /book:raise defect | question | a list | close — each row written right
 
-*`${CLAUDE_SKILL_DIR}` below is this skill's folder, the one that holds this `SKILL.md` (the base directory shown when the skill loads). If it reaches you unexpanded, write that folder's absolute path in its place; never run a command with the literal text.*
-
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*An older Book?* A Book before 1.7.0 has no `devtools/skills/`, where the scripts this skill runs live: say `/book:upgrade` brings them, and stop.
 
 A defect or a question exists only once it is in its ledger: a finding left in a chat or a pull request
 dies with it. This skill writes entries in the shape `docs/CLAUDE.md` sets (*Defects*, *Questions*,
@@ -36,7 +35,7 @@ say why you lean one way and ask.
 
 ```
 git fetch
-python "${CLAUDE_SKILL_DIR}/scripts/next_id.py"
+python devtools/skills/next_id.py
 ```
 
 It reads the highest id on the base, on every branch and in the working tree, so two branches never

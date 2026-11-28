@@ -1,6 +1,6 @@
 ---
 name: fact-check
-allowed-tools: Read, Grep, Glob, Edit(docs/Audit/**), Write(docs/Audit/**), Edit(docs/requirements/**), Write(docs/requirements/**), Bash(git log*), Bash(git show*), Bash(git diff*), Bash(git grep*), Bash(git ls-files*), Bash(git rev-parse*), Bash(git fetch*), Bash(python devtools/book.py config*), Bash(python3 devtools/book.py config*), Bash(pdftotext *), Bash(ls *), Bash(python3 devtools/book.py fsd-page*), Bash(python devtools/book.py fsd-page*), Bash(diff *), Bash(python devtools/checks/check-book.py*), Bash(python3 devtools/checks/check-book.py*)
+allowed-tools: Read, Grep, Glob
 description: >
   Use when asked whether the code matches the FSD, whether a plan captured everything it requires, or to
   build the requirements record (the register in a 1.6 Book) — before a release, after a module is Built, or

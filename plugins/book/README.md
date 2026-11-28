@@ -55,21 +55,14 @@ account anywhere.
 Every skill reports or asks before it changes a file, and waits for a yes before anything leaves your
 computer. The plugin has no telemetry and no server of its own: see [PRIVACY.md](PRIVACY.md).
 
-- **Commands it may run without asking** (each skill lists them in its `allowed-tools`): read-only `git`
-  commands, `git fetch`, the project's own `python devtools/book.py` reports and checks, and edits to the
-  documents the skill owns (for example `docs/Audit/**` for `/book:fact-check`).
-- **Its scripts** are plain Python, plus one PowerShell script, all readable in `skills/*/scripts/`:
-
-| Script | What it does | Network |
-|---|---|---|
-| `raise/scripts/next_id.py` | The next free defect and question id across every branch | none (local `git`) |
-| `check-guides/scripts/guides_check.py` | Compares each front-end guide with the API contracts and the code | none (local `git`) |
-| `check-permissions/scripts/permission_map.py` | Lists the permissions the code declares and uses | none |
-| `sync-sources/scripts/fsd_diff.py` | Compares two FSD versions section by section | none (`pdftotext`, `git diff`) |
-| `sync-sources/scripts/fsd_comments.py` | Shortens the FSD comments the Drive connector returned | none |
-| `sync-sources/scripts/heading_guard.py` | Checks a trim kept every heading and claim | none (local `git`) |
-| `sync-sources/scripts/id_status.py` | Lists defect and question ids and their status | none (local `git`) |
-| `publish-guides/Publish-FeGuidesToDrive.ps1` | Uploads the guides to the team's Drive folder | Google Drive, through your own `rclone` |
+- **The plugin holds no script and pre-approves nothing but reading files** (`Read`, `Grep`, `Glob`). It is
+  instructions only.
+- **The commands its skills run** are the Book's, in your own repository, readable there: `devtools/book.py`,
+  the checks in `devtools/checks/`, and the skills' scripts in `devtools/skills/` (the next free defect id,
+  the guide and permission checks, the FSD comparisons, and the one PowerShell script that uploads the
+  front-end guides to Drive through your own `rclone`). The Book's `.claude/settings.json` lets the
+  read-only ones (`git log`, `git diff`, the Book's reports and checks) run without asking; everything
+  that changes a file, a branch or anything outside your computer asks you first.
 
 - **Outside services**, each only on the skill that needs it and with your own credentials: Bitbucket
   (`/book:peer-review`, `/book:ship`), Google Drive (`/book:publish-guides`, `/book:check-sources`), Jira,
@@ -87,8 +80,10 @@ computer. The plugin has no telemetry and no server of its own: see [PRIVACY.md]
 - **A skill is missing or has an old name**: run `claude plugin marketplace update book-plugins`, then
   restart Claude Code. A Book pins a version in `.claude/settings.json`; `/book:upgrade` moves it.
 - **`book verify` says NOT READY**: it names each gap and the file to fill; `/book:setup` walks them.
-- **A command keeps asking for approval**: that skill does not pre-approve it, by design. Approve it in
-  the session, or add it to your own permission rules.
+- **A command keeps asking for approval**: only read-only commands are pre-approved, in the Book's
+  `.claude/settings.json`; one that changes something asks, by design. Approve it in the session.
+- **"An older Book"** or **`devtools/skills/` not found**: the Book is older than 1.7.0, which brought the
+  skills' scripts into the repository. Run `/book:upgrade`.
 - **`/book:peer-review` or `/book:ship` cannot reach the Git host**: `book pr` works with Bitbucket
   only; on another host, open the pull request by hand.
 

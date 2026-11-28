@@ -5,7 +5,7 @@ description: >
   release". Runs the drift report, stops on conflicts, applies what the project never changed, carries
   the new settings by hand, then verify, review, local CI and the pull request. Not for a new Book or
   verifying one (/book:setup).
-allowed-tools: Read, Grep, Glob, Bash(git status*), Bash(git log*), Bash(git diff*), Bash(git fetch*), Bash(git show*), Bash(git branch --show-current*), Bash(python devtools/book.py verify*), Bash(python3 devtools/book.py verify*), Bash(python devtools/checks/check-*), Bash(python3 devtools/checks/check-*), Bash(python devtools/checks/run-self-tests.py*), Bash(python3 devtools/checks/run-self-tests.py*), Bash(sh devtools/checks/ci-local.sh*), Bash(python devtools/book.py upgrade*), Bash(python3 devtools/book.py upgrade*), Bash(python devtools/book.py defects*), Bash(python3 devtools/book.py defects*), Bash(python devtools/book.py requirements*), Bash(python3 devtools/book.py requirements*), Bash(git tag -l*), Bash(git tag --list*)
+allowed-tools: Read, Grep, Glob
 ---
 
 # /book:upgrade — the project's Book, at the newer release

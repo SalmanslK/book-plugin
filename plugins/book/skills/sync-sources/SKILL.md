@@ -9,8 +9,6 @@ description: >
 
 # /book:sync-sources — requirements → docs → code
 
-*`${CLAUDE_SKILL_DIR}` below is this skill's folder, the one that holds this `SKILL.md` (the base directory shown when the skill loads). If it reaches you unexpanded, write that folder's absolute path in its place; never run a command with the literal text.*
-
 This skill **orchestrates** the other skills of this plugin; it does not replace them. Each
 phase names the skill that owns it — load that skill and follow it. What this file adds:
 
@@ -18,11 +16,12 @@ phase names the skill that owns it — load that skill and follow it. What this 
 - how to run it **without re-reading the same docs** three times;
 - the lessons from the first full run (a full run spends millions of subagent tokens).
 
-Its helper scripts are in [`${CLAUDE_SKILL_DIR}/scripts/`](scripts/); run them from the repository root. Read
+Its helper scripts are the Book's, in `devtools/skills/`; run them from the repository root. Read
 [`references/parallel-agents.md`](references/parallel-agents.md) before fanning out to subagents.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*An older Book?* A Book before 1.7.0 has no `devtools/skills/`, where the scripts this skill runs live: say `/book:upgrade` brings them, and stop.
 
 ## Why this order
 
@@ -88,14 +87,14 @@ and say which applied, in the report:
    Metadata first; diff a source only if it moved.
 2. **The FSD change list is the Part 3 entry `/book:check-sources` just wrote** — new requirements,
    corrections, renames, what did not change, section by section. Reuse it; do not diff again.
-   `python "${CLAUDE_SKILL_DIR}/scripts/fsd_diff.py" OLD.pdf NEW.pdf --out <scratch>` is for what that entry does not cover: a pass
+   `python devtools/skills/fsd_diff.py OLD.pdf NEW.pdf --out <scratch>` is for what that entry does not cover: a pass
    spanning two or more revisions (diff the oldest against the newest), or a section's size. A heading
    inserted renumbers the ones after it; note it.
 3. **Comment threads, on every run:** `/book:check-sources all` has already saved today's
    `requirements/fsd/comment-threads - <date>.md` — read every thread in it new since the last
    check; the BA answers there without editing the text. **Do not run `fsd-threads --save` again**:
    the tool allows one save a day. (Threads not saved — no sign-in: the Drive connector's comment
-   export, then `python "${CLAUDE_SKILL_DIR}/scripts/fsd_comments.py" <json> --since <last check> --out <scratch>`.)
+   export, then `python devtools/skills/fsd_comments.py <json> --since <last check> --out <scratch>`.)
 4. **Summarise a big new section with an agent.** When a section is written for the first time, a
    **sonnet** agent reads it from the scratch copy and returns a dense summary and its ambiguities,
    so the main context never loads a thousand lines of FSD.
@@ -103,7 +102,7 @@ and say which applied, in the report:
    numbered list, `path:line` evidence. New text or a comment that contradicts built code is a
    `defects.md` row; where the FSD text and a BA comment disagree, it is a **question** in
    `open-questions.md`, not a defect.
-6. **Sweep the open questions and defects.** Start with `python "${CLAUDE_SKILL_DIR}/scripts/id_status.py"` (rows in the wrong
+6. **Sweep the open questions and defects.** Start with `python devtools/skills/id_status.py` (rows in the wrong
    section, citations whose status looks wrong — candidates only); a duplicate D or Q id is
    `devtools/checks/check-book.py`'s, which fails pre-commit and CI on one. Then one
    **sonnet** agent checks what the script cannot: an open question answered by the new text or a
@@ -159,7 +158,7 @@ Commit.
 
 ### Phase 3 — `/book:check-consistency`: Review, then Harmonize the safe items
 
-1. **Checks first:** `python "${CLAUDE_SKILL_DIR}/scripts/id_status.py"` and `python devtools/checks/check-book.py`; each area
+1. **Checks first:** `python devtools/skills/id_status.py` and `python devtools/checks/check-book.py`; each area
    agent gets its share as known candidates, so it reads for contradictions and duplication, not ids
    and links.
 2. **Each area agent audits its files**, grepping the whole set for its own concepts, and reports

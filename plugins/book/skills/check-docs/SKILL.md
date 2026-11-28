@@ -5,7 +5,7 @@ description: >
   after a run of merges, or when a branch that changed docs/ is about to open its PR. Audits both ways,
   reports with evidence and stops for approval. Not for refreshing docs from code already trusted
   (book:update-docs), nor docs against each other (book:check-consistency).
-allowed-tools: Read, Grep, Glob, Bash(git diff*), Bash(git log*), Bash(git ls-files*), Bash(git show*), Bash(git grep*), Bash(pdftotext *), Bash(python3 devtools/checks/check-book.py*), Bash(python devtools/checks/check-book.py*), Bash(python3 devtools/checks/test-trend.py*), Bash(python devtools/checks/test-trend.py*), Bash(python3 devtools/checks/gen-api-contracts.py --check*), Bash(python devtools/checks/gen-api-contracts.py --check*), Bash(git fetch*), Bash(dotnet build*), Bash(dotnet test*)
+allowed-tools: Read, Grep, Glob
 ---
 
 You are auditing whether this repository's **code and its documentation agree**.

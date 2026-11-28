@@ -27,7 +27,8 @@ the skill says it will. Skills that change files show the change or ask first.
 
 ## Outside services, and when they are reached
 
-None of the plugin's own scripts makes a network call, with one exception (`Publish-FeGuidesToDrive.ps1`,
+The plugin holds no script. The scripts its skills run are the Book's, in your repository's
+`devtools/skills/`, and none of them makes a network call, with one exception (`Publish-FeGuidesToDrive.ps1`,
 below). The others run only `git` and, for PDFs, `pdftotext` on your computer.
 
 | Skill | Service | What is sent | Whose credentials |

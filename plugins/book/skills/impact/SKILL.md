@@ -4,7 +4,7 @@ description: >
   Use when asked what a change reaches — "what does this branch touch", "what does this FSD change land
   on". Lists the modules, requirement ids, tests to run, FE guides, plans and generated docs to update,
   and the risk tier. Changes no code. Not for a review (book:self-review) or an audit (book:fact-check).
-allowed-tools: Read, Grep, Glob, Bash(python3 devtools/book.py impact*), Bash(python devtools/book.py impact*), Bash(git diff*), Bash(git log*), Bash(git status*), Bash(git grep*), Bash(python devtools/book.py config*), Bash(python3 devtools/book.py config*), Bash(sh devtools/checks/ci-local.sh*)
+allowed-tools: Read, Grep, Glob
 ---
 
 # Impact analyzer

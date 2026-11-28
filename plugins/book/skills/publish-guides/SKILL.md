@@ -7,8 +7,6 @@ description: >
   or correcting a guide (that happens in the repository) or for any other Doc.
 ---
 
-*`${CLAUDE_SKILL_DIR}` below is this skill's folder, the one that holds this `SKILL.md` (the base directory shown when the skill loads). If it reaches you unexpanded, write that folder's absolute path in its place; never run a command with the literal text.*
-
 You are publishing **the repository's front-end integration guides to the FE
 team's Google Drive folder**.
 
@@ -22,6 +20,7 @@ this skill keeps it.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*An older Book?* A Book before 1.7.0 has no `devtools/skills/`, where the scripts this skill runs live: say `/book:upgrade` brings them, and stop.
 
 ## Before you start: this Book has the fe-guides pack
 
@@ -90,7 +89,7 @@ does not explain stops the publish: tell the user what failed, and publish nothi
 
 Everything mechanical is in
 [`Publish-FeGuidesToDrive.ps1`](Publish-FeGuidesToDrive.ps1) beside this file
-(`Get-Help "${CLAUDE_SKILL_DIR}\Publish-FeGuidesToDrive.ps1" -Detailed` from the repository root, for its parameters). The
+(`Get-Help devtools\skills\Publish-FeGuidesToDrive.ps1 -Detailed` from the repository root, for its parameters). The
 skill's own work is the part a script cannot do: **deciding which existing Doc is
 which guide, and getting the user's agreement before anything is renamed.**
 
@@ -120,7 +119,7 @@ branch's guides, which is usually what the question means.
 ### Step 2 — Dry run, and read the two lists at the bottom
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File "${CLAUDE_SKILL_DIR}\Publish-FeGuidesToDrive.ps1" -DryRun
+powershell -NoProfile -ExecutionPolicy Bypass -File devtools\skills\Publish-FeGuidesToDrive.ps1 -DryRun
 ```
 
 Nothing is renamed, created or uploaded. What the dry run *does* touch on Drive,
@@ -211,7 +210,7 @@ and the table with those guides showing `renamed, would update`.
 ### Step 4 — Publish
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File "${CLAUDE_SKILL_DIR}\Publish-FeGuidesToDrive.ps1" -Verify [-Worktree -WorktreeRoot <root>] [-RenameMap <path>]
+powershell -NoProfile -ExecutionPolicy Bypass -File devtools\skills\Publish-FeGuidesToDrive.ps1 -Verify [-Worktree -WorktreeRoot <root>] [-RenameMap <path>]
 ```
 
 In order: the renames, then a first upload of the guides that have no Doc (so

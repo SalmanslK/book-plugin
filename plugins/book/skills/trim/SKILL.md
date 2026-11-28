@@ -6,9 +6,8 @@ description: >
   of two disagreeing sources is right (book:check-consistency, book:check-docs).
 ---
 
-*`${CLAUDE_SKILL_DIR}` below is this skill's folder, the one that holds this `SKILL.md` (the base directory shown when the skill loads). If it reaches you unexpanded, write that folder's absolute path in its place; never run a command with the literal text.*
-
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*An older Book?* A Book before 1.7.0 has no `devtools/skills/`, where the scripts this skill runs live: say `/book:upgrade` brings them, and stop.
 
 You are gardening this repository's documentation: **minimum sufficient content
 that preserves everything needed to understand, build, audit, and correctly
@@ -171,7 +170,7 @@ After applying changes (a trim keeps every claim — it does not re-check claims
 against the FSD or the code; that is `book:check-docs`):
 
 1. **Run the tools, both must pass.**
-   `python3 "${CLAUDE_SKILL_DIR}/../sync-sources/scripts/heading_guard.py" --claims` —
+   `python3 devtools/skills/heading_guard.py --claims` —
    every heading, id, link target and number the changed files held before still
    there, moves between changed files included — and
    `python3 devtools/checks/check-book.py` (links, anchors, owners, history). Each

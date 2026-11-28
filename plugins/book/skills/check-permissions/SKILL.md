@@ -4,12 +4,10 @@ description: >
   Use to check who may do what: FSD role rules changed, a module added, before a QA build. Sets the
   FSD's role rules against authorization §2 and the code; reports gaps. Writes nothing.
 argument-hint: "[module | branch | all]"
-allowed-tools: Read, Grep, Glob, Bash(git diff*), Bash(git log*), Bash(git grep*), Bash(git ls-files*), Bash(git branch*), Bash(python devtools/book.py fsd-page*), Bash(python3 devtools/book.py fsd-page*), Bash(pdftotext *), Bash(python "${CLAUDE_SKILL_DIR}/scripts/permission_map.py"*), Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/permission_map.py"*)
+allowed-tools: Read, Grep, Glob
 ---
 
 # /book:check-permissions [module | branch | all] — who may do what, three ways
-
-*`${CLAUDE_SKILL_DIR}` below is this skill's folder, the one that holds this `SKILL.md` (the base directory shown when the skill loads). If it reaches you unexpanded, write that folder's absolute path in its place; never run a command with the literal text.*
 
 **Who may do what** lives in three places, and they drift apart:
 
@@ -33,6 +31,7 @@ route, and the FSD's roles can be given it"** — not as a seeded grant.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*An older Book?* A Book before 1.7.0 has no `devtools/skills/`, where the scripts this skill runs live: say `/book:upgrade` brings them, and stop.
 
 ## Scope — decide it first
 
@@ -47,7 +46,7 @@ Say the scope in the report's first line.
 ## 1. The mechanical half — run the script
 
 ```
-python3 "${CLAUDE_SKILL_DIR}/scripts/permission_map.py"
+python3 devtools/skills/permission_map.py
 ```
 
 It reads §2, the code's catalogue and the contracts, and prints: the catalogue differences (§2 against

@@ -5,12 +5,11 @@ description: >
   guide is wrong", before a QA build or /book:publish-guides. Checks every guide against
   the contracts, the source and the ledgers; reports each CURRENT or STALE with evidence, then stops for
   approval. Not for code against the FSD (/book:fact-check) or other docs (/book:check-docs).
-allowed-tools: Read, Grep, Glob, Bash(git show*), Bash(git log*), Bash(git grep*), Bash(git ls-tree*), Bash(git rev-list*), Bash(git rev-parse*), Bash(git diff*), Bash(git fetch*), Bash(python "${CLAUDE_SKILL_DIR}/scripts/guides_check.py"*), Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/guides_check.py"*), Bash(python devtools/checks/gen-api-contracts.py --check*), Bash(python3 devtools/checks/gen-api-contracts.py --check*), Bash(python devtools/checks/check-book.py*), Bash(python3 devtools/checks/check-book.py*), Bash(python devtools/checks/check-fe-guides.py*), Bash(python3 devtools/checks/check-fe-guides.py*), Bash(python devtools/book.py config*), Bash(python3 devtools/book.py config*)
+allowed-tools: Read, Grep, Glob
 ---
 
-*`${CLAUDE_SKILL_DIR}` below is this skill's folder, the one that holds this `SKILL.md` (the base directory shown when the skill loads). If it reaches you unexpanded, write that folder's absolute path in its place; never run a command with the literal text.*
-
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*An older Book?* A Book before 1.7.0 has no `devtools/skills/`, where the scripts this skill runs live: say `/book:upgrade` brings them, and stop.
 
 You are checking **the front-end integration guides**: the documents the FE team builds against and
 cannot check themselves, because they do not read this repository.
@@ -62,7 +61,7 @@ that is a code finding (a `defects.md` row, or `/book:fact-check`), not a guide 
 ## Step 1 — The mechanical lists
 
 ```
-python "${CLAUDE_SKILL_DIR}/scripts/guides_check.py" --ref <base_ref> [--json]
+python devtools/skills/guides_check.py --ref <base_ref> [--json]
 ```
 
 Also run `python devtools/checks/gen-api-contracts.py --check` where the stack has a generator: a stale

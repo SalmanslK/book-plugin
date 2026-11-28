@@ -5,7 +5,7 @@ description: >
   branch against the team's review checklist. Read-only: prints a READY or NOT READY verdict
   and records it, which `book pr open` requires. For an
   open PR use book:peer-review; for FSD traceability, book:fact-check.
-allowed-tools: Read, Grep, Glob, Bash(python3 devtools/book.py reviewed *), Bash(python devtools/book.py reviewed *), Bash(python3 devtools/book.py fingerprint), Bash(python devtools/book.py fingerprint), Bash(python3 devtools/book.py review-scope*), Bash(python devtools/book.py review-scope*), Bash(git diff*), Bash(git log*), Bash(git status*), Bash(git merge-base*), Bash(git rev-parse*), Bash(git ls-files*), Bash(git show*), Bash(git fetch*), Bash(python devtools/book.py config*), Bash(python3 devtools/book.py config*), Bash(pdftotext *), Bash(ls *), Bash(python3 devtools/book.py fsd-page*), Bash(python devtools/book.py fsd-page*), Bash(python3 devtools/checks/check-book.py*), Bash(python devtools/checks/check-book.py*)
+allowed-tools: Read, Grep, Glob
 ---
 
 *`${CLAUDE_SKILL_DIR}` below is this skill's folder, the one that holds this `SKILL.md` (the base directory shown when the skill loads). If it reaches you unexpanded, write that folder's absolute path in its place; never run a command with the literal text.*
