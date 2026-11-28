@@ -41,7 +41,7 @@ Nothing is guessed: an answer the person has not given stays an empty string, wh
 
 ### 0. A repository with no Book yet: fetch the Book
 
-**The Book release this plugin installs:** `v1.7.0`, from `https://github.com/SalmanslK/book-boilerplate`.
+**The Book release this plugin installs:** `v1.7.1`, from `https://github.com/SalmanslK/book-boilerplate`.
 
 If `devtools/book.py` is there, the repository has a Book: go to step 1. If it is not, the Book's command
 comes from that release, once:
@@ -55,11 +55,13 @@ comes from that release, once:
 3. Make the folder and fetch the release into it:
    ```sh
    python -c "import tempfile; print(tempfile.mkdtemp(prefix='book-template-'))"
-   git clone --quiet --depth 1 --branch v1.7.0 https://github.com/SalmanslK/book-boilerplate "<folder>/book"
+   git clone --quiet --depth 1 --branch v1.7.1 https://github.com/SalmanslK/book-boilerplate "<folder>/book"
    ```
    From here `<template>` is `<folder>/book`, and the Book's command is
    `python <template>/devtools/book.py`. Step 1's verify waits until init has installed the Book.
-4. Go on with step 2. After step 4's init, delete `<folder>` and say so.
+4. Go on with step 2. After step 4's init, delete `<folder>` and say so: `rm -rf "<folder>"`, or in
+   PowerShell `Remove-Item -Recurse -Force "<folder>"` (git marks some of its files read-only, which a plain
+   delete skips). Check it is gone.
 
 ### 1. Verify first, always
 
