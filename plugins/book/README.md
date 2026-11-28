@@ -7,9 +7,9 @@ plan a feature, raise a defect or a question, review a branch or a pull request,
 check the client's requirements, keep the docs consistent, track progress, and set up or upgrade a
 Book. Skills are called with the plugin's name in front, such as `/book:self-review` or `/book:plan`.
 
-It works only on a project made from the Book boilerplate. The project keeps its own docs, settings,
-checks and guard; this plugin reads them from the project's root and runs the project's command,
-`python devtools/book.py`.
+It works on any codebase, in any language. The Book itself (its docs, settings, checks and guard) lives
+in the project's own repository; `/book:setup` installs it there, and every other skill then reads it
+from the project's root and runs the project's command, `python devtools/book.py`.
 
 ## Install
 
@@ -20,6 +20,18 @@ claude plugin install book@book-plugins
 
 A Book names the plugin in its shared `.claude/settings.json`, pinned to a release tag, so everyone who
 opens the project is offered the same version.
+
+## Use it on your own codebase
+
+It needs git and Python 3.11 or later; nothing else, whatever language the code is in.
+
+1. Install the plugin (above) and open your repository in Claude Code.
+2. Run `/book:setup`. It asks a few questions (the product's name, its branches, its tracker), downloads the
+   Book release it is pinned to (once, after your yes, into a temporary folder it removes afterwards),
+   installs the Book into your repository on a `chore/book-setup-<name>` branch, and checks it. An existing
+   repository keeps every file it has: setup only adds what is missing.
+3. Fill what `book verify` lists as `TO FILL` (the specification, the owners), then start with `/book:plan`
+   or `/book:flow`.
 
 ## Try it
 
@@ -66,8 +78,12 @@ computer. The plugin has no telemetry and no server of its own: see [PRIVACY.md]
 
 ## Troubleshooting
 
-- **"devtools/book.py not found"**: the project is not a Book. Run `/book:setup` there, or open
+- **"No Book here"** or **"devtools/book.py not found"**: the repository has no Book yet. Run
+  `/book:setup`; it installs one. To try the plugin first, open
   [book-demo](https://github.com/SalmanslK/book-demo).
+- **`/book:setup` cannot download the Book**: it needs git, Python 3.11+ and access to github.com. Behind a
+  proxy, clone `https://github.com/SalmanslK/book-boilerplate` at the tag `/book:setup` names yourself, and
+  tell it where the copy is.
 - **A skill is missing or has an old name**: run `claude plugin marketplace update book-plugins`, then
   restart Claude Code. A Book pins a version in `.claude/settings.json`; `/book:upgrade` moves it.
 - **`book verify` says NOT READY**: it names each gap and the file to fill; `/book:setup` walks them.

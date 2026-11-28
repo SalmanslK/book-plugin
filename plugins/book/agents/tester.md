@@ -21,4 +21,5 @@ You prove the Book's tooling works. Read `tests/CLAUDE.md` first.
 5. Never skip, delete or weaken a failing test, and never change the code under test to make a test pass
    without saying so. Never run a deploy, SSH, or anything that reaches the network.
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
+*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
 

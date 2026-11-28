@@ -13,6 +13,7 @@ truth for what the system *should* do.** That distinction is the whole skill. Ge
 it wrong and you will faithfully document a bug as a design.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
+*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
 
 ---
 

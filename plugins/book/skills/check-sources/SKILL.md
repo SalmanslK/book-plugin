@@ -22,6 +22,7 @@ wrong**, and nothing in the code, tests or docs will contradict it. Every other 
 reasons from the snapshot, so run this **first** when requirements are in play.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
+*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
 
 ---
 

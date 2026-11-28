@@ -13,6 +13,8 @@ allowed-tools: Read, Grep, Glob, Bash(git status*), Bash(git log*), Bash(git sho
 
 *`${CLAUDE_SKILL_DIR}` below is this skill's folder, the one that holds this `SKILL.md` (the base directory shown when the skill loads). If it reaches you unexpanded, write that folder's absolute path in its place; never run a command with the literal text.*
 
+*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+
 A defect or a question exists only once it is in its ledger: a finding left in a chat or a pull request
 dies with it. This skill writes entries in the shape `docs/CLAUDE.md` sets (*Defects*, *Questions*,
 *Ids — D, Q*), so the checks pass on the first try. It never fixes the defect and never answers the

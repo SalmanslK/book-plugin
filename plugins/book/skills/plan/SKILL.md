@@ -15,6 +15,8 @@ allowed-tools: Read, Grep, Glob, Bash(git status*), Bash(git log*), Bash(git sho
 *Features*). This skill writes the plan's first draft from the specification — never from what seems
 likely — and stops for the person to approve it before any code is written.
 
+*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+
 ## Must never
 
 - guess a requirement. What the FSD does not settle is `[PROPOSED]` in the plan and a question in

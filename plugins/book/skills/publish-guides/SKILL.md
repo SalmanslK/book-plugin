@@ -21,6 +21,7 @@ That is what makes this more than an upload: **a Doc's URL is a promise**, and
 this skill keeps it.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
+*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
 
 ## Before you start: this Book has the fe-guides pack
 

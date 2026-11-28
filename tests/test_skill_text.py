@@ -240,6 +240,38 @@ class GitHostTests(unittest.TestCase):
             self.assertIn("**`book pr` works with Bitbucket only**", skill(name), name)
 
 
+NO_BOOK = ("*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, "
+           "which installs one, and do nothing else.")
+RELEASE = re.compile(r"\*\*The Book release this plugin installs:\*\* `(v\d+\.\d+\.\d+)`, from "
+                     r"`https://github\.com/SalmanslK/book-boilerplate`")
+
+
+class AnyRepositoryTests(unittest.TestCase):
+    """From 0.9.0 the plugin works on any codebase: /book:setup installs the Book, the rest offer it."""
+
+    def test_every_skill_and_agent_but_flow_and_setup_offers_setup_where_there_is_no_book(self):
+        files = [p for p in sorted(SKILLS.glob("*/SKILL.md")) if p.parent.name not in ("flow", "setup")]
+        files += sorted((SKILLS.parent / "agents").glob("*.md"))
+        missing = [p.relative_to(SKILLS.parent).as_posix() for p in files
+                   if NO_BOOK not in p.read_text(encoding="utf-8")]
+        self.assertEqual(missing, [])
+
+    def test_setup_fetches_exactly_the_release_it_names_after_a_yes_and_removes_it(self):
+        text = skill("setup")
+        named = RELEASE.search(text)
+        self.assertIsNotNone(named, "setup names the one Book release it installs")
+        tag = named.group(1)
+        self.assertEqual(sorted(set(re.findall(r"--branch (v[\d.]+)", text))), [tag], "the clone takes that tag")
+        self.assertIn("wait for the person's yes", text)
+        self.assertIn("delete `<folder>`", text)
+        self.assertIn("--target .", text)
+
+    def test_the_readme_names_the_release_setup_installs(self):
+        tag = RELEASE.search(skill("setup")).group(1)
+        readme = (SKILLS.parents[2] / "README.md").read_text(encoding="utf-8")
+        self.assertIn(f"fetches the Book release it names ({tag})", readme)
+
+
 class CommandNameTests(unittest.TestCase):
     def test_no_skill_or_agent_runs_the_command_by_its_old_name(self):
         # From 0.6.0 every Book that pins the plugin is on template 1.5.0, where factory.py is no command:

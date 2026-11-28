@@ -12,6 +12,8 @@ You are writing **one QA build's release notes**: a dated snapshot of what that 
 and the front-end team. It is a record, like the archive: **once merged it is never edited.** A later
 correction goes in the next build's notes.
 
+*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+
 **Your first deliverable is a draft, not a file.**
 
 ## Before you start: this Book has the fe-guides pack

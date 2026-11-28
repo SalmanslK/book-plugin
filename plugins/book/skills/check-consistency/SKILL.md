@@ -9,6 +9,8 @@ allowed-tools: Read, Grep, Glob, Bash(git diff*), Bash(git log*), Bash(git ls-fi
 
 You are making a project's documentation **work as one system**.
 
+*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+
 Every document has a job. Concepts have one home and are referenced from
 everywhere else. Nothing contradicts anything. That is the whole skill:
 

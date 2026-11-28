@@ -1,10 +1,10 @@
 ---
 name: setup
 description: >
-  Use to set up the Book in a new repository or to check an existing one is ready — "set up the Book
-  here", "is this repo ready", "verify the Book". Asks the person for every answer, runs `book
-  init` (creates only what is absent) and `book verify`, and reports READY, READY WITH GAPS or
-  NOT READY. Not for taking a Book to a newer template (book:upgrade) or fixing what verify finds in the
+  Use to set up the Book in any repository, new or existing, or to check one is ready — "set up the
+  Book here", "is this repo ready", "verify the Book". Fetches the Book's pinned release where the
+  repository has none, asks the person for every answer, runs `book init` (creates only what is
+  absent) and `book verify`, and reports READY, READY WITH GAPS or NOT READY. Not for taking a Book to a newer template (book:upgrade) or fixing what verify finds in the
   documents.
 ---
 
@@ -32,10 +32,34 @@ Nothing is guessed: an answer the person has not given stays an empty string, wh
 - set the guard to `warn`, edit `settings.local.json`, point `core.hooksPath` anywhere but
   `.githooks`, or skip hooks;
 - commit to a protected branch — work on `chore/book-setup-<slug>`, cut from the base with `--no-track`;
+- download anything but the Book release named in step 0, from anywhere but its repository, or before
+  the person says yes; or leave the downloaded copy behind;
 - delete a branch, or a file this run did not create;
 - report a check that could not run as passed — `COULD NOT CHECK` is written as it is.
 
 ## Steps
+
+### 0. A repository with no Book yet: fetch the Book
+
+**The Book release this plugin installs:** `v1.6.8`, from `https://github.com/SalmanslK/book-boilerplate`.
+
+If `devtools/book.py` is there, the repository has a Book: go to step 1. If it is not, the Book's command
+comes from that release, once:
+
+1. Check what it needs, and stop with what is missing: `git --version`, and `python --version` 3.11 or later
+   (`python3` where `python` is absent). Say the Book runs on any language: its core needs nothing else.
+2. Say what will happen — one download of the Book release above into a temporary folder outside the
+   repository, removed at the end — and wait for the person's yes. A person who has a copy of that
+   release already (behind a proxy, say) names its folder: that folder is `<template>`, nothing is
+   downloaded, and nothing of theirs is deleted.
+3. Make the folder and fetch the release into it:
+   ```sh
+   python -c "import tempfile; print(tempfile.mkdtemp(prefix='book-template-'))"
+   git clone --quiet --depth 1 --branch v1.6.8 https://github.com/SalmanslK/book-boilerplate "<folder>/book"
+   ```
+   From here `<template>` is `<folder>/book`, and the Book's command is
+   `python <template>/devtools/book.py`. Step 1's verify waits until init has installed the Book.
+4. Go on with step 2. After step 4's init, delete `<folder>` and say so.
 
 ### 1. Verify first, always
 
@@ -71,7 +95,7 @@ Ask in plain words, one at a time, and write each into `book.toml` at the reposi
 |---|---|
 | `name`, `slug`, `env_prefix` | The product's name in PascalCase (dotted parts allowed: `Example.Shop`), its lower-case slug, its environment-variable prefix (`EXAMPLE_`) |
 | `title` | The product's title as the documents' headings carry it (`Example Shop`): letters, digits, spaces, dots and hyphens |
-| `stack` | `dotnet` (the template's stack pack) or `none` |
+| `stack` | `none` for any language (the core alone), or `dotnet` or `pytest`, whose stack packs add that stack's code rules and checks |
 | `mode` | `greenfield` or `brownfield` (step 2) |
 | `base_branch`, `protected_branches` | The integration branch, and every branch reached only by promotion |
 | `git_host`, `ci_live` | Bitbucket or another host; whether CI runs today (if not, the local CI gate is required) |
@@ -91,11 +115,15 @@ once the person agrees it served its purpose.
 
 ### 4. Init
 
-On a work branch cut with `--no-track`:
+On a work branch cut with `--no-track` (a repository with no commit yet has no base: its first branch is
+`chore/book-setup-<slug>`, and the base branch is made from it when it is first pushed):
 
 ```sh
 python3 devtools/book.py init --params book.toml
 ```
+
+With the release fetched in step 0, run the template's copy into this repository instead:
+`python <template>/devtools/book.py init --params book.toml --target .`.
 
 It copies the template's files with the names replaced, writes skeletons with `<!-- FILL -->` slots,
 keeps empty folders with `.gitkeep`, stages exactly what it created, switches the hooks on

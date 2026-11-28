@@ -15,6 +15,8 @@ deliver? The answer goes into the plans' **Tasks** sections — the only place a
 written — and `docs/project.md`'s three generated tables follow — *Task progress*, *Open tasks*
 and *Delivery pace* (`devtools/checks/gen-task-rollup.py`).
 
+*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+
 **Only the base branch counts.** `Built` means merged into it, nothing else: not a green branch, not a
 deployed host, not a closed Jira issue. The evidence is read from `<base_ref>`; the working tree
 is never evidence.

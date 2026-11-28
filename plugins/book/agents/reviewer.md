@@ -24,4 +24,5 @@ run `book reviewed`. `/book:self-review` gives the verdict; you are a second pai
 5. Report: findings first, each with `path:line`, the rule (quote the `CLAUDE.md` line) and the fix;
    then what you checked and found clean. No finding is a matter of taste: name the rule or drop it.
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
+*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
 

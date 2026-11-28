@@ -12,6 +12,8 @@ You are writing **a short message for one reader who is not an engineer**: a pro
 client, a QA lead. The rule is the one in `CLAUDE.md`, *Write for the reader*: answer first, then only
 what they need.
 
+*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+
 **You draft. You never send, post, email or comment.** The person copies it where it goes.
 
 ---

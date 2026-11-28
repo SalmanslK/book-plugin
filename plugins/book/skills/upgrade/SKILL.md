@@ -16,6 +16,7 @@ copy. This skill runs it, shows the person what it means, applies only what they
 over by hand what the tool never writes. One project, one branch, one pull request.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
+*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
 
 ## Must never
 

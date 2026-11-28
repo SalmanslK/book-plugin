@@ -63,7 +63,7 @@ Book template v1.6.0 to v1.6.3 need this plugin at 0.7.0 or later (its `plugin_m
 `/book:check-sources` proposes each question's State. From 0.8.0 the skills take the base branch from a Book's
 `base_ref` and the protected branches from its settings, not a fixed `dev`; `/book:raise close` closes a fixed
 defect before its review; `/book:fact-check before-build` writes the tests a module owes into the matrix before
-its code; and `/book:progress` suggests tickets, never creating one. In a 1.6 Book `/book:fact-check` writes the requirements register (`docs/requirements/`), `/book:sync-sources` marks a changed requirement `REVERIFY`, and `/book:ship` and `/book:peer-review` check the Git host first, as `book pr` works with Bitbucket only. 0.8.1 changes no skill: the plugin's README says what it runs and sends, with example prompts, troubleshooting and support, and `PRIVACY.md` is its privacy policy, for Anthropic's plugin directory.
+its code; and `/book:progress` suggests tickets, never creating one. In a 1.6 Book `/book:fact-check` writes the requirements register (`docs/requirements/`), `/book:sync-sources` marks a changed requirement `REVERIFY`, and `/book:ship` and `/book:peer-review` check the Git host first, as `book pr` works with Bitbucket only. 0.8.1 changes no skill: the plugin's README says what it runs and sends, with example prompts, troubleshooting and support, and `PRIVACY.md` is its privacy policy, for Anthropic's plugin directory. From 0.9.0 the plugin works on any codebase: `/book:setup` fetches the Book release it names (v1.6.8) into a repository that has none, and every other skill, in a repository without a Book, offers `/book:setup` instead of failing.
 
 ## Use it
 
@@ -78,7 +78,7 @@ A project names it in its shared `.claude/settings.json` (`extraKnownMarketplace
 ## Change it
 
 Edit the skills here, bump `version` in `plugins/book/.claude-plugin/plugin.json`, and run these before
-committing. Push this plugin's release tag (v0.8.1) before the boilerplate release whose settings pin it (v1.6.0).
+committing. Push this plugin's release tag (v0.9.0) before the boilerplate release whose settings pin it (v1.6.0).
 
 ```
 python tests/run.py

@@ -32,6 +32,7 @@ the role API. So "role X may delete" is checked as **"a permission exists for de
 route, and the FSD's roles can be given it"** — not as a seeded grant.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
+*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
 
 ## Scope — decide it first
 

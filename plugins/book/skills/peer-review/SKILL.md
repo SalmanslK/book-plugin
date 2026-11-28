@@ -27,6 +27,7 @@ Review the current pull request and **post the findings to it**.
 | `dry-run` | Do everything except post. Prints exactly what would be posted |
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
+*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
 
 ---
 

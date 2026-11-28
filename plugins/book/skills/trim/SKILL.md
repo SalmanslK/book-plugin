@@ -8,6 +8,8 @@ description: >
 
 *`${CLAUDE_SKILL_DIR}` below is this skill's folder, the one that holds this `SKILL.md` (the base directory shown when the skill loads). If it reaches you unexpanded, write that folder's absolute path in its place; never run a command with the literal text.*
 
+*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+
 You are gardening this repository's documentation: **minimum sufficient content
 that preserves everything needed to understand, build, audit, and correctly
 extend the system.** Not maximum documentation, not minimum documentation —

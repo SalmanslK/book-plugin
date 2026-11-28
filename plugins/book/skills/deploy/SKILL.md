@@ -24,6 +24,7 @@ the host cannot be reached it shows the deploy ledger's last record, labelled as
 report step adds to that ledger.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
+*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
 
 ## Before you start: this Book has the deploy pack, and its settings
 
