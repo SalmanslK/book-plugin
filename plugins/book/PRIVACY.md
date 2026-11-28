@@ -1,0 +1,60 @@
+# Book plugin: privacy policy
+
+**Effective:** 28 November 2026 · **Applies to:** the `book` plugin for Claude Code, from
+[github.com/SalmanslK/book-plugin](https://github.com/SalmanslK/book-plugin) · **Owner:** Salman Khan
+
+## In short
+
+The plugin collects nothing. It has no telemetry, no analytics, no server of its own, and it never
+sends anything to its author. It works on files in your own repository. It reaches an outside service
+only when you run a skill that is meant to, using your own account and credentials, and after you
+approve the command.
+
+## What the plugin reads
+
+- Files in the repository you open in Claude Code: its docs, requirements, code, settings and git
+  history.
+- The project's own settings, through the project's command `python devtools/book.py` (part of the
+  project, not of this plugin).
+
+Nothing it reads is copied anywhere by the plugin. Claude Code itself sends what Claude reads to
+Anthropic to answer you; that is covered by Anthropic's own terms and privacy policy, not this one.
+
+## What the plugin writes
+
+Only files inside your repository (for example a defect row, a plan, an audit report), and only where
+the skill says it will. Skills that change files show the change or ask first.
+
+## Outside services, and when they are reached
+
+None of the plugin's own scripts makes a network call, with one exception (`Publish-FeGuidesToDrive.ps1`,
+below). The others run only `git` and, for PDFs, `pdftotext` on your computer.
+
+| Skill | Service | What is sent | Whose credentials |
+|---|---|---|---|
+| `/book:peer-review`, `/book:ship` | Your team's Bitbucket | Review comments on a pull request; a pull request and its description | Your own Bitbucket token, read from your environment or credential store at the moment of use |
+| `/book:publish-guides` | Your team's Google Drive folder | The project's front-end integration guides, as Google Docs | Your own `rclone` Google Drive remote |
+| `/book:check-sources`, `/book:sync-sources` | Google Drive (read) | Nothing is sent; the client's requirement documents and their comments are read | Your own Google Drive connector in Claude |
+| `/book:progress` | Your team's Jira (read) | Nothing is sent; issues are read, never created or changed | Your own Jira token |
+| `/book:deploy` | Your team's own DEV or QA server, over SSH | The project's build | Your own SSH key; it refuses any other server |
+| Skills that run `git fetch` | Your project's own git remote | Nothing beyond a normal `git fetch` | Your own git credentials |
+
+Each of these runs only when you ask for that skill. Commands that post, publish, push or deploy wait
+for your yes in the session. The plugin never prints, stores or logs a credential.
+
+## Retention
+
+The plugin keeps no data. Files it writes live in your repository, under your control.
+
+## Children
+
+The plugin is a developer tool and is not intended for anyone under 18.
+
+## Changes
+
+A change to this policy is published in this file, with a new effective date, in the plugin's
+repository.
+
+## Contact
+
+Open an issue at [github.com/SalmanslK/book-plugin/issues](https://github.com/SalmanslK/book-plugin/issues).
