@@ -170,7 +170,8 @@ After applying changes (a trim keeps every claim — it does not re-check claims
 against the FSD or the code; that is `book:check-docs`):
 
 1. **Run the tools, both must pass.**
-   `python3 devtools/skills/heading_guard.py --claims` —
+   `python3 devtools/skills/heading_guard.py --claims` (exit 2: it could not read git or the `--since`
+   ref — nothing was compared, never a pass) —
    every heading, id, link target and number the changed files held before still
    there, moves between changed files included — and
    `python3 devtools/checks/check-book.py` (links, anchors, owners, history). Each

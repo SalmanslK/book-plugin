@@ -146,6 +146,10 @@ both, file by file.
   setting (a project key wins; `[extend.<table>]` adds to a list) or to the project's `CLAUDE.md`, or
   list the file under `[book] declined` if the project owns it now (never a defaults file or a
   `.claude/book/` file: check-book fails such an entry); then take the entry out.
+- **Going to 1.7.4.** The shared `.claude/settings.json` approves no command (Book D114). Where the
+  project's copy is `CHANGED` or a `CONFLICT`, delete its `permissions` block; a person keeps their own
+  approvals in `.claude/settings.local.json`. A file settled by hand as other than the Book's copy is
+  named by `--apply` (`CONFIRM ... settled by hand`): list it under `[book] declined` or `drift_accepted`.
 - **A `CONFLICT` is settled differently.** A Book file merged by hand that still differs from the
   Book's copy fails check-book's drift rule: carry the template's change, then move the project's
   change out as above, or keep it under `drift_accepted` with its reason until it moves.
@@ -182,6 +186,7 @@ python devtools/book.py verify
 python devtools/checks/run-self-tests.py devtools/factory/hooks
 python devtools/checks/run-self-tests.py devtools/factory
 python devtools/checks/run-self-tests.py devtools/checks
+python devtools/checks/run-self-tests.py devtools/skills
 ```
 
 `verify` reads READY (a `CONFIRM` line is a person's), and no suite skips a test or runs none.

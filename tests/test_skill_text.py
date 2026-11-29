@@ -4,16 +4,11 @@ copies until v1.3.0 moved them here.
 """
 from __future__ import annotations
 
-import json
 import re
 import unittest
 from pathlib import Path
 
 SKILLS = Path(__file__).resolve().parents[1] / "plugins" / "book" / "skills"
-# The Book's shared approvals (.claude/settings.json permissions.allow, Book 1.7.3): from plugin 1.0.0 the
-# skills pre-approve nothing beyond reading, and the Book approves the read-only commands they run.
-SHARED = json.loads((Path(__file__).resolve().parent / "fixtures" / "book-shared-approvals.json")
-                    .read_text(encoding="utf-8"))["allow"]
 REVIEW_CHECKLIST = ("review-method.md", "review-pass-a.md", "review-b-core.md")
 
 
@@ -105,20 +100,6 @@ class UpgradeSkillTests(unittest.TestCase):
         self.assertIn("| `SPLIT` |", text)
         self.assertIn("never delete", text.split("| `SPLIT` |", 1)[1].splitlines()[0])
         self.assertIn("**never delete one**", text)
-
-    def test_the_book_approves_the_read_only_follow_up_commands(self):
-        # `defects classify` exactly: its `--apply` writes the columns (Book D112).
-        for rule in ("Bash(python devtools/book.py defects classify)", "Bash(python3 devtools/book.py defects classify)",
-                     "Bash(python devtools/book.py requirements status *)",
-                     "Bash(python3 devtools/book.py requirements status *)", "Bash(git tag -l *)", "Bash(git tag --list *)"):
-            self.assertIn(rule, SHARED)
-        # `requirements import` writes the register, so it asks.
-        self.assertFalse([r for r in SHARED if "requirements import" in r or r.endswith("requirements*)")])
-
-    def test_only_listing_tags_is_pre_approved(self):
-        # A rule as wide as `git tag*` would pre-approve `git tag -d` and `git tag -f` too.
-        tags = [r for r in SHARED if r.startswith("Bash(git tag")]
-        self.assertEqual(tags, ["Bash(git tag -l *)", "Bash(git tag --list *)"])
 
     def test_the_carry_over_steps_are_numbered_once_and_keep_pending_merge_for(self):
         steps = self.text().split("### 3. Apply, then carry over", 1)[1].split("###", 1)[0]
@@ -227,8 +208,6 @@ class RegisterTests(unittest.TestCase):
         self.assertIn("`docs/requirements/<module>.md`", section)
         for status in REGISTER_STATUSES:
             self.assertIn(f"`{status}`", text, status)
-        # It writes the register by asking: a shared write approval would hold in every session.
-        self.assertFalse([r for r in SHARED if not r.startswith("Bash(")])
         self.assertIn("`NOT_BUILT` in the register", text.split("## Before build", 1)[1])
 
     def test_sync_sources_marks_a_changed_requirement_reverify(self):
@@ -236,10 +215,9 @@ class RegisterTests(unittest.TestCase):
 
     def test_impact_does_not_trust_a_block_read_from_the_retired_matrix(self):
         text = skill("impact")
-        # The Grep tool, which every skill may use: `git grep` asks, since its `-O` runs a program (Book D113).
+        # The Grep tool, which every skill may use: `git grep` would ask, and its `-O` runs a program (Book D113).
         self.assertIn("with the Grep tool, case-insensitive, for `<section name>` in `docs/requirements/`",
                       " ".join(text.split()))
-        self.assertFalse([r for r in SHARED if r.startswith("Bash(git grep")])
 
 
 class GitHostTests(unittest.TestCase):

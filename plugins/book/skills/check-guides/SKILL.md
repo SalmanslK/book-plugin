@@ -64,6 +64,9 @@ that is a code finding (a `defects.md` row, or `/book:fact-check`), not a guide 
 python devtools/skills/guides_check.py --ref <base_ref> [--json]
 ```
 
+Exit 2 is could not check, never a pass: the ref does not resolve, or this checkout's ledger or
+guide code differs from the ref's (fetch, or check out the ref, and run it again).
+
 Also run `python devtools/checks/gen-api-contracts.py --check` where the stack has a generator: a stale
 `api-contracts.md` makes every route comparison wrong.
 

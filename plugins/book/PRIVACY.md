@@ -38,7 +38,10 @@ below). The others run only `git` and, for PDFs, `pdftotext` on your computer.
 | `/book:check-sources`, `/book:sync-sources` | Google Drive (read) | Nothing is sent; the client's requirement documents and their comments are read | Your own Google Drive connector in Claude |
 | `/book:progress` | Your team's Jira (read) | Nothing is sent; issues are read, never created or changed | Your own Jira token |
 | `/book:deploy` | Your team's own DEV or QA server, over SSH | The project's build | Your own SSH key; it refuses any other server |
+| `/book:setup`, in a repository with no Book | github.com (public, read): the Book release it names, checked against its commit | Nothing is sent; one public download, after your yes | None |
 | Skills that run `git fetch` | Your project's own git remote | Nothing beyond a normal `git fetch` | Your own git credentials |
+
+`/book:setup` then runs that release's own `devtools/book.py init`, which installs the Book into the repository: its documents, checks and git hooks (`.githooks/`, switched on with `core.hooksPath`), and a Claude Code `PreToolUse` hook in `.claude/settings.json` that runs the Book's guard (`devtools/factory/hooks/guard.py`) on your computer before each file edit, shell command, read and Drive call. The guard sends nothing anywhere.
 
 Each of these runs only when you ask for that skill. Commands that post, publish, push or deploy wait
 for your yes in the session. The plugin never prints, stores or logs a credential.

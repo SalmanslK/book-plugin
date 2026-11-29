@@ -209,6 +209,10 @@ and the table with those guides showing `renamed, would update`.
 
 ### Step 4 — Publish
 
+**First the dry run, then a yes.** Publishing overwrites the FE team's Google Docs, edits made in a Doc
+included. Run the command below with `-DryRun` first, show its table (each guide: create, update or
+current), and run it for real only on the person's yes in this turn.
+
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File devtools\skills\Publish-FeGuidesToDrive.ps1 -Verify [-Worktree -WorktreeRoot <root>] [-RenameMap <path>]
 ```

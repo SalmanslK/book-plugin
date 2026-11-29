@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Use as a second pair of eyes on a branch before its pull request, after /book:self-review, when the change touches the Book — CLAUDE.md files, docs/, plans, requirements/ index, skills or the checks. Read-only. Checks the change against the Book's own rules (one owner per topic, current state not history, plan and code in step, defects and questions recorded) and reports findings with file and line; it never edits, commits or records a verdict.
+description: Use as a second pair of eyes on a branch before its pull request, after /book:self-review, when the change touches the Book — CLAUDE.md files, docs/, plans, requirements/ index, skills or the checks. Read-only by instruction: its Bash runs only git diff, log and status and the Book's --check commands. Checks the change against the Book's own rules (one owner per topic, current state not history, plan and code in step, defects and questions recorded) and reports findings with file and line; it never edits, commits or records a verdict.
 tools: Read, Grep, Glob, Bash
 ---
 

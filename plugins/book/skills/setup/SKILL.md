@@ -41,7 +41,7 @@ Nothing is guessed: an answer the person has not given stays an empty string, wh
 
 ### 0. A repository with no Book yet: fetch the Book
 
-**The Book release this plugin installs:** `v1.7.3`, from `https://github.com/SalmanslK/book-boilerplate`.
+**The Book release this plugin installs:** `v1.7.4`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `38b243f6e1ab9765f0406319d1fbfa5ba66c92a9`.
 
 If `devtools/book.py` is there, the repository has a Book: go to step 1. If it is not, the Book's command
 comes from that release, once:
@@ -55,8 +55,11 @@ comes from that release, once:
 3. Make the folder and fetch the release into it:
    ```sh
    python -c "import tempfile; print(tempfile.mkdtemp(prefix='book-template-'))"
-   git clone --quiet --depth 1 --branch v1.7.3 https://github.com/SalmanslK/book-boilerplate "<folder>/book"
+   git clone --quiet --depth 1 --branch v1.7.4 https://github.com/SalmanslK/book-boilerplate "<folder>/book"
+   git -C "<folder>/book" rev-parse HEAD
    ```
+   The commit `rev-parse` prints must be the one named above. If it is not, the tag has moved: stop, delete
+   `<folder>`, say so, and install nothing (a copy the person names is checked the same way).
    From here `<template>` is `<folder>/book`, and the Book's command is
    `python <template>/devtools/book.py`. Step 1's verify waits until init has installed the Book.
 4. Go on with step 2. After step 4's init, delete `<folder>` and say so: `rm -rf "<folder>"`, or in
@@ -150,8 +153,8 @@ Lead with the verdict. Then, grouped for the person:
   origin`, the self-tests, that repository's own run).
 
 In brownfield, turn the `WRONG` lines into the punch list for the next stage; never fix existing
-documents in this run. Commit what init created with an imperative message; open a pull request only
-when the person asks.
+documents in this run. Show what init staged (`git status --short`) and commit it with an imperative message only on the
+person's yes; open a pull request only when the person asks.
 
 ## What next
 

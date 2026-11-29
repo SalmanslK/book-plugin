@@ -21,7 +21,7 @@ stops.
 ## Marks
 
 - **✋** — a stop for a person. Never pass it on your own: approving a plan, posting to the FSD or a PR,
-  opening a PR (only when the person asks), deploying, merging, sending a message.
+  opening a PR (only when the person asks), publishing to Drive, deploying, merging, sending a message.
 - **⏸** — a session boundary before the step. One unit of work per session, and `/book:self-review` and
   `/book:peer-review` always run in a fresh session or a subagent, never the one that wrote the change.
 - **⟲** — a loop. At most **3 rounds**, then hand to the person with what is still open.

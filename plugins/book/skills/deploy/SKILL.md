@@ -127,6 +127,8 @@ a step to get a better answer, and never work around a check by running its comm
    - Never skip, delete or weaken a failing test.
 3. **Changes** — `deploy changes`. Against the server commit `check` recorded, it prints
    `STATUS new|nothing-new|not-ancestor`, the commits, and the migrations they add (`[deploy] migrations`).
+   - `new`: show the commits and the migrations it found, and ask "Deploy these to {ENV}?" before
+     `up`: a migration is forward-only and reaches the shared database.
    - `nothing-new`: ask whether to rebuild anyway (worth it when only `.env` or a base image
      changed).
    - `not-ancestor`: the server is pinned by an earlier revert; confirm before going on.

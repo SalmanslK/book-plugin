@@ -60,9 +60,10 @@ computer. The plugin has no telemetry and no server of its own: see [PRIVACY.md]
 - **The commands its skills run** are the Book's, in your own repository, readable there: `devtools/book.py`,
   the checks in `devtools/checks/`, and the skills' scripts in `devtools/skills/` (the next free defect id,
   the guide and permission checks, the FSD comparisons, and the one PowerShell script that uploads the
-  front-end guides to Drive through your own `rclone`). The Book's `.claude/settings.json` lets the
-  read-only ones (`git log`, `git diff`, the Book's reports and checks) run without asking; everything
-  that changes a file, a branch or anything outside your computer asks you first.
+  front-end guides to Drive through your own `rclone`). Nothing pre-approves them: each asks you first,
+  and you may allow the ones you trust for yourself.
+
+- **What `/book:setup` installs**, in a repository with no Book and after your yes: it downloads the Book release it names from github.com (checked against that release's commit) and runs its `book init`, which writes the Book's documents and checks, switches on its git hooks (`.githooks/`), and adds a Claude Code `PreToolUse` hook to `.claude/settings.json` that runs the Book's guard before each file edit, shell command, read and Drive call. All of it is in your repository, readable, and changes only through a pull request.
 
 - **Outside services**, each only on the skill that needs it and with your own credentials: Bitbucket
   (`/book:peer-review`, `/book:ship`), Google Drive (`/book:publish-guides`, `/book:check-sources`), Jira,
@@ -80,8 +81,9 @@ computer. The plugin has no telemetry and no server of its own: see [PRIVACY.md]
 - **A skill is missing or has an old name**: run `claude plugin marketplace update book-plugins`, then
   restart Claude Code. A Book pins a version in `.claude/settings.json`; `/book:upgrade` moves it.
 - **`book verify` says NOT READY**: it names each gap and the file to fill; `/book:setup` walks them.
-- **A command keeps asking for approval**: only read-only commands are pre-approved, in the Book's
-  `.claude/settings.json`; one that changes something asks, by design. Approve it in the session.
+- **A command keeps asking for approval**: every command asks, by design (from Book 1.7.4 the shared
+  `.claude/settings.json` approves none). Allow the ones you trust for yourself, in your own
+  `.claude/settings.local.json` or `~/.claude/settings.json`, never in the shared file.
 - **"An older Book"** or **`devtools/skills/` not found**: the Book is older than 1.7.0, which brought the
   skills' scripts into the repository. Run `/book:upgrade`.
 - **`/book:peer-review` or `/book:ship` cannot reach the Git host**: `book pr` works with Bitbucket
@@ -98,8 +100,9 @@ pipes (`&&`, `;`, `|`, `$(…)`, a `for` loop) unless the permission rules allow
 because nobody is there to approve it. The skills prefer the Grep and Glob tools and one command per
 call. Where a recipe still pipes (the `pdftotext` recipes in `fact-check/references/reading-the-fsd.md`,
 the PDF fingerprint in `check-sources/references/diffing-and-capturing.md`), run that step
-interactively, or start the run with each command allowed, for example
-`claude -p --allowedTools "Bash(pdftotext *)" "Bash(awk *)" "Bash(wc *)" "Bash(git *)" …`.
+interactively. Allowing a whole command family for a headless run (`Bash(git *)`, `Bash(awk *)`) would
+let it push, delete a branch or run any program unasked; allow, if anything, only the exact read-only
+forms that step runs.
 
 ## Licence
 
