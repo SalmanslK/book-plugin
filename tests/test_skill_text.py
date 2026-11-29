@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 SKILLS = Path(__file__).resolve().parents[1] / "plugins" / "book" / "skills"
-# The Book's shared approvals (.claude/settings.json permissions.allow, Book 1.7.2): from plugin 1.0.0 the
+# The Book's shared approvals (.claude/settings.json permissions.allow, Book 1.7.3): from plugin 1.0.0 the
 # skills pre-approve nothing beyond reading, and the Book approves the read-only commands they run.
 SHARED = json.loads((Path(__file__).resolve().parent / "fixtures" / "book-shared-approvals.json")
                     .read_text(encoding="utf-8"))["allow"]
@@ -236,8 +236,10 @@ class RegisterTests(unittest.TestCase):
 
     def test_impact_does_not_trust_a_block_read_from_the_retired_matrix(self):
         text = skill("impact")
-        self.assertIn('git grep -n -i "<section name>" -- docs/requirements/', " ".join(text.split()))
-        self.assertIn("Bash(git grep *)", SHARED)
+        # The Grep tool, which every skill may use: `git grep` asks, since its `-O` runs a program (Book D113).
+        self.assertIn("with the Grep tool, case-insensitive, for `<section name>` in `docs/requirements/`",
+                      " ".join(text.split()))
+        self.assertFalse([r for r in SHARED if r.startswith("Bash(git grep")])
 
 
 class GitHostTests(unittest.TestCase):

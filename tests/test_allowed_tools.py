@@ -44,6 +44,8 @@ ASKS = {
                    "{print \"page \" pg+1 \": \" $0}'"):
         "the by-hand fallback when `book fsd-page` cannot help: `awk` can write a file or run a program, so no "
         "shared rule approves it (Book D112; Claude Code judges each side of a pipe on its own)",
+    ("check-docs", "dotnet build"): "builds the project's code; its flags can write anywhere (Book D113)",
+    ("check-docs", "dotnet test"): "runs the project's tests; its flags can write anywhere (Book D113)",
 }
 
 

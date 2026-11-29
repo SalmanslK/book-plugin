@@ -118,7 +118,8 @@ settles them:
 3. **`ID-OPEN`:** read the question's recommendation and what is built. If the guide describes what is
    built and the recommendation would change it, the guide needs *"open with the BA — may change"*.
 4. **Behaviour, sampled:** every number the guide states (limits, sizes, lifetimes, defaults, counts) and
-   every default it promises (an omitted filter, sort or page size): `git grep` the constant. These go
+   every default it promises (an omitted filter, sort or page size): search the code for the constant (the
+   Grep tool). These go
    stale silently and cost nothing to check.
 5. **Rules** a guide states as decided: is there a *Resolved* entry or a plan decision? A rule found only
    in a chat or the archive is not in force.

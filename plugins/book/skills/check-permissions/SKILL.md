@@ -77,10 +77,10 @@ Then check, and record each failure as a finding:
 | P3 | Every anonymous route (section 5) is one the FSD opens to the public (sign-in, reset, health, docs) | Critical |
 | P4 | **Granularity:** where the FSD lets one role do an action and not another, the two sides are separate permissions. One permission covering both cannot express the rule | High |
 | P5 | Every permission traces to an FSD action. One the FSD does not give is invented ([`/book:outline-api`](../outline-api/SKILL.md) forbids it) | Medium |
-| P6 | Every rule that depends on the **target** ("may not edit an administrator", "only their own business unit") is in §2's *Rules that are not permissions*, and its error code is enforced in a handler (`git grep` the code) | High |
+| P6 | Every rule that depends on the **target** ("may not edit an administrator", "only their own business unit") is in §2's *Rules that are not permissions*, and its error code is enforced in a handler (search the code with the Grep tool) | High |
 | P7 | §2 matches the code's catalogue (script section 1), and every catalogue permission gates a route (section 2) | Low (doc drift) / Medium (dead permission) |
 | P8 | Every contradiction already known is in §4 with a question in `open-questions.md` | Low |
-| P9 | Every permission in scope has a holder and a non-holder test (authorization §3, step 4): `git grep` the tests for it. Every request on the open allow-list (`RequestPermissionCoverageTests`) has a reason | Medium |
+| P9 | Every permission in scope has a holder and a non-holder test (authorization §3, step 4): search the tests for it with the Grep tool. Every request on the open allow-list (`RequestPermissionCoverageTests`) has a reason | Medium |
 | P10 | A role the project seeds beyond the Administrator, or a default role the FSD names, holds exactly what the FSD grants it | High |
 
 **Never settle a P-finding by assuming.** If the FSD and the code disagree and the FSD is ambiguous, it

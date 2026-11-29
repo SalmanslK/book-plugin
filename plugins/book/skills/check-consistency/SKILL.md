@@ -44,7 +44,7 @@ in doubt.
 
 | Asked about | Scope | Read |
 |---|---|---|
-| Named documents, a concept, or a renamed term | **Scoped** | Those documents; the owner of each topic they touch; `git grep -n` for the concept or term across `docs/` and the root docs, and the passages it hits |
+| Named documents, a concept, or a renamed term | **Scoped** | Those documents; the owner of each topic they touch; the Grep tool, with line numbers, for the concept or term across `docs/` and the root docs, and the passages it hits |
 | A change — a branch, a run, "after these edits" | **Scoped** | `git diff --name-only <base> -- docs/ '*.md'`, the changed sections, and the owner of each topic they touch |
 | "The whole docs", before a release, a periodic pass | **Full** | Everything below, in full |
 
@@ -133,9 +133,10 @@ resolved by you. Full rules: `references/contradiction-rules.md`.
 Build the preferred-term list, the deprecated synonyms, and the acronyms, starting
 from the glossary: the project's `docs/system-overview.md`, the section whose heading ends in
 *Vocabulary* (its number differs between projects).
-**Count each variant, don't hunt for it by reading:**
-`git grep -c -i -w "<variant>" -- docs README.md AI-DEVELOPMENT-GUIDE.md ":!docs/archive" ":!docs/Audit"`
-gives the files and the number of uses per file; open only the hits (`git grep -n`). Which
+**Count each variant, don't hunt for it by reading:** the Grep tool in count mode, case-insensitive, the
+variant as a whole word (`\b<variant>\b`), over `docs/`, `README.md` and `AI-DEVELOPMENT-GUIDE.md`, leaving out
+`docs/archive/` and `docs/Audit/`, gives the files and the number of uses per file; open only the hits (the Grep
+tool with line numbers). Which
 variant is right, and whether two words are one concept, stays your judgement.
 **Different words for genuinely different concepts are not a conflict** — check
 before you normalise. Full rules: `references/terminology-guidelines.md`.

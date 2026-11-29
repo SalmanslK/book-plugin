@@ -52,7 +52,8 @@ as the template says.
 5. **The front end's own contract** — the module's rows in
    `fe-api-coverage.md`, which owns the endpoints the front
    end requires, found by their paths, not by reading the file:
-   `git grep -n -i "/<module-route>" docs/api/fe-api-coverage.md` (each row carries the path).
+   the Grep tool, case-insensitive with line numbers, for `/<module-route>` in `docs/api/fe-api-coverage.md`
+   (each row carries the path).
    No hit: say "no front-end rows" — its §2 says whether any contract has arrived. Then
    `requirements/fe-api-contracts/` behind them: match their names and shapes where the FSD
    allows, and say where they differ.

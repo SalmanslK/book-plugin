@@ -27,8 +27,8 @@ Answers one question: **what does this change reach?** The deterministic part is
   by `/book:fact-check`; never read the whole record): the register, `docs/requirements/`, in a Book from
   1.6, else `docs/Audit/spec-traceability.md`. **A 1.6 Book whose `book impact --block` still answers from
   `docs/Audit/spec-traceability.md`** (a Book before the fix for Book D106) reads a retired stub, and its
-  "no block names" is no answer: search the register yourself, `git grep -n -i "<section name>" --
-  docs/requirements/`. Take the code paths and tests its rows and plan tasks lead to, and analyse those.
+  "no block names" is no answer: search the register yourself with the Grep tool, case-insensitive, for
+  `<section name>` in `docs/requirements/`. Take the code paths and tests its rows and plan tasks lead to, and analyse those.
   A section with no rows is unbuilt — say so, and name the plan that would own it from `docs/project.md`.
 
 ## Steps
