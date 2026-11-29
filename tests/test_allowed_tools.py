@@ -1,8 +1,9 @@
 """
 From 1.0.0 the plugin holds no script and its skills pre-approve nothing beyond reading (`Read`, `Grep`,
 `Glob`). The read-only commands they run are approved by the Book's own `.claude/settings.json` (Book 1.7.0;
-`tests/fixtures/book-shared-approvals.json` is its `permissions.allow`, copied at each release), which applies to
-every session, so it holds nothing that changes anything. Every command a skill tells Claude to run is either
+`tests/fixtures/book-shared-approvals.json` is its `permissions` block, copied at each release), which applies
+to every session, so it holds nothing that changes anything; its `ask` rules hold the flags that write or run a
+program (Book 1.7.2), and they win over `allow`. Every command a skill tells Claude to run is either
 approved there, or named in ASKS with why it asks: a skill stops to ask only for its own steps that change
 something (Book D60, which said a skill never stops to ask, is kept for every read-only step).
 
@@ -18,7 +19,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SKILLS = HERE.parent / "plugins" / "book" / "skills"
-SHARED = json.loads((HERE / "fixtures" / "book-shared-approvals.json").read_text(encoding="utf-8"))
+PERMISSIONS = json.loads((HERE / "fixtures" / "book-shared-approvals.json").read_text(encoding="utf-8"))
+SHARED = PERMISSIONS["allow"]
+ASK_RULES = PERMISSIONS.get("ask") or []
 READ_ONLY = {"Read", "Grep", "Glob"}
 PROGRAMS = ("python", "python3", "git", "sh", "pdftotext", "dotnet", "gh", "curl", "rclone", "pwsh")
 INLINE = re.compile(r"(?<!`)`([^`\n]+(?:\n[^`\n]+)?)`(?!`)")
@@ -37,6 +40,10 @@ ASKS = {
     ("upgrade", "python devtools/book.py upgrade --target <project> --apply"): "writes the new template's files",
     ("upgrade", "python devtools/book.py requirements import"): "writes the requirements register",
     ("upgrade", "python devtools/checks/check-rules.py --write"): "rewrites the rules table",
+    ("fact-check", "pdftotext -layout \"$FSD\" - | awk '{pg+=gsub(/\\f/,\"\")} /^ *Log In *$/ && !/\\.\\.\\.\\./ "
+                   "{print \"page \" pg+1 \": \" $0}'"):
+        "the by-hand fallback when `book fsd-page` cannot help: `awk` can write a file or run a program, so no "
+        "shared rule approves it (Book D112; Claude Code judges each side of a pipe on its own)",
 }
 
 
@@ -73,8 +80,17 @@ def allowed(command: str, patterns: list[str]) -> bool:
     return False
 
 
+def bash(rules: list[str]) -> list[str]:
+    return [m.group(1) for r in rules if (m := re.fullmatch(r"Bash\((.+)\)", r))]
+
+
 def shared_bash() -> list[str]:
-    return [m.group(1) for r in SHARED if (m := re.fullmatch(r"Bash\((.+)\)", r))]
+    return bash(SHARED)
+
+
+def runs_unasked(command: str) -> bool:
+    """Runs without asking: an allow rule takes it and no ask rule does (deny, then ask, then allow)."""
+    return allowed(command, bash(SHARED)) and not allowed(command, bash(ASK_RULES))
 
 
 def skill_text(folder: Path) -> str:
@@ -92,19 +108,18 @@ class AllowedToolsTests(unittest.TestCase):
         self.assertEqual(wider, {})
 
     def test_every_read_only_step_of_those_skills_is_approved_by_the_book(self):
-        patterns = shared_bash()
         gaps = []
         for name in NO_ASK_SKILLS:
             for command in sorted(commands(skill_text(SKILLS / name))):
                 if (name, command) in ASKS or ("*", command) in ASKS:
                     continue
-                if not allowed(command, patterns):
+                if not runs_unasked(command):
                     gaps.append(f"{name}: `{command}`")
         self.assertEqual(gaps, [], "approve it in the Book's .claude/settings.json if it only reads, else name it in ASKS")
 
     def test_no_step_that_asks_is_approved_by_the_book(self):
         approved = [f"{skill}: `{command}`" for (skill, command) in ASKS
-                    if skill != "*" and allowed(command, shared_bash())]
+                    if skill != "*" and runs_unasked(command)]
         self.assertEqual(approved, [])
 
     def test_the_matcher_follows_claude_codes_rules(self):
