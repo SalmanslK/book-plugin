@@ -1,6 +1,6 @@
 # Book plugin
 
-The Book plugin gives Claude Code the skills and agents for a project made from the Book boilerplate.
+The Book plugin gives Claude Code the skills and the reviewer agent for a project made from the Book boilerplate.
 The Book is a set of documents that say what a project builds, why, how, and what is done, kept true
 by checks in the project's own repository. This plugin carries the skills that work on those documents:
 plan a feature, raise a defect or a question, review a branch or a pull request, commit and ship,

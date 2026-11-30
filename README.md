@@ -5,7 +5,7 @@ with the plugin's name in front: `/book:self-review`, `/book:commit`, `/book:che
 
 ## What is here, and what is not
 
-- **Here:** the skills (`plugins/book/skills/`) and the reviewer and tester agents (`plugins/book/agents/`).
+- **Here:** the skills (`plugins/book/skills/`) and the reviewer agent (`plugins/book/agents/`).
 - **Not here, by design:** a project's docs, its `devtools/factory/factory.toml`, its checks and scripts,
   its git hooks and its guard. CI and the hooks must find those inside the repository, and the guard
   must protect everyone who opens it, whether or not they installed this plugin. They come from the
@@ -43,8 +43,9 @@ skill runs asks you first, and you may allow it for yourself.
 | `/book:progress` | Brings the task lists, and fixed defects' PRs, up to date with what merged; suggests (read-only) what the work tracker lacks | `/project-progress` |
 | `/book:write-for` | A short message for a named non-engineer | — |
 
-The agents are `book:reviewer` (formerly `book-reviewer`) and `book:tester` (formerly `book-tester`).
-From Book template v1.5.0 the old names do nothing: a project keeps no stub under them.
+The agent is `book:reviewer` (formerly `book-reviewer`). From Book template v1.5.0 the old name does nothing:
+a project keeps no stub under it. The `book:tester` agent was retired in v1.0.9: the Book's self-tests run in
+local CI.
 
 From 0.5.0 the packs' skills are here too, and apply only where the project's `[book] packs` (in
 `devtools/factory/factory.toml`) installed the pack; elsewhere they say so and stop. Their project facts
@@ -68,7 +69,7 @@ Book template v1.6.0 to v1.6.3 need this plugin at 0.7.0 or later (its `plugin_m
 defect before its review; `/book:fact-check before-build` writes the tests a module owes into the matrix before
 its code; and `/book:progress` suggests tickets, never creating one. In a 1.6 Book `/book:fact-check` writes the requirements register (`docs/requirements/`), `/book:sync-sources` marks a changed requirement `REVERIFY`, and `/book:ship` and `/book:peer-review` check the Git host first, as `book pr` works with Bitbucket only. 0.8.1 changes no skill: the plugin's README says what it runs and sends, with example prompts, troubleshooting and support, and `PRIVACY.md` is its privacy policy, for Anthropic's plugin directory. From 0.9.0 the plugin works on any codebase: in a repository without a Book, every other skill offers `/book:setup` instead of failing. From 1.0.0 the plugin holds no script (the skills run the Book's, in `devtools/skills/`), and from 1.0.4 it pre-approves no command, as Book 1.7.4's shared settings approve none.
 
-Today `/book:setup` fetches the Book release it names (v1.7.6), checked against its commit, into a repository that has none.
+Today `/book:setup` fetches the Book release it names (v1.7.7), checked against its commit, into a repository that has none.
 
 ## Use it
 
@@ -83,8 +84,8 @@ A project names it in its shared `.claude/settings.json` (`extraKnownMarketplace
 ## Change it
 
 Edit the skills here, bump `version` in `plugins/book/.claude-plugin/plugin.json`, and run these before
-committing. Release the boilerplate first (v1.7.6: its settings may pin this plugin's v1.0.6 before that tag
-exists), fill `/book:setup`'s release commit with it, then push this plugin's tag (v1.0.6), so setup
+committing. Release the boilerplate first (v1.7.7: its settings may pin this plugin's v1.0.9 before that tag
+exists), fill `/book:setup`'s release commit with it, then push this plugin's tag (v1.0.9), so setup
 never names a Book release that is not there yet.
 
 ```

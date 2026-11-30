@@ -159,6 +159,5 @@ work. Recording is the one write this skill makes, and it is never in the reposi
   person asks.
 - **NOT READY:** fix the blockers, then review again; a verdict covers only the content it saw.
 - **A change to the Book** (`CLAUDE.md` files, `docs/`, skills, checks): the `book:reviewer` agent is a
-  read-only second pair of eyes, and `book:tester` runs and reads the self-tests the change reaches. Neither
-  records a verdict; this skill's stands.
+  read-only second pair of eyes. It records no verdict; this skill's stands.
 - **In a flow** (`/book:flow`): `build-task` → `/book:commit`; `fix-defect` → `/book:commit`; `upgrade-book` → `/book:commit`.

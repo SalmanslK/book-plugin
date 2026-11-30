@@ -57,7 +57,7 @@ PROMISES = re.compile(r"\b(?:are|is) pre-approved|\bpre-approves the\b|\bapprove
                       r"\bruns? unasked|\bruns? without (?:asking|a prompt)|\bapproves the read-only", re.I)
 
 
-AGENT_TOOLS = {"reviewer": {"Read", "Grep", "Glob", "Bash"}, "tester": {"Read", "Grep", "Glob", "Bash", "Edit", "Write"}}
+AGENT_TOOLS = {"reviewer": {"Read", "Grep", "Glob", "Bash"}}
 
 
 class AgentToolsTests(unittest.TestCase):
