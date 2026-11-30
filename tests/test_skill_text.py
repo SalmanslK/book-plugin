@@ -317,5 +317,16 @@ class SyncThreadsTests(unittest.TestCase):
         self.assertLess(steps.index("`/book:sync-sources`"), steps.index("`/book:sync-threads`"))
 
 
+class CredentialWordingTests(unittest.TestCase):
+    """Plugin 1.0.7: the directory's validator read the words `git credential fill` in peer-review (a sentence
+    saying the guard refuses it) as the skill reading the person's credential. No shipped file names it."""
+
+    def test_no_shipped_file_names_the_credential_read_command(self):
+        plugin = SKILLS.parent
+        named = [str(path.relative_to(plugin)) for path in plugin.rglob("*.md")
+                 if "credential fill" in path.read_text(encoding="utf-8")]
+        self.assertEqual(named, [])
+
+
 if __name__ == "__main__":
     unittest.main()

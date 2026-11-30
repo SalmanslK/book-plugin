@@ -80,8 +80,8 @@ report, not something to fix from here.
 **This session never holds the token.** Every Bitbucket call goes through
 `python3 devtools/book.py pr …`, which reads your own stored credential
 inside its own process and sends it only to Bitbucket — never to the terminal, a
-file or this transcript (CLAUDE.md, *Private settings*; the guard refuses
-`git credential fill` in a session). Its writes go in **your** name, and it refuses a
+file or this transcript (CLAUDE.md, *Private settings*; the guard refuses any read of
+the credential store from a session). Its writes go in **your** name, and it refuses a
 credential that is not a person's account.
 
 | Need | Command |

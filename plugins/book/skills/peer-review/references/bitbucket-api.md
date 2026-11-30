@@ -79,7 +79,7 @@ POST   /pullrequests/<id>/comments/<n>/resolve ← `pr resolve`: never from /boo
 
 | The tool reports | Almost always |
 |---|---|
-| no Bitbucket token | No credential for bitbucket.org in git's store — the person stores one; never paste it here |
+| no Bitbucket token | No Bitbucket token stored for the person — they store one; never paste it here |
 | not a person's account | The stored credential is a repository or workspace access token, which acts as a bot — the PR would not be theirs |
 | `401` | The credential is revoked or expired |
 | `403` | It lacks `pull request: write` — reading worked, so this surfaces only at the first post |
