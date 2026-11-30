@@ -67,7 +67,7 @@ Book template v1.6.0 to v1.6.3 need this plugin at 0.7.0 or later (its `plugin_m
 defect before its review; `/book:fact-check before-build` writes the tests a module owes into the matrix before
 its code; and `/book:progress` suggests tickets, never creating one. In a 1.6 Book `/book:fact-check` writes the requirements register (`docs/requirements/`), `/book:sync-sources` marks a changed requirement `REVERIFY`, and `/book:ship` and `/book:peer-review` check the Git host first, as `book pr` works with Bitbucket only. 0.8.1 changes no skill: the plugin's README says what it runs and sends, with example prompts, troubleshooting and support, and `PRIVACY.md` is its privacy policy, for Anthropic's plugin directory. From 0.9.0 the plugin works on any codebase: in a repository without a Book, every other skill offers `/book:setup` instead of failing. From 1.0.0 the plugin holds no script (the skills run the Book's, in `devtools/skills/`), and from 1.0.4 it pre-approves no command, as Book 1.7.4's shared settings approve none.
 
-Today `/book:setup` fetches the Book release it names (v1.7.4), checked against its commit, into a repository that has none.
+Today `/book:setup` fetches the Book release it names (v1.7.5), checked against its commit, into a repository that has none.
 
 ## Use it
 
@@ -82,8 +82,8 @@ A project names it in its shared `.claude/settings.json` (`extraKnownMarketplace
 ## Change it
 
 Edit the skills here, bump `version` in `plugins/book/.claude-plugin/plugin.json`, and run these before
-committing. Release the boilerplate first (v1.7.4: its settings may pin this plugin's v1.0.4 before that tag
-exists), fill `/book:setup`'s release commit with it, then push this plugin's tag (v1.0.4), so setup
+committing. Release the boilerplate first (v1.7.5: its settings may pin this plugin's v1.0.5 before that tag
+exists), fill `/book:setup`'s release commit with it, then push this plugin's tag (v1.0.5), so setup
 never names a Book release that is not there yet.
 
 ```

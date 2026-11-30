@@ -71,5 +71,27 @@ class AgentToolsTests(unittest.TestCase):
         self.assertEqual(found, AGENT_TOOLS)
 
 
+class FrontmatterTests(unittest.TestCase):
+    def test_every_frontmatter_value_is_one_plain_string(self):
+        # YAML ends an unquoted value at ": " (a nested key) and at " #" (a comment): the directory's
+        # check refused agents/reviewer.md's description for "Read-only by instruction: its Bash ...".
+        files = sorted((HERE.parent / "plugins" / "book").rglob("*.md"))
+        bad = {}
+        for path in files:
+            for line in frontmatter(path.read_text(encoding="utf-8")).splitlines():
+                key, sep, value = line.partition(":")
+                value = value.strip()
+                if not sep or line[:1].isspace() or not value or value[0] in "\"'>|[{":
+                    continue
+                if ": " in value or " #" in value:
+                    bad[path.relative_to(HERE.parent).as_posix()] = key
+        self.assertEqual(bad, {})
+
+    def test_the_check_catches_what_yaml_misreads(self):
+        for value in ("Read-only by instruction: its Bash runs", "Use when: it fails (#3)", "a note #3"):
+            with self.subTest(value):
+                self.assertTrue(": " in value or " #" in value)
+
+
 if __name__ == "__main__":
     unittest.main()
