@@ -150,8 +150,8 @@ a step to get a better answer, and never work around a check by running its comm
      `docs/dev-smoke-test-suite.md`. The tool holds a lock on the host for the run. When another run
      holds it, report who and when, and stop. A **STALE** lock (over 2 hours) is broken only after the
      person confirms no smoke run is going, with `deploy smoke --break-stale-lock` — never on your own.
-6. **Keep or revert** — only when the smoke run says `FAILED`, not `DID NOT RUN`, `IN PART` or a
-   pass. Print the failing tests, then ask:
+6. **Keep or revert** — only when the smoke run says `FAILED`, not `DID NOT RUN`, `IN PART` or a passing
+   run. Print the failing tests, then ask:
    *"The smoke tests failed on {ENV}. Keep this deployment ({new}), or revert to {previous}?"*
    - Recommend **keep**: the failure may be a test fault, a missing account or a data problem, and
      a revert is itself a deploy. With no one to answer, keep. **Never revert without an explicit

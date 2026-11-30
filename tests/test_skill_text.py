@@ -327,6 +327,15 @@ class CredentialWordingTests(unittest.TestCase):
                  if "credential fill" in path.read_text(encoding="utf-8")]
         self.assertEqual(named, [])
 
+    def test_no_line_starts_with_a_password_manager_command(self):
+        # Plugin 1.0.8: a wrapped line that began "pass brings it in line" read to the validator as the `pass`
+        # password manager. A line in a shipped file never starts with one of these words.
+        plugin = SKILLS.parent
+        found = [f"{path.relative_to(plugin)}:{n}" for path in plugin.rglob("*.md")
+                 for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1)
+                 if re.match(r"\s*(pass|gopass|secret-tool|keyring)\b", line)]
+        self.assertEqual(found, [])
+
 
 if __name__ == "__main__":
     unittest.main()

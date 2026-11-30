@@ -129,8 +129,8 @@ and diagrams. Where the checklist says *compare*, you **update the documentation
 ## A built module's FE guide
 
 A built module's guide in `docs/fe-integration-guides/` is **our implementation as shipped**
-(`docs/CLAUDE.md`, *Front-end documents*), so the
-pass brings it in line too. A module with no guide yet is not this skill's: its contract is
+(`docs/CLAUDE.md`, *Front-end documents*), so this
+run brings it in line too. A module with no guide yet is not this skill's: its contract is
 drafted by `/book:outline-api`, and its guide is written when it ships.
 
 - **What to compare** is the checklist's *API* concern, as the front end sees it: endpoints,

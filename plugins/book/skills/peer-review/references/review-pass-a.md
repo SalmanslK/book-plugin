@@ -85,8 +85,8 @@ Check the three that go stale fastest:
   *Deliberately not built* table, where a scope change should show up.
 - **`docs/api/fe-api-coverage.md`** — a new or renamed endpoint needs its row.
 
-**Record the conformance verdict per FSD section, including the sections that
-pass.** It goes in the terminal review, not on the PR. A satisfied
+**Record the conformance verdict per FSD section, including the sections
+that pass.** It goes in the terminal review, not on the PR. A satisfied
 requirement leaves no comment behind, so without the table a reader cannot
 tell a section that was checked and found clean from one nobody opened.
 
