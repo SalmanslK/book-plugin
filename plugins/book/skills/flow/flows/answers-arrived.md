@@ -10,6 +10,7 @@
 3. `/book:raise defect` — if an answer contradicts built code; then `fix-defect`.
 4. ✋ `/book:impact` — if an answer changes a plan; the person approves the plan change.
 5. `/book:check-guides` — if a guide shows the question as open.
+6. ✋ `/book:sync-threads` — resolves the answered threads and chases the rest; the person approves the plan.
 
 ## Done when
 

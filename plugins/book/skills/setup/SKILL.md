@@ -41,7 +41,7 @@ Nothing is guessed: an answer the person has not given stays an empty string, wh
 
 ### 0. A repository with no Book yet: fetch the Book
 
-**The Book release this plugin installs:** `v1.7.5`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `0157603f0d27307d75f8005199bb0b2bc6d14e77`.
+**The Book release this plugin installs:** `v1.7.6`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `0350297b4f0857652f739abcb5562d3495115528`.
 
 If `devtools/book.py` is there, the repository has a Book: go to step 1. If it is not, the Book's command
 comes from that release, once:
@@ -55,7 +55,7 @@ comes from that release, once:
 3. Make the folder and fetch the release into it:
    ```sh
    python -c "import tempfile; print(tempfile.mkdtemp(prefix='book-template-'))"
-   git clone --quiet --depth 1 --branch v1.7.5 https://github.com/SalmanslK/book-boilerplate "<folder>/book"
+   git clone --quiet --depth 1 --branch v1.7.6 https://github.com/SalmanslK/book-boilerplate "<folder>/book"
    git -C "<folder>/book" rev-parse HEAD
    ```
    The commit `rev-parse` prints must be the one named above. If it is not, the tag has moved: stop, delete

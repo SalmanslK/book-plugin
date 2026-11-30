@@ -295,5 +295,27 @@ class PathTests(unittest.TestCase):
         self.assertIn("161 named checks", texts)
 
 
+class SyncThreadsTests(unittest.TestCase):
+    """/book:sync-threads (1.0.6) changes nothing on the FSD or in the question files before a yes."""
+
+    def test_it_proposes_everything_and_stops_before_any_change(self):
+        text = skill("sync-threads")
+        for promise in ("nothing\nis posted, resolved, reopened or written before the person approves the exact plan",
+                        "## 4. Show the plan and stop", "act only on what they approve",
+                        "Reply exactly **Reminder**", "An assumption or a Recommendation is not an answer",
+                        "`docs/archive/questions-resolved.md`", "`/book:raise`", "Never change the FSD's text"):
+            self.assertIn(promise, text, promise)
+
+    def test_its_plan_has_every_section(self):
+        plan = skill("sync-threads").split("FSD threads — proposed changes", 1)[1].split("```", 1)[0]
+        for section in ("Resolve:", "Reopen:", "Follow up:", "New comments:", "Questions:",
+                        "Needs clarification:", "No action:"):
+            self.assertIn(section, plan, section)
+
+    def test_the_answers_arrived_flow_ends_with_the_threads(self):
+        steps = (SKILLS / "flow" / "flows" / "answers-arrived.md").read_text(encoding="utf-8")
+        self.assertLess(steps.index("`/book:sync-sources`"), steps.index("`/book:sync-threads`"))
+
+
 if __name__ == "__main__":
     unittest.main()
