@@ -39,7 +39,7 @@ Nothing is guessed: an answer the person has not given stays an empty string, wh
 
 ### 0. A repository with no Book yet: fetch the Book
 
-**The Book release this plugin installs:** `v1.7.10`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `33f50fe66e3bc88c0301ded5cd524cb3311a3d8f`.
+**The Book release this plugin installs:** `v1.7.10`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `33f50fe66e3bc88c0301ded5cd524cb3311a3d8f`, whose tree (the checksum of every file in it) is `80e1c2e7bc4cc9174b9f25d494315ce7e49b9ed3`. Both are pinned in the download itself: it asks for that one commit by its id, and stops if the commit or the tree it receives is different.
 
 If `devtools/book.py` is there, the repository has a Book: go to step 1. If it is not, the Book's command
 comes from that release, once:
@@ -52,11 +52,14 @@ comes from that release, once:
 3. Make the folder and fetch the release into it:
    ```sh
    python -c "import tempfile; print(tempfile.mkdtemp(prefix='book-template-'))"
-   git clone --quiet --depth 1 --branch v1.7.10 https://github.com/SalmanslK/book-boilerplate "<folder>/book"
-   git -C "<folder>/book" rev-parse HEAD
+   git init --quiet "<folder>/book"
+   git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate 33f50fe66e3bc88c0301ded5cd524cb3311a3d8f
+   git -C "<folder>/book" checkout --quiet --detach FETCH_HEAD
+   git -C "<folder>/book" rev-parse HEAD "HEAD^{tree}"
    ```
-   The commit `rev-parse` prints must be the one named above. If it is not, the tag has moved: stop, delete
-   `<folder>`, say so, and install nothing (a copy the person names is checked the same way).
+   The fetch names the commit, not a tag, so nothing else can arrive. The two ids `rev-parse` prints must be the
+   commit and the tree named above. If either differs, stop, delete `<folder>`, say so, and install nothing (a
+   copy the person names is checked the same way).
    From here `<template>` is `<folder>/book`, and the Book's command is
    `python <template>/devtools/book.py`. Step 1's verify waits until init has installed the Book.
 4. Go on with step 2. After step 4's init — **or on any stop after this step** (a refused tag, a failed

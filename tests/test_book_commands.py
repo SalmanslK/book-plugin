@@ -65,8 +65,18 @@ class SetupPinTests(unittest.TestCase):
         text = SETUP.read_text(encoding="utf-8")
         commit = re.search(r"at commit `([0-9a-f]{40})`", text)
         self.assertIsNotNone(commit, "the setup skill names the release's full commit id")
-        self.assertIn('git -C "<folder>/book" rev-parse HEAD', text)
-        self.assertIn("stop", text[text.index("rev-parse HEAD"):][:400])
+        tree = re.search(r"whose tree .*? is `([0-9a-f]{40})`", text)
+        self.assertIsNotNone(tree, "the setup skill names the release's tree id too")
+        self.assertIn(f'fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate {commit.group(1)}', text)
+        self.assertIn('git -C "<folder>/book" rev-parse HEAD "HEAD^{tree}"', text)
+        self.assertIn("stop", text[text.index('"HEAD^{tree}"'):][:500])
+        self.assertNotIn("git clone", text, "a clone follows a tag or a branch, which can move")
+
+    def test_upgrade_fetches_only_the_pinned_commit_and_never_waves_a_difference_through(self):
+        text = SETUP.with_name("..").resolve().joinpath("upgrade", "SKILL.md").read_text(encoding="utf-8")
+        self.assertNotIn("git clone", text)
+        self.assertNotIn("unverified", text)
+        self.assertIn('rev-parse HEAD "HEAD^{tree}"', text)
 
 
 if __name__ == "__main__":

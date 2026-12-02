@@ -57,10 +57,18 @@ carry, by hand, with the person:**
 
 - **The template.** Ask where the newer template's checkout is, and which release (`git tag --list`,
   run in that checkout). It must hold the tag of the installed release, `v<book_version>`, too: the
-  tool rebuilds the installed copy from it. **No checkout:** offer to fetch one, after the person's yes,
-  into a temporary folder outside the repository — a full clone, not `--depth 1`, so every tag is there:
-  `git clone --quiet https://github.com/SalmanslK/book-boilerplate "<folder>/book"`, then
-  `git -C "<folder>/book" checkout --quiet v<release>`, then `git -C "<folder>/book" rev-parse HEAD` and compare it with the commit the release publishes (setup step 0 names it for the pinned release; for another, the person gives it from the release page); a mismatch means the tag moved: stop, say so. No published commit to compare: say it is unverified and get the person's yes. Delete `<folder>` at the end, or on any stop.
+  tool rebuilds the installed copy from it. **No checkout:** offer to fetch one, after the person's yes, into a temporary folder outside the
+  repository, and **only the release this plugin pins** (setup step 0), by its commit id, never by a tag or a branch:
+  ```sh
+  git init --quiet "<folder>/book"
+  git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate <the commit setup step 0 names>
+  git -C "<folder>/book" checkout --quiet --detach FETCH_HEAD
+  git -C "<folder>/book" rev-parse HEAD "HEAD^{tree}"
+  ```
+  The two ids must be the commit and the tree that step names; if either differs, stop and say so. The tool
+  also reads the installed release's files, which are data and never run: `git -C "<folder>/book" fetch --quiet
+  --depth 1 https://github.com/SalmanslK/book-boilerplate tag v<book_version>`. A different target release, or no network: the person names a
+  checkout they have checked themselves. Delete `<folder>` at the end, or on any stop.
   `<template>` below is that checkout.
 - **Check the project can be compared:** `devtools/factory/factory.toml` has `[book] name`, `slug`
   and `env_prefix`, and a semver `book_version` (`1.2.8`). A Book installed before init wrote them

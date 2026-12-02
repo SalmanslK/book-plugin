@@ -84,8 +84,8 @@ A project names it in its shared `.claude/settings.json` (`extraKnownMarketplace
 ## Change it
 
 Edit the skills here, bump `version` in `plugins/book/.claude-plugin/plugin.json`, and run these before
-committing. Release the boilerplate first (v1.7.10: its settings may pin this plugin's v1.0.12 before that tag
-exists), fill `/book:setup`'s release commit with it, then push this plugin's tag (v1.0.12), so setup
+committing. Release the boilerplate first (v1.7.10: its settings may pin this plugin's v1.0.13 before that tag
+exists), fill `/book:setup`'s release commit with it, then push this plugin's tag (v1.0.13), so setup
 never names a Book release that is not there yet.
 
 ```

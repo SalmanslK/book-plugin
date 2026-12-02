@@ -6,11 +6,10 @@ script or rclone fails. The script is the Book's `devtools/skills/Publish-FeGuid
 ## One-time setup (per developer)
 
 ```powershell
-winget install --id Rclone.Rclone -e
-# winget adds rclone to PATH for new shells only, and on some machines never
-# creates the WinGet\Links shim at all. The script finds the package under
-# %LOCALAPPDATA%\Microsoft\WinGet\Packages regardless; for the commands below, use
-# a new shell or the full path from: Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages" -Recurse -Filter rclone.exe
+# Install rclone yourself from https://rclone.org/downloads/ (a signed release; check its published
+# checksum). This skill installs nothing. The script looks for rclone on PATH and under
+# %LOCALAPPDATA%\Microsoft\WinGet\Packages (where winget puts it); for the commands below, use
+# a new shell or the full path to rclone.exe.
 
 # A person runs this once, in their own terminal — not in a Claude session: it handles
 # the login. It opens the browser for OAuth; sign in with the account that has edit
@@ -45,7 +44,7 @@ rclone lsjson gdrive: --drive-root-folder-id $folder --drive-export-formats md
 
 | Symptom | Meaning | Do |
 |---|---|---|
-| `rclone not found` | Not installed, or the shell predates the install | `winget install --id Rclone.Rclone -e`; the script also finds the winget package path without a restart |
+| `rclone not found` | Not installed, or the shell predates the install | Install it from https://rclone.org/downloads/ and open a new shell; the script also finds a winget package path without a restart |
 | `didn't find section in config file` / `Failed to create file system for "gdrive:"` | rclone is installed but this developer has no `gdrive` remote yet | The `rclone config create` line in the setup section — the browser step, once |
 | `Failed to configure token` / `invalid_grant` on any call | The OAuth grant was revoked or expired | Re-run `rclone config create gdrive drive scope drive > $null`; it replaces the token in place |
 | `can't convert ".md" to a document with a different export filetype` | `--drive-export-formats md` missing — someone ran rclone by hand without it | Use the script, or add the flag; import and export formats must agree |

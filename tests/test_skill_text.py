@@ -274,7 +274,10 @@ class AnyRepositoryTests(unittest.TestCase):
         named = RELEASE.search(text)
         self.assertIsNotNone(named, "setup names the one Book release it installs")
         tag = named.group(1)
-        self.assertEqual(sorted(set(re.findall(r"--branch (v[\d.]+)", text))), [tag], "the clone takes that tag")
+        commit = re.search(r"at commit `([0-9a-f]{40})`", text).group(1)
+        self.assertEqual(sorted(set(re.findall(r"fetch --quiet --depth 1 \S+ ([0-9a-f]{40})", text))), [commit],
+                         "the download names that one commit, not a tag")
+        self.assertNotIn("--branch", text, "no tag or branch is followed")
         self.assertIn("wait for the person's yes", text)
         self.assertIn("delete `<folder>`", text)
         self.assertIn("--target .", text)
