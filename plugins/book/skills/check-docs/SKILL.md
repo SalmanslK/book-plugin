@@ -20,6 +20,7 @@ wrong, and say so with evidence.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`book init` set it from the base-branch answer). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
 
 ---
 
@@ -36,12 +37,12 @@ wrong, and say so with evidence.
 | `docs/defects.md` | every open defect, and a one-line entry per fixed one |
 | `docs/plans/*.md` | one design per feature |
 | `docs/fe-integration-guides/*.md` | how the front end calls each built module, and what every module does the same way |
-| `docs/api/fe-api-coverage.md` | the endpoints the front end requires, and whether we have them |
-| `docs/qa-artifact-test-suite.md`, `docs/e2e-testing.md`, `docs/dev-smoke-test-suite.md` | which QA cases and checks our tests prove |
+| `docs/api/fe-api-coverage.md` (fe-guides pack) | the endpoints the front end requires, and whether we have them |
+| `docs/qa-artifact-test-suite.md`, and, with the deploy pack, `docs/e2e-testing.md` and `docs/dev-smoke-test-suite.md` | which QA cases and checks our tests prove |
 | `docs/api/api-contracts.md`, `docs/database-erd.md` | **generated** — compared, never edited: a mismatch is fixed by regenerating, or in the generator |
 | `CLAUDE.md` | the rules |
-| `README.md`, `devtools/README.md`, `database-scripts/README.md` | how to run it |
-| XML doc comments and inline comments | they make claims too, and they go stale |
+| `README.md`, `devtools/README.md`, and `database-scripts/README.md` where the stack has one | how to run it |
+| Code comments (XML doc comments, in the dotnet pack) | they make claims too, and they go stale |
 
 **`requirements/`** is *read-only* (the project's `CLAUDE.md`): evidence in this audit, often the
 deciding evidence. If the code contradicts the FSD, the finding is against the code or
@@ -62,14 +63,14 @@ exactly the things under suspicion.
 | Asked about | Read |
 |---|---|
 | A module or feature | Its plan, its FE guide, its rows in the owning docs; its feature folders across the layers, its endpoints, configurations and migrations, its tests — and the cross-cutting mechanisms it goes through, at the point it uses them |
-| A change — a branch, "DEV minus QA", a run | `git diff --name-only <base>..<head>`; the changed code and the docs that describe it, both ways; `/book:impact`'s map (`book impact <paths>`) for which docs those are |
+| A change — a branch, "DEV minus QA", a run | `git diff --name-only <base_ref>...HEAD` (plus `git status` for uncommitted work); the changed code and the docs that describe it, both ways; `/book:impact`'s map (`book impact <paths>`) for which docs those are |
 | The whole repository | Everything below |
 
 State the scope in the executive summary. **Run
-`python3 devtools/checks/check-book.py` first** — broken links and anchors are its
+`python devtools/checks/check-book.py` first** — broken links and anchors are its
 findings, not this audit's.
 
-**Code** (the whole-repository list): aggregates and value objects in `Domain/Features/`, marker interfaces in
+**Code** (the whole-repository list) — where the stack's own `CLAUDE.md` files put it; in the dotnet pack: aggregates and value objects in `Domain/Features/`, marker interfaces in
 `Domain/Abstractions/`, commands, queries and handlers in `Application/Features/`,
 ports in `Application/Abstractions/`, endpoints in `API/Endpoints/`, EF
 configurations and repositories in `Persistence/`, interceptors, migrations and the
@@ -78,10 +79,9 @@ model snapshot, `database-scripts/seed/`, external implementations in
 `Directory.Packages.props`, `bitbucket-pipelines.yml`, `Dockerfile`, `compose*.yaml`,
 `appsettings*.json`.
 
-**Tests:** `UnitTests` for domain rules, `ArchitectureTests` for the guardrails,
-`IntegrationTests` for anything touching a database. Test names in this repository
-are sentences — read them; they state intended behaviour more plainly than most
-comments.
+**Tests:** the folders `tests/CLAUDE.md` names (in the dotnet pack: unit tests for domain rules,
+architecture tests for the guardrails, integration tests for anything touching a database). Read
+their names: they often state intended behaviour more plainly than comments.
 
 **Documentation:** the files listed above, in full.
 
@@ -90,10 +90,11 @@ comments.
 ## Phase 2 — Compare
 
 **Read `references/comparison-checklist.md`** and work through it. It lists what to
-compare, where drift has actually happened in this repository, and the rule about
-measuring numbers rather than carrying them forward — with the tool that prints each count.
+compare, where drift does the most harm, and the rule about measuring numbers rather than
+carrying them forward — with the tool that prints each count.
 
-It is shared with `book:update-docs`: **add a new concern there**, as its header says.
+**FE guides are `/book:check-guides`'s.** For a guide, run it (or cite its last report) rather than
+comparing the guide by hand here.
 
 ---
 
@@ -127,8 +128,8 @@ quietly picking a winner.
 5. **The domain and application code**, where it is consistent with itself.
 6. **Database constraints and migrations.**
 7. **Unit tests.**
-8. **Code comments**, which are assertions and can be false — this repository has
-   already shipped a comment claiming a foreign key that did not exist.
+8. **Code comments**, which are assertions and can be false — a comment can claim a foreign key that
+   does not exist.
 9. **Historical notes.**
 
 **Never invent a requirement.** If a behaviour exists and nothing explains why,
@@ -186,11 +187,12 @@ touching behaviour, contracts, schema or a business rule waits for approval.
 
 ## Phase 7 — Apply what is approved
 
-**Where the edits go.** Code changes go on a work branch; doc changes as
+**Where the edits go.** Doc changes as
 docs/CLAUDE.md, *Which branch a doc change goes on* says — check the branch before the first edit.
 
-**Code changes** keep the existing architecture, CQRS shape, domain boundaries and
-database integrity. Update or add tests in the same commit.
+**Code changes are never made here.** An approved Type A finding (the code is wrong) goes to
+`/book:raise defect` — the row comes first, the day it is confirmed (the Book's rules, *Defects*) — and
+is fixed later through the `fix-defect` flow, on its own branch. This phase applies doc changes only.
 
 **Documentation changes** describe only what the code, schema, contracts, tests and
 configuration actually do. Do not write intent as though it were behaviour.
@@ -201,8 +203,8 @@ The house rules bind it: *one topic, one owner* (the project's `CLAUDE.md`),
 Afterwards, verify in proportion to what changed, and report the numbers rather
 than asserting success:
 
-- **Always:** `python3 devtools/checks/check-book.py`.
-- **A `.cs` file changed** (a comment included): `dotnet build`.
+- **Always:** `python devtools/checks/check-book.py`.
+- **A source file changed** (a comment included): the stack's build (`dotnet build` in the dotnet pack).
 - **Code behaviour changed:** the tests CLAUDE.md's
   *Building and testing* (the project's `CLAUDE.md`) names for it —
   the touched feature's, or the full suite when the change is cross-cutting.
@@ -223,8 +225,8 @@ entire value of the exercise.
 
 ## What next
 
-- Approved Type A findings: each code fix on its own work branch, with its `defects.md` row.
-- Approved doc fixes outside a work branch: commit them on the `chore/docs-<slug>` branch;
-  its pull request opens only when the person asks (CLAUDE.md, *Git*).
+- Approved Type A findings: `/book:raise defect` (one batch), then each fix through the `fix-defect` flow.
+- Approved doc fixes outside a work branch: `/book:commit` on the `chore/docs-<slug>` branch, then
+  `/book:ship`; its pull request opens only when the person asks (CLAUDE.md, *Git*).
 - An FE guide changed: `/book:publish-guides`. Requirement text in doubt: `/book:check-sources`.
 - **In a flow** (`/book:flow`): `docs-health` → `/book:update-docs`; `qa-build` → `/book:check-guides`.

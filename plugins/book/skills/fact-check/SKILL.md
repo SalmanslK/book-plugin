@@ -52,11 +52,11 @@ otherwise readable section is `UNVERIFIED` with the reason.
 
 | | Where | Read it how |
 |---|---|---|
-| **FSD** | `requirements/fsd/… - V<n>.pdf` — **highest `n` numerically** | `book fsd-page "<heading>"` locates the section's pages ([`references/reading-the-fsd.md`](references/reading-the-fsd.md)); print only those. Quote section numbers **and** heading text |
-| **Plan(s)** | `docs/plans/<feature>.md`; find them through `docs/project.md` Part 1 (Feature → FSD § → Plan → Status) | §1 *What the FSD says*, §8 open questions, the *Why* lines in the design sections, and the *Deliberately not built* table are the load-bearing parts; build history is in `docs/archive/plans-history.md` |
+| **FSD** | `requirements/fsd/… - V<n>.pdf` — **highest `n` numerically**, plus any delta since it (`requirements/fsd/deltas/`) | `book fsd-page "<heading>"` locates the section's pages ([`references/reading-the-fsd.md`](references/reading-the-fsd.md)); print only those. A section a delta names reads from the delta's text and is cited `V<n> + delta <stamp>`. Quote section numbers **and** heading text |
+| **Plan(s)** | `docs/plans/<feature>.md`; find them through `docs/project.md` Part 1 (Feature → FSD § → Plan → Status) | §1 *What the FSD says*, §2 decisions, §8 open questions, the *Why* lines in the design sections, and the Tasks marked `Moved` or `Dropped` are the load-bearing parts; build history is in `docs/archive/plans-history.md` |
 | **Answered questions** | `docs/open-questions.md` — a dated BA answer outranks any plan text written before it | *Resolved* holds one line per answered question, by topic — the rule in force; the full record is `docs/archive/questions-resolved.md`. `project.md` Part 3 (latest) and `docs/archive/requirements-history.md` (earlier) for what moved between FSD revisions |
-| **Code** | `src/…/Domain/Features/`, `Application/Features/<Feature>/` (commands, queries, validators, `<Feature>Errors`), `Application/Abstractions/`, `API/Endpoints/`, `Persistence/` (configurations, repositories, migrations) | Trace the path: endpoint → handler → domain → repository → schema |
-| **Tests** | `tests/UnitTests` (domain rules), `ArchitectureTests` (guardrails), `IntegrationTests` (real database) | Test names are sentences; a test is evidence only if it exercises the behaviour named in the requirement |
+| **Code** | Where the stack's own `CLAUDE.md` says the code lives — in the dotnet pack, `Domain/Features/`, `Application/Features/<Feature>/` (commands, queries, validators, errors), `API/Endpoints/`, `Persistence/` | Trace the path: entry point → handler → domain → storage |
+| **Tests** | The test folders `tests/CLAUDE.md` names (the dotnet pack: unit, architecture, integration) | A test is evidence only if it exercises the behaviour named in the requirement |
 | **Existing record** | The register (`docs/requirements/`) or, before 1.6, the matrix; and `docs/Audit/`'s report and findings | Update, never recreate |
 | **Adjacent owners** | `docs/defects.md`, `docs/qa-artifact-test-suite.md`, `docs/api/fe-api-coverage.md`, `docs/open-questions.md` | **Reference by id; never restate or re-log** |
 
@@ -69,7 +69,7 @@ if the checkout you are reading from is on a different branch, say so and
 confirm it holds the same commit. A local checkout on someone else's feature
 branch is not the base branch.
 
-*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`origin/dev` unless the project set another). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
+*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`book init` set it from the base-branch answer). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
 
 ---
 
@@ -77,29 +77,29 @@ branch is not the base branch.
 
 Given a module: its FSD section(s) from Part 1, its plan, its feature folder,
 its tests. Given the whole project: every row in Part 1 whose status is Built,
-one module at a time, same method. **State the boundary in the matrix header**
+one module at a time, same method. **State the boundary at the top of the audit report** (the matrix header before 1.6)
 — which sections are in, which adjacent ones were left out and why.
 
 **Read only what the scope names.** The module's sections of the FSD, its plan,
 its feature folders and the tests whose names cite it — not the whole FSD, not
 sibling modules. Reach outside only to follow a call the trace leads to, or a
-global section (below). An existing row in `spec-traceability.md` whose code
-and test still exist at the audited commit is re-checked at those lines, not
-re-derived.
+global section (below). An existing row — in the register, or the matrix
+before 1.6 — whose code and test still exist at the audited commit is
+re-checked at those lines, not re-derived.
 
 **Three or more modules:** audit each in its own read-only agent, in parallel —
 each gets this skill, its module's scope and the audited commit, writes
 nothing, and returns its rows and findings in the
 [templates'](references/audit-templates.md) shape. This session audits the
-global sections itself, then is the **only writer** to `docs/Audit/`: it
+global sections itself, then is the **only writer** to the register (or the matrix) and `docs/Audit/`: it
 merges the rows, keeps IDs stable, and resolves any two agents that disagree
 about a shared mechanism. One or two modules: audit them here.
 
-**Global sections (§2.2 and its siblings) bind every module** — a module can
-satisfy its own section and miss a rule that applies to all of them. They are
+**Global sections (the FSD's rules for every screen — paging, search, auditing) bind every module** —
+a module can satisfy its own section and miss a rule that applies to all of them. They are
 audited **once, in their own block**, against the shared mechanism that
-implements them — `PagedListQueryHandlerBase`, `SearchTerm`, the auditing
-interceptor, an architecture test — and a proof of the shared mechanism
+implements them — a shared base handler, a search helper, an interceptor, an
+architecture test — and a proof of the shared mechanism
 counts for every module that goes through it. A module's block then cites
 the global ID, and adds a row of its own only where the module **bypasses or
 deviates from** the shared mechanism (a hand-written handler that trims its
@@ -144,12 +144,12 @@ One row per **atomic, checkable statement** in the FSD: a field, a validation,
 a default, a message, a state transition, an authorization rule, a list
 column, a sort, a filter. Not one row per paragraph.
 
-**ID scheme:** `FSD-<section>-R<nn>` — `FSD-2.13.6-R08`. Stable for life:
-never renumber, never reuse; a requirement that vanishes from the FSD keeps
-its row with status and the revision that removed it. Plan items are cited by
-section (`plan §4`, `plan §6`); code by `path:line`; tests by class and
-method name. IDs live in `docs/Audit/` only — the FSD is never edited to
-carry them.
+**ID scheme:** `<id_prefix>-<section>-R<nn>` (`python devtools/book.py config requirements.id_prefix`
+prints the prefix) — `FSD-2.13.6-R08`. Stable for life: never renumber, never reuse; a requirement that
+vanishes from the FSD keeps its row and id, the Note naming the revision that removed it; the register has
+no status for *removed*, so ask the person which one the project uses, never pick one. The IDs are held in
+the register (`docs/requirements/`; the matrix in `docs/Audit/` before 1.6) and cited by plan Tasks;
+code is cited by `path:line`, tests by class and method name. The FSD is never edited to carry them.
 
 ---
 
@@ -159,8 +159,7 @@ Run all three. Each finds what the others cannot.
 
 **1 · FSD → Plan.** For every requirement: is it in the plan, where, and does
 the plan's wording *change* it? Flag missing, partial, contradicted, and
-interpretations that alter behaviour ("we read X as Y"). A plan's *Deliberately
-not built* entry with a real landing place is a decision, not a gap; one whose
+interpretations that alter behaviour ("we read X as Y"). A plan task marked `Moved` or `Dropped`, or a §2 decision, with a real landing place is a decision, not a gap; one whose
 landing place does not exist is a finding.
 
 **2 · Plan → Code.** For every plan item: the handler, entity, validator,
@@ -183,32 +182,22 @@ Say which two disagreed; never quietly pick.
 
 ## Status vocabulary
 
-| Status | Means | Needs |
-|---|---|---|
-| `VERIFIED` | Behaviour is in code **and** a test exercises it | code `path:line` + a named test |
-| `PARTIAL` | Part of it, or all of it without test evidence | say which half is missing |
-| `MISSING` | No implementation and no documented deferral | — |
-| `CONTRADICTED` | Code does something different | FSD quote + code line |
-| `UNTRACED` | Behaviour with no FSD, answer or plan decision behind it | code line; needs a human |
-| `UNVERIFIED` | Could not be determined from what is available | say what would settle it |
-| `NOT_APPLICABLE` | Not this repository's to implement | the reason |
-
-**In the register** these judgements are written with its own statuses:
+**The register's statuses**, with the old matrix's beside them (a Book before 1.6; its own vocabulary and what each needs are in [`references/audit-templates.md`](references/audit-templates.md)):
 
 | The audit found | Register | Old matrix |
 |---|---|---|
 | In code, and a test proves it | `VERIFIED` — *Tests* names the test, *Verified at* the commit and date | `VERIFIED` |
 | In code, all or part, with no proving test | `BUILT` — the Note says what is missing | `PARTIAL` |
 | Not built, no deferral | `NOT_BUILT` | `MISSING` |
-| Code does something different | `CONTRADICTED` — the Note names its defect (`/book:raise` it first) | `CONTRADICTED` |
+| Code does something different | `CONTRADICTED` — the Note names its defect once raised, else *defect pending* | `CONTRADICTED` |
 | Behaviour no requirement asks for | a row in *Untraced behaviour*, `UNTRACED` (`ACCEPTED` with the decision) | `UNTRACED` |
 | Not this repository's | `NOT_BACKEND` — the reason in the Note | `NOT_APPLICABLE` |
-| Deferred by a decision | `DEFERRED` — the release or reason in the Note | a *Deliberately not built* entry |
+| Deferred by a decision | `DEFERRED` — the release or reason in the Note | a plan task marked `Moved` or `Dropped`, or a §2 decision |
 | The FSD changed since *Verified at* | `REVERIFY`, until re-checked | — |
 | Could not be determined | the status stays as it was; the Note says *not verified at `<commit>`: `<why>`*, and the report lists it | `UNVERIFIED` |
 
 **Code existing is not `VERIFIED`.** An endpoint, a DTO field or a validator
-rule with no test naming the behaviour is `PARTIAL` with `Test: none`.
+rule with no test naming the behaviour is `BUILT` (the matrix's `PARTIAL`), with no test named.
 
 **`VERIFIED` and `CONTRADICTED` say how they were established:** `(observed)`
 when a test or a run showed the behaviour, `(traced)` when it was derived by
@@ -236,9 +225,10 @@ rules). Nothing obsolete stays presented
 as current; nothing current is deleted to make room.
 
 **Boundaries.** A defect already in `docs/defects.md` is cited as `D<nn>`,
-not re-described. A compliance gap that is *not yet* a defect is a finding
-here — do not add it to `defects.md` from this skill; say in the finding that
-it is a candidate. A QA case is `qa-artifact-test-suite.md`'s, an FE endpoint
+not re-described. A compliance gap that is *not yet* a defect is a **candidate**
+here: this skill never writes `defects.md`. The report lists the candidates and
+stops; the ones the person approves go to `/book:raise` as **one batch**, and their
+register Notes then name the D ids. A QA case is `qa-artifact-test-suite.md`'s, an FE endpoint
 is `fe-api-coverage.md`'s, an ambiguity in the FSD is a **question for
 `open-questions.md`** — the finding names it and stops; it does not invent
 the answer.
@@ -251,9 +241,8 @@ Close every audit with, explicitly: FSD → Plan (all represented? any
 reinterpreted?), Plan → Code (all built? what is missing?), Code → FSD
 (conforming? what is untraced?), Tests (which requirements have no meaningful
 test evidence?), and the counts per status. **Never write "fully compliant"
-while any material row is `MISSING`, `CONTRADICTED`, `UNTRACED` or
-`UNVERIFIED`** — in the register, `NOT_BUILT`, `BUILT`, `CONTRADICTED`, `UNTRACED`, `REVERIFY`, or not
-verified. Then `python devtools/checks/check-book.py`, which fails a register row out of shape.
+while any material row is `NOT_BUILT`, `BUILT`, `CONTRADICTED`, `UNTRACED`, `REVERIFY` or not
+verified** — in the old matrix, `MISSING`, `PARTIAL`, `CONTRADICTED`, `UNTRACED` or `UNVERIFIED`. Then `python devtools/checks/check-book.py`, which fails a register row out of shape.
 
 ---
 
@@ -261,26 +250,26 @@ verified. Then `python devtools/checks/check-book.py`, which fails a register ro
 
 | The thought | What it actually is |
 |---|---|
-| "Built, just untested" | `PARTIAL`. Untested is unverified |
+| "Built, just untested" | `BUILT` (the matrix's `PARTIAL`). Untested is unverified |
 | "Harmless in practice" | The FSD said something else. `CONTRADICTED` |
 | "That reading is defensible" | A reinterpretation. Flag it; the BA decides |
 | "Benign, documented in the plan" | Documented where, against which FSD line? If nowhere: `UNTRACED` |
 | "The plan's reading of the FSD numbering" | The plan is under audit. Cite the PDF page and heading |
 | "A related feature covers it" | Which requirement, which line, which test? |
-| "FE-only" with no reason | `NOT_APPLICABLE` carries its reason or it is `UNVERIFIED` |
-| "Close enough" | `CONTRADICTED` beats close enough. `MISSING` beats implied |
+| "FE-only" with no reason | `NOT_BACKEND` (`NOT_APPLICABLE`) carries its reason in the Note, or it is not verified |
+| "Close enough" | `CONTRADICTED` beats close enough. `NOT_BUILT` (`MISSING`) beats implied |
 | "I'll audit the checkout I'm on" | Name the commit of the base branch |
 
 ---
 
 ## What next
 
-- **`MISSING`, `NOT_BUILT` or `CONTRADICTED` in a completed module:** a `docs/defects.md` row each, today
-  (CLAUDE.md, Features).
+- **`MISSING`, `NOT_BUILT` or `CONTRADICTED` in a completed module:** the approved candidates to
+  `/book:raise` as one batch, the day they are confirmed (the Book's rules, *Defects*).
 - **A requirement the FSD leaves open:** a question in `docs/open-questions.md` with a recommendation,
   never a guess in the plan.
 - **`UNVERIFIED`:** name what could not be checked, and run the audit again once it can be.
 - **The register or the matrix changed:** it lands through a pull request, like any other doc.
 - **After `before-build`:** write each task's `planned:` tests first, then the code; `/book:impact` for
   what the module reaches.
-- **In a flow** (`/book:flow`): `new-feature` → `/book:impact`; `new-fsd-revision` → `/book:check-guides`; `finish-feature` → `/book:check-guides`; `spec-says-x` → `/book:raise`; `qa-build` → `/book:check-permissions`.
+- **In a flow** (`/book:flow`): `new-feature` → `/book:impact`; `finish-feature` → `/book:check-guides`; `spec-says-x` → `/book:raise`; `qa-build` → `/book:check-permissions`.

@@ -14,28 +14,25 @@ it wrong and you will faithfully document a bug as a design.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`book init` set it from the base-branch answer). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
 
 ---
 
 ## Which skill is this
 
-One-way, for a change **you performed**; the siblings, by what each compares, are
-the AI guide's *Which docs skill* (the project's `AI-DEVELOPMENT-GUIDE.md`) table. Run `book:check-sources` first if the docs cite an FSD
+One-way, from **code already trusted**: a change you made, or the Type B findings (the docs are wrong)
+the person approved from `/book:check-docs`, or a module the `finish-feature` flow hands over. Which docs
+skill compares what: the *Which docs skill* table in the project's `AI-DEVELOPMENT-GUIDE.md`. Run `book:check-sources` first if the docs cite an FSD
 section you are about to rewrite.
 
 **If you find yourself unsure whether the code is correct, stop and run
 `book:check-docs`.** This skill has no mechanism for being wrong safely.
 
-**Scope is the change.** `git diff --name-only <base>` gives the code you changed;
-`python3 devtools/book.py impact <paths>` names the guides, plans and
+**Scope is the change.** `git diff --name-only <base_ref>...HEAD` (and `git status`) gives the code you changed, or the approved findings name it, or the person names a module (its feature
+folders and tests);
+`python devtools/book.py impact <paths>` names the guides, plans and
 generated docs it reaches. Those documents, at the sections that describe the
 changed code, are the pass — not the whole set.
-
-**The window this skill is for is narrower than it looks.** It is not "faster" in
-the sense of skipping analysis — the stop conditions below and the "what must
-survive" table demand most of the same reading. What it saves is the
-report-and-approve round trip, and it earns that only when you already know what
-changed because you changed it.
 
 ---
 
@@ -46,10 +43,14 @@ Only documentation we write and maintain:
 - `docs/system-overview.md`, `docs/architecture.md`, `docs/project.md`,
   `docs/open-questions.md`
 - `docs/plans/*.md`
-- `CLAUDE.md`, `README.md`, `devtools/README.md`, `database-scripts/README.md`
+- `README.md`, `devtools/README.md`, and `database-scripts/README.md` where the stack has one
+- `CLAUDE.md` files: **propose** the change — an owner makes or approves a change to the files
+  that steer the AI (the Book's rules, *Git*) — never apply it yourself
+- **Never `.claude/book/*.md`**: the Book's own rules, never edited in a project; report a fault there
+  for the Book upstream
 - A built module's FE guide in `docs/fe-integration-guides/`, and `api-conventions.md` there —
   [A built module's FE guide](#a-built-modules-fe-guide)
-- XML doc comments and inline comments, where they make a claim that is now false
+- Code comments (XML doc comments, in the dotnet pack) where they make a claim that is now false
 
 ## What you must not touch
 
@@ -82,7 +83,7 @@ None of the following has a code counterpart, and **all of it is load-bearing**:
 | **`[PROPOSED]` and `[DEFERRED]` markers** | They mark an unanswered question, not stale text |
 | ***Why* a decision was made, and what would change it** | The most valuable content in `architecture.md`, and the least code-evidenced |
 | **`docs/archive/`** — closed defects, answered questions, plan and architecture history | The record of where code departed from design — including mistakes. Archived, never deleted |
-| **Bugs and traps recorded as warnings** | e.g. the query-filter folding bug, the PostgreSQL 18 volume path. These describe things that are *not* in the code precisely because they were fixed |
+| **Bugs and traps recorded as warnings** | e.g. a framework quirk worked around, a volume path that changed between versions. These describe things that are *not* in the code precisely because they were fixed |
 
 **The test:** would deleting this sentence lose knowledge that the code cannot
 re-derive? If yes, it stays regardless of whether the code mentions it.
@@ -114,10 +115,8 @@ In every case: **finish the rest of the pass, and list what you stopped on.**
 before the first edit.
 
 **Read `../check-docs/references/comparison-checklist.md`** and work through
-it. It lists what to compare, where drift has actually happened here, and the rule
+it. It lists what to compare, where drift does the most harm, and the rule
 about measuring numbers rather than carrying them forward.
-
-It is shared with `book:check-docs`: **add a new concern there**, as its header says.
 
 Work outward, so later sections rest on facts established earlier: architecture,
 then domain, then database, then API, then flows, then configuration, then tests
@@ -127,6 +126,8 @@ and diagrams. Where the checklist says *compare*, you **update the documentation
 ---
 
 ## A built module's FE guide
+
+**Only with the fe-guides pack** (`python devtools/book.py config --json book.packs` lists it); without it there are no guides — skip this section.
 
 A built module's guide in `docs/fe-integration-guides/` is **our implementation as shipped**
 (`docs/CLAUDE.md`, *Front-end documents*), so this
@@ -138,7 +139,7 @@ drafted by `/book:outline-api`, and its guide is written when it ships.
   messages, and every *Deviations* row. Read them from the endpoint, its DTOs, validators and
   error definitions, and its tests; routes, request shapes and permissions also from
   `api-contracts.md` as regenerated.
-- **Where each fact goes** is `api-conventions.md` (the dotnet pack):
+- **Where each fact goes** is `api-conventions.md` (the fe-guides pack):
   a rule every endpoint shares is stated there, never in a module guide, and the differences it
   lists once are not repeated as a module's deviations.
 - **A change the front end must act on** also goes under the guide's *Changes the FE may not
@@ -148,12 +149,12 @@ drafted by `/book:outline-api`, and its guide is written when it ships.
   is what the front end calls. Where the code differs from the front end's contract
   (`requirements/fe-api-contracts/`) for a reason the FSD, a *Resolved* answer or the plan gives,
   that is a *Deviations* row with its *Why*. Where it differs from the FSD, it is a stop
-  condition: a `defects.md` row or a question, and the guide names its id beside the behaviour —
+  condition: `/book:raise` a defect or a question, and the guide names its id beside the behaviour —
   never a *Deviations* row whose *Why* makes the code's version look chosen.
 - **Then the header's *Last checked against the code* line:** today, and the commit checked.
 
 `check-fe-guides.py` already fails a branch whose `api-contracts.md` changed with no guide
-change. It cannot see a response-only change, nor whether the guide is right: touching the
+change. It cannot tell whether the guide is right: touching the
 date line satisfies the check, not this pass.
 
 ---
@@ -164,7 +165,7 @@ This skill edits documentation, so these bind it: *one topic, one owner* (the pr
 *no new file* (the project's `docs/CLAUDE.md`) and *no deleted history* (the project's `docs/CLAUDE.md`);
 *a question to `open-questions.md`* (the project's `CLAUDE.md`), never answered by guesswork.
 
-Run `python3 devtools/checks/check-book.py` when you are done — it checks every
+Run `python devtools/checks/check-book.py` when you are done — it checks every
 link and anchor, every document's owner, and history in live documents.
 
 ---
@@ -182,8 +183,9 @@ Finish with:
    or plain sense disagreed. **This is the most important section**; a pass that
    found nothing to escalate either got lucky or was not looking.
 5. **Gaps** — implemented behaviour whose intent could not be established.
-6. **Verification** — `check-book.py` always; `dotnet build` if a `.cs` comment
-   changed. This skill changes no behaviour, so it runs no tests of its own.
+6. **Verification** — `check-book.py` always; when content was removed,
+   `python devtools/skills/heading_guard.py --since <base_ref> --claims` (a Book before 1.7.0 has no `devtools/skills/`: say so and check headings by hand), every lost heading or claim
+   named in item 3; the stack's build if a code comment changed. This skill changes no behaviour, so it runs no tests of its own.
    Report the numbers.
 
 ---
@@ -200,8 +202,9 @@ cannot tell you the answer, say that it cannot.
 
 ## What next
 
-- A stop condition hit: `/book:check-docs` on that area, or a `defects.md` row or question.
+- A stop condition hit: `/book:check-docs` on that area, or `/book:raise` a defect or question.
 - An FE guide changed: `/book:publish-guides`, so the front end's Drive copy matches.
-- Edits on a `chore/docs-<slug>` branch: its pull request opens only when the person asks
+- Edits on a `chore/docs-<slug>` branch: `/book:commit`, then `/book:ship`; its pull request opens
+  only when the person asks
   (CLAUDE.md, *Git*).
 - **In a flow** (`/book:flow`): `finish-feature` → `/book:publish-guides`; `docs-health` → `/book:check-permissions`.

@@ -45,21 +45,13 @@ and nothing else. `POST .../approve`, `POST .../merge`, `POST .../decline` and a
 and say that merging is the reviewer's decision, not the tool's.
 
 **3. Post new top-level comments only.** `book pr` has no reply, edit or delete. It
-can also **resolve** a comment (`pr resolve`) and **open** a PR (`pr open`): this skill
-calls neither — resolving a thread, anyone's, is a person's step, and so is opening.
+can also **resolve** a comment (`pr resolve`), **open** a PR (`pr open`) and **rewrite its description**
+(`pr describe`): this skill calls none of them — resolving a thread, anyone's, is a person's step, and
+opening or describing a PR is `/book:ship`'s.
 
-**Fixing one of your own is the person's step, in the Bitbucket UI** — the line runs
-through *substance*, not ownership:
-
-- **Withdrawing** one: only when the user asks; they delete it (it leaves a tombstone).
-- **A cosmetic fix** — a rendering artifact, a typo, a wrong line reference, the
-  finding itself unchanged: the user edits it in place (no tombstone, no second
-  notification, replies stay attached). Name each comment and the fix in the report.
-- **Never change what a finding says by editing.** Bitbucket shows no edit history,
-  so a reviewer who already replied would be answering something that no longer
-  exists. The user withdraws it; this skill posts the corrected finding as a new
-  comment, and the report says so.
-- **A reply** to a thread is the user's to post.
+**Fixing a posted finding is the person's step, in the Bitbucket UI.** A cosmetic fix (a typo, a wrong
+line) they edit in place; a change of substance is never an edit — they withdraw the finding and this
+skill posts the corrected one as new. Replies are theirs to post.
 
 **4. Never print, log or write the API token, even masked, nor ask for or accept one**
 (CLAUDE.md, *Private settings*; [Credentials](#credentials)).
@@ -78,7 +70,7 @@ report, not something to fix from here.
 ## Credentials
 
 **This session never holds the token.** Every Bitbucket call goes through
-`python3 devtools/book.py pr …`, which reads your own stored credential
+`python devtools/book.py pr …`, which reads your own stored credential
 inside its own process and sends it only to Bitbucket — never to the terminal, a
 file or this transcript (CLAUDE.md, *Private settings*; the guard refuses any read of
 the credential store from a session). Its writes go in **your** name, and it refuses a
@@ -128,7 +120,7 @@ Before reading the diff:
 
 - Read the PR title and description for the intended purpose.
 - `git fetch origin`, then
-  `python3 devtools/book.py review-scope --range origin/<destination>...origin/<source>`.
+  `python devtools/book.py review-scope --range origin/<destination>...origin/<source>`.
   **Read only the review checklist files it prints** — the
   [method](references/review-method.md) and [Pass A](references/review-pass-a.md) always,
   and the Pass B dimensions the triage leaves applicable (all of them when a path is not
@@ -191,7 +183,7 @@ most of its deliberate oddities in
 Print the full review to the terminal first, then the posting plan:
 
 ```
-Posting plan — PR #NN (feature/x → dev), head a1b2c3d
+Posting plan — PR #NN (feature/x → <destination>), head a1b2c3d
 
   Inline (7):
     🔴 src/…/CreateUserCommand.cs:106   Emails never sent outside Development
@@ -241,14 +233,8 @@ the PR. They are how the reviewer judges the review; the PR gets the work.
 **One comment per finding.** Do not batch several findings into one inline comment;
 they get resolved as a unit and the unaddressed ones disappear.
 
-**Put nothing machine-readable in the body.** No hidden marker, no tracking id, no
-tool signature. **Bitbucket escapes HTML comments rather than stripping them**, so
-`<!-- anything -->` renders as visible text at the top of the comment — it looks
-like a leaked template, and it makes a careful review read as generated output.
-
-> **Check `content.html`, not `content.raw`, before trusting how anything renders.**
-> The API returns both. GitHub's behaviour is not Bitbucket's, and the difference is
-> invisible until a person opens the page.
+**Put nothing machine-readable in the body** — no hidden marker, tracking id or tool signature
+(`pr post` refuses an HTML comment, which Bitbucket would show as visible text).
 
 Inline comments go on the **line in the new file**. If a finding is about deleted
 code, or spans files, or genuinely has no honest anchor, it stays in the terminal
@@ -263,28 +249,13 @@ plan's order, to a JSON file in the scratchpad — `[{"path": "src/…/CreateUse
 them with one call:
 
 ```bash
-python3 devtools/book.py pr post --number <id> --plan <file> --expect-head <head>
+python devtools/book.py pr post --number <id> --plan <file> --expect-head <head>
 ```
 
-The tool does the posting's mechanics, so none of it is done by hand:
-
-- **Refuses the whole plan before reaching Bitbucket** when a finding is malformed, two share a
-  `path:line`, a body holds an HTML comment (Bitbucket renders `<!-- … -->` as visible text) or
-  what looks like a secret.
-- **Checks the head once**, against `--expect-head`: moved, and nothing is posted.
-- **Skips a finding this account already posted** — a top-level, undeleted comment of yours on
-  the same `path:line` that opens with the same text (its first 80 characters, whitespace
-  folded). That is this skill's work from an earlier run, and the key needs nothing added to
-  the body. Replies and deleted comments never count: Bitbucket gives a reply the *same*
-  `inline` block as its thread. Another reviewer's comment on the line does not block a
-  finding; a finding you reworded since is posted as a new one — so a re-run keeps the wording.
-- **Posts one comment per finding, in order, and stops at the first failure.** It never
-  re-sends a failed POST: a 401 or 403 means the credential cannot write pull requests, and
-  hammering it locks the account; a POST that got no answer may have landed.
-- **Reads the comments back** and looks for every posted and skipped finding on its line, and
-  for the failed one — it says whether that one landed after all.
-- Prints `<n> posted, <n> skipped, <n> failed, <n> not attempted`, a line per finding with its
-  comment `#id`, and the read-back; it exits non-zero on a failure or a finding missing on read-back.
+The tool does the mechanics: it refuses a malformed or duplicate plan before reaching Bitbucket,
+checks the head, skips what this account already posted on that line (so a re-run keeps the
+wording), posts in order, stops at the first failure without re-sending it, reads the comments back,
+and prints `<n> posted, <n> skipped, <n> failed, <n> not attempted` with each comment's `#id`.
 
 On a failure, **stop and report** what it printed. Do not post the rest by hand. Once the
 cause is fixed (or the person says to go on), run the same command again: it resumes, skipping
@@ -319,22 +290,12 @@ its own transaction. If token issuance or the second save fails, the user is
 committed with no invitation — and, given the email guard above, no way to issue
 one. The comment claiming both are committed together is the dangerous part.
 
-**Fix:** wrap both in `IUnitOfWork.ExecuteInTransactionAsync` (CLAUDE.md: *"Two
+**Fix:** wrap both in `IUnitOfWork.ExecuteInTransactionAsync` (the dotnet pack's `.claude/book/dotnet/src.md`: *"Two
 saves that must succeed together…"*). The block is re-run safe as written.
 ```
 
-Five elements, always: **severity, title, and New/Pre-existing tag**, **what
-is wrong**, **why it matters**, **the evidence** (folded into the same
-paragraph — the code beside the comment usually *is* the evidence), **what to
-do**. Cite the project's own rule where one applies — the author is far more
-likely to act on `CLAUDE.md` than on a general principle. Full field
-definitions: [Finding format](references/review-method.md#finding-format).
-
-The terminal review — never the PR ([Step 5](#step-5--post)) — carries the verdict, the
-severity counts, the [coverage summary](references/review-method.md#coverage-summary), the findings that have no
-single location, a one-line index of the inline ones, and **the conformance table from
-Pass A, passing rows included** (its shape:
-[A3](references/review-pass-a.md#a3--the-change-to-the-docs-it-invalidated)).
+The elements and their definitions: [Finding format](references/review-method.md#finding-format). Cite
+the project's own rule where one applies. What goes to the terminal instead: Step 5 and Step 6.
 
 ---
 
@@ -361,6 +322,5 @@ positives — not the maximum number of comments.**
 - **Posted:** the author answers each comment or fixes it; review again after their new commits.
   This skill never approves, merges or declines.
 - **Not posted:** the findings stay in the terminal; the person decides what to send.
-- **A confirmed defect in merged code:** it gets a `docs/defects.md` row the day it is found
-  (CLAUDE.md, Features).
+- **A confirmed defect in merged code:** `/book:raise defect` the day it is found (CLAUDE.md, Features).
 - **In a flow** (`/book:flow`): `review-teammate-pr` → done.

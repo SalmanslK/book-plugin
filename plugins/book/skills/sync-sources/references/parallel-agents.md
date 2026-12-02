@@ -1,8 +1,7 @@
 # Running the phases with parallel agents
 
-Phases 2–5 are too large for one context: about 65 docs and 37k lines. Fanning
-out to subagents works, but only under these rules. Each rule comes from
-something that went wrong without it.
+Phases 2–5 are often too large for one context. Fanning out to subagents works, but only under
+these rules.
 
 ## Ownership
 
@@ -25,7 +24,7 @@ something that went wrong without it.
 - **Give the full anchor for every new heading.** GitHub slug rules apply:
   lowercase; punctuation other than hyphens and spaces dropped; spaces become
   hyphens. Characters like `·`, `→`, `—` and `'` disappear, so `Q6 · What…`
-  becomes `q60--what…`.
+  becomes `q6--what…`.
 
 ## Reuse auditors to apply their own findings
 
@@ -48,9 +47,9 @@ Every prompt states:
 - **use the Edit tool**, which keeps each file's line endings
 - **re-verify each quoted current text before changing it**, and skip it and
   report if the text isn't there
-- **annotate history rather than delete it**
+- **state the current fact, never a history of it**: change the statement, and move closed history to its `docs/archive/` file (`.claude/book/docs.md`, *Current state, not history*)
 - **never rename a heading**
-- the **source-of-truth order**: FSD → answered Part 2 questions → approved
+- the **source-of-truth order**: FSD → dated answers in `open-questions.md` → approved
   plans and `architecture.md` → code
 - for docs-to-docs skills: **never open `src/` to break a tie**. Hand the tie to
   book:check-docs instead.

@@ -15,30 +15,38 @@ allowed-tools: Read, Grep, Glob
 *Features*). This skill writes the plan's first draft from the specification — never from what seems
 likely — and stops for the person to approve it before any code is written.
 
+*The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
 
 ## Must never
 
 - guess a requirement. What the FSD does not settle is `[PROPOSED]` in the plan and a question in
   `docs/open-questions.md` (`/book:raise question`), with a recommendation;
-- copy what the code or a generated doc will own: routes and request shapes are `api-contracts.md`,
-  columns `database-erd.md`, error codes the FE guide (`docs/CLAUDE.md`, *Plans*);
+- copy what the code or a generated doc will own once built: routes and request shapes are then
+  `api-contracts.md`'s (until then §6 holds the draft, `/book:outline-api`), columns `database-erd.md`, error
+  codes the FE guide (`docs/CLAUDE.md`, *Plans*);
 - write code, or start a plan that already exists: look in `docs/plans/` and `project.md` Part 1 first,
   and edit the existing plan instead.
 
 ## 1. Find what the feature is
 
+- `/book:check-sources` first if the FSD may have moved since the last snapshot: a plan from a stale
+  revision is wrong on day one.
 - **The FSD sections it claims**, from the highest revision in `requirements/fsd/` (`V15` is above `V9`).
-  Read every one in full, with the tables and the wireframe notes, and list the ones it touches but does
-  not own.
-- **What is decided already:** *Resolved* in `open-questions.md`, the questions still open in its area,
+  Read every one in full — `python devtools/book.py fsd-page "<heading>" --print` prints just that
+  section's pages ([Reading the FSD](../fact-check/references/reading-the-fsd.md)) — with the tables and
+  the wireframe notes, and list the ones it touches but does not own. **A section or wireframe that
+  cannot be read: say what was blocked and stop** — never plan around it.
+- **What is decided already:** *Resolved* in `open-questions.md`, then *Answered, waiting for the FSD
+  text* (decided, not yet in the FSD: cite the answer), the questions still open in its area,
   and the plans it depends on (their status lines and Tasks).
 - **What is built that it should use:** `docs/system-overview.md`, `docs/architecture.md`, and the code
   where those name it.
-- `/book:check-sources` first if the FSD may have moved since the last snapshot: a plan from a stale
-  revision is wrong on day one.
 
 ## 2. Write the plan
+
+**Check the branch first** (`git branch --show-current`): the plan goes on the feature's own branch
+(`docs/CLAUDE.md`, *Which branch a doc change goes on*); on the wrong one, stop and offer to cut it.
 
 Copy `docs/plans/_template.md` to `docs/plans/<feature-slug>.md` and fill it, deleting what does not
 apply (an empty heading reads as an omission):
@@ -50,8 +58,8 @@ apply (an empty heading reads as an omission):
 - **§2–§7:** only what the FSD and the architecture already decide; a load-bearing choice gets its case
   and what was rejected. **§6 API surface:** for a feature with screens, hand it to `/book:outline-api`.
 - **§8 Open questions:** each gap with its Q id, raised with `/book:raise question`.
-- **§9 Tasks:** every task in build order, each with its role (`BE`, `FE`, `QA`, `BA`, `DevOps`), status
-  `Not started`, and its Jira key if the project uses Jira; small enough that one pull request lands one.
+- **§9 Tasks:** every task in build order, each with the FSD § it delivers (the *FSD* column), its role (`BE`, `FE`, `QA`, `BA`,
+  `DevOps`), status `Not started`, and its Jira key if the project uses Jira; small enough that one pull request lands one.
 
 Then **its row in `docs/project.md` Part 1**, in the right phase table, and regenerate the roll-up:
 

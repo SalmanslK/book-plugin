@@ -35,17 +35,18 @@ requirement to the code, not from the code to the requirement:
    required behaviours, required state transitions (*check 9*).
 3. **Find each one in the diff.** What is absent is *check 1* (requirement
    not implemented) or *check 3* (required business rule missing).
-4. **Check the global sections too** — §2.2 binds every module, so a feature
+4. **Check the global sections too** — the FSD's global sections (paging, search, auditing) bind every
+   module, so a feature
    PR can satisfy its own section perfectly and still miss a rule that
    applies to it.
 5. **Cross-check the two documents that already track this**:
    `docs/qa-artifact-test-suite.md`
-   for what QA will fail us on, and
+   for what QA will fail us on, and, where the Book keeps it,
    `docs/api/fe-api-coverage.md`
    for endpoints the front end requires.
 
-**A documented deferral is not a defect.** Each feature plan carries a
-*"Deliberately not built"* table, and something listed there with a stated
+**A documented deferral is not a defect.** A feature plan records a deferral as a
+task marked `Moved` or `Dropped`, or as a §2 decision; one with a stated
 landing place is a decision (*check 4 handled correctly*), not an omission —
 do not report it.
 
@@ -82,8 +83,8 @@ Check the three that go stale fastest:
   it is a finding on the PR that made it lie.
 - **The feature's plan in `docs/plans/`** — *"If the implementation departs
   from the plan, update the plan in the same commit."* Including its
-  *Deliberately not built* table, where a scope change should show up.
-- **`docs/api/fe-api-coverage.md`** — a new or renamed endpoint needs its row.
+  Task statuses (`Moved`, `Dropped`) and §2 decisions, where a scope change should show up.
+- **`docs/api/fe-api-coverage.md`**, where the Book keeps it — a new or renamed endpoint needs its row.
 
 **Record the conformance verdict per FSD section, including the sections
 that pass.** It goes in the terminal review, not on the PR. A satisfied
@@ -117,11 +118,11 @@ Beyond "is it there", is the rule **right**? This is where most of dimension
 | 7 | Invalid state allowed | Can the aggregate be constructed or saved in a state the domain forbids? `ISoftDeletable` — deleted is invisible, inactive is visible and labelled; several aggregates carry both and conflating them is this check |
 | 8 | Invalid state transition allowed | Can a status move somewhere the domain doesn't permit — an entity re-entering a terminal state, a business-unit-scoped record changing unit when the FSD forbids it |
 | 9 | Required state transition missing | A workflow step the FSD requires that nothing in the diff triggers |
-| 10 | Incorrect operation ordering | File write / row save / old-file delete must run in that order for uploads — a filesystem does not roll back; two `SaveChangesAsync` calls in the wrong order can commit a user with no invitation |
+| 10 | Incorrect operation ordering | File write / row save / old-file delete must run in that order for uploads — a filesystem does not roll back; two separate saves in the wrong order (in the dotnet pack, two `SaveChangesAsync` calls) can commit a user with no invitation |
 | 11 | Duplicate business operation | Can the same request, retried or double-submitted, create two of something meant to be one? |
-| 12 | Missing idempotency | `IUnitOfWork.ExecuteInTransactionAsync`'s block **may run more than once** under retry-on-failure — is everything inside it safe to repeat? |
+| 12 | Missing idempotency | A transaction block with retry-on-failure (in the dotnet pack, `IUnitOfWork.ExecuteInTransactionAsync`) **may run more than once** under retry-on-failure — is everything inside it safe to repeat? |
 | 13 | Incorrect idempotency | An idempotency guard that only checks part of the key, or that a resubmission with the same *changed* value can defeat |
-| 14 | Incorrect handling of partial/failed operations | A failed external call (email, storage) after the local write already committed — is the inconsistency acceptable and intentional (`UserEmailNotifier` logs-and-swallows by design), or does new code do the same thing without that being a decision? |
+| 14 | Incorrect handling of partial/failed operations | A failed external call (email, storage) after the local write already committed — is the inconsistency acceptable and intentional (in the dotnet pack, `UserEmailNotifier` logs-and-swallows by design), or does new code do the same thing without that being a decision? |
 
 **A reference check has two questions, and only one applies to resubmitted
 data**: "does this row exist" and "may it be chosen *now*." Checking only the

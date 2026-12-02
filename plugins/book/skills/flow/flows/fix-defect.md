@@ -5,7 +5,7 @@
 
 ## Steps
 
-1. `/book:raise defect` — the row the same day, its class, the FSD section it agrees with.
+1. `/book:raise defect` — the row the same day, its Type and Source, the FSD section it breaks.
 2. ✋ Check the fix against the FSD; if they disagree, stop and ask the module's owner.
 3. Fix it, with a test that fails first.
 4. `/book:raise close` — re-verified, the row moved to the archive, *Fixed in* the branch; before the review, so the review covers it.

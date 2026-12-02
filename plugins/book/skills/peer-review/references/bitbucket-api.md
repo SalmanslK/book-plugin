@@ -1,6 +1,6 @@
 # Bitbucket — what the PR tool sends, and what Bitbucket does with it
 
-Every call goes through `python3 devtools/book.py pr …`
+Every call goes through `python devtools/book.py pr …`
 (`devtools/factory/bitbucket.py` does the HTTP).
 The token is read inside that process and never reaches this session — see
 [Credentials](../SKILL.md#credentials). This file is what the API accepts and refuses, so a
@@ -45,9 +45,6 @@ finding this account already has on that line with the same opening, stops at th
 without re-sending it, then reads the comments back and reconciles them against the plan
 ([Step 5](../SKILL.md#step-5--post)).
 
-**Check `content.html`, not `content.raw`,** when in doubt about how something renders — the
-API returns both, and GitHub's rendering is not Bitbucket's.
-
 > **Severity emoji reach Bitbucket fine and kill a Windows console.** Printing a body through
 > Python on a cp1252 console raises `UnicodeEncodeError` for 🔴. The tool reconfigures its own
 > output; anything else that echoes a body needs `PYTHONIOENCODING=utf-8`. The failure is in
@@ -57,9 +54,9 @@ API returns both, and GitHub's rendering is not Bitbucket's.
 
 ## What must never be called
 
-The tool makes three writes — open a PR (`pr open`, only when the person asks), post a
-comment (`pr comment`, or one per finding with `pr post`) and resolve a comment (`pr resolve`).
-`/book:peer-review` makes only the second: it never opens a PR and never resolves a thread, anyone's — `pr resolve` refuses
+The tool makes four writes — open a PR (`pr open`, only when the person asks), rewrite its
+description (`pr describe`, a `PUT`, `/book:ship`'s only), post a comment (`pr comment`, or one per
+finding with `pr post`) and resolve a comment (`pr resolve`). `/book:peer-review` makes only the third: it never opens a PR and never resolves a thread, anyone's — `pr resolve` refuses
 without the author's confirmation flag, which only `/book:ship` passes. These sit one word away
 on the same resource, and no skill makes them:
 
@@ -67,7 +64,7 @@ on the same resource, and no skill makes them:
 POST   /pullrequests/<id>/approve      ← approving is a person's decision
 POST   /pullrequests/<id>/merge        ← never
 POST   /pullrequests/<id>/decline      ← never
-PUT    /pullrequests/<id>              ← edits title, description, reviewers
+PUT    /pullrequests/<id>              ← edits title, description, reviewers (`pr describe`: /book:ship only)
 PUT    /pullrequests/<id>/comments/<n> ← edits a comment, possibly someone else's
 DELETE /pullrequests/<id>/comments/<n> ← deletes one
 POST   /pullrequests/<id>/comments/<n>/resolve ← `pr resolve`: never from /book:peer-review

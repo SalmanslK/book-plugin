@@ -13,7 +13,7 @@
 
 ## Loops
 
-- ⟲ steps 1–3 until fact-check finds no gap, at most 3 rounds; each gap becomes `/book:raise`.
+- ⟲ steps 1–3 until fact-check finds no gap that is not yet raised, at most 3 rounds; each gap becomes `/book:raise`.
 
 ## Done when
 

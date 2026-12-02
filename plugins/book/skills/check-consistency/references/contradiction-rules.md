@@ -111,16 +111,23 @@ believed stale artefact in any documentation set — people trust pictures.
 
 ## Weighing the evidence
 
-When two documents disagree, in this order:
+Two questions, two orders. **What is true** — which statement is right:
 
-1. **The project's own ruling on ownership.** An index or contributor guide that
-   says which document owns the topic settles it — the other document is wrong by
-   the project's own rules, regardless of which reads better.
-2. **A dated decision** — an ADR, a decision log, a resolved question. A decision
-   outranks any document written before it.
-3. **The canonical home for that concept**, as established in Phase 3.
-4. **Read-only source material** — specifications, contracts, client documents.
-   Strong evidence, and never itself a finding.
+1. **The FSD** (the highest `V<n>`) and the client's other read-only sources. **The FSD wins every
+   conflict** (the Book's rules); a source is evidence, never itself a finding.
+2. **A dated decision** — a resolved question, an ADR, a decision log. A decision outranks any document
+   written before it.
+3. **An approved plan**, then the remaining documents, by the points below.
+
+The same order as `/book:check-docs`' sources of truth, without the code, which this skill never opens.
+
+**Where a fact lives** — which copy stays: **the ownership tables** (the Book's `rules.md`, the packs'
+rows, the project's `CLAUDE.md`), then the canonical home Phase 3 established. A copy in the wrong home is
+a finding even when its words are right.
+
+For either question, when the above does not settle it:
+
+4. **Ownership.** An index or contributor guide that says which document owns the topic.
 5. **Corroboration.** Several independent documents agreeing, where they were not
    copied from one another.
 6. **Specificity.** A precise, detailed statement usually beats a passing mention

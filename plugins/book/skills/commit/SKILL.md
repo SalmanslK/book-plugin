@@ -11,12 +11,11 @@ Follow these steps exactly.
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
 
-*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`origin/dev` unless the project set another). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
+*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`book init` set it from the base-branch answer). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
 
 ## Step 0 — Where you are
 
-`git branch --show-current`. On a protected branch (`python devtools/book.py config --json protected_branches`:
-`dev`, `qa`, `uat` and `main` in most Books), **stop**: CLAUDE.md
+`git branch --show-current`. On a protected branch (`python devtools/book.py config --json protected_branches`), **stop**: CLAUDE.md
 forbids committing there. Say so and offer `git checkout -b <branch>`, which keeps
 the changes.
 
@@ -32,14 +31,14 @@ It fetches, then hashes the change against `<base_ref>` — committed, uncommitt
 untracked — the same command `/book:self-review` prints its `Fingerprint:` from, stacked
 branch or not. **It must print a hash**: a failed fetch or no merge base stops here, and
 you say so. The READY review's `Fingerprint:` is what Step 5 records the verdict with. Never
-hash the diff by hand. Committing in another worktree than the session started in, follow that
-worktree's copy of this skill and of `book:self-review` where they differ: a skill loads from the
-session's start folder, whose branch may hold an older copy.
+hash the diff by hand.
 
-**A `READY` verdict from a `/book:self-review` run in a fresh context — a subagent, or another
-session — whose `Fingerprint:` line equals this hash stands** — a verdict with no such line does not — say so in one line and go to Step 2. Anything else —
-no verdict, a different fingerprint, a `NOT READY`, or a review run inline in the session that
-wrote the change — run the `book:self-review` skill **in a subagent** (CLAUDE.md, *Working with AI
+**A review that already passed counts:** a `READY` verdict from a `/book:self-review` run in a fresh
+context (a subagent's output in this conversation, or one the person pasted from another session)
+whose `Fingerprint:` line equals this hash. Say so in one line and go to Step 2. (Before the commit
+there is no stored verdict to read: `book reviewed` records nothing on an uncommitted tree.) A verdict
+with no `Fingerprint:` line does not count. Anything else — no verdict, a different fingerprint, a
+`NOT READY`, or a review run inline in the session that wrote the change — run the `book:self-review` skill **in a subagent** (CLAUDE.md, *Working with AI
 here*) and wait for its full output.
 
 - **"NOT READY – Fix blockers before submitting PR"**: show the blockers and
@@ -51,13 +50,27 @@ here*) and wait for its full output.
 
 **The review guards the push, not each commit.** `book pr open` refuses a pull request without a
 READY verdict for its HEAD, so a recipe that commits several times and reviews once at its end —
-`/book:sync-sources` commits once per phase, then runs `/book:self-review` and `/book:ship` at its
-wrap-up — skips this step for its phase commits: say so in one line and go to Step 2. Outside such a
+`/book:sync-sources` commits once per phase, and `/book:upgrade` once per step, then each runs
+`/book:self-review` and `/book:ship` at its end — skips this step for those commits: say so in one line and go to Step 2. Outside such a
 recipe, review here: a commit the person asked for alone is the change they are about to push.
 
-## Step 2 — Group by concern
+## Step 2 — Test, once, then group by concern
 
-`git status` and `git diff --stat`. **One logical concern → one commit.** Several
+**Tests first, once, before any commit** (CLAUDE.md, *Building and testing*).
+`python devtools/book.py impact --ci` prints `tier=`, `filter=` and `reason=` — never
+work a tier out by hand:
+
+| Tier | Run |
+|---|---|
+| `checks` | no build or tests; say so |
+| `build` | `[commands] build`, then `[commands] test` |
+| `modules`, `full` | `[commands] build`, then `[commands] test`, then `[commands] integration` with the printed filter passed as the `FILTER` environment variable: `FILTER=<filter> sh -c "<integration command>"` (as `ci-local.sh` does) |
+
+Read the executed, passed and skipped counts (`tests/CLAUDE.md`):
+a failure, an integration skip, or `0` executed **stops here** — nothing is committed. If
+`book impact` fails, say so and stop.
+
+Then `git status` and `git diff --stat`. **One logical concern → one commit.** Several
 (an application fix + new tooling + docs) → several commits, each independently
 meaningful, in this order:
 
@@ -75,29 +88,14 @@ If a doc group holds one, leave it uncommitted, name it in the Result, and offer
 `git checkout --no-track -b chore/docs-<slug> <base_ref>` for it.
 
 For each group: `git add` only its files, write its message (Step 3), commit
-(Step 4). The Step 1 review covered the whole change; it is not repeated per group.
-
-**Tests, once, before the first commit** (CLAUDE.md, *Building and testing*).
-`python devtools/book.py impact --ci` prints `tier=`, `filter=` and `reason=` — never
-work a tier out by hand:
-
-| Tier | Run |
-|---|---|
-| `checks` | no build or tests; say so |
-| `build` | `[commands] build`, then `[commands] test` |
-| `modules`, `full` | `build`, then `[commands] integration` with the printed filter |
-
-Read the executed, passed and skipped counts (`tests/CLAUDE.md`):
-a failure, an integration skip, or `0` executed **stops here** — nothing is committed. If
-`book impact` fails, say so and stop.
+(Step 4). The Step 1 review and the tests covered the whole change; neither is repeated per group.
 
 ## Step 3 — The message
 
 `git diff --cached --stat`, then one line that:
 
 - is under 72 characters, imperative, and says **what** changed, not how
-- **matches the repository's style** — `git log -5 --format=%s`: a capitalised
-  sentence with no type prefix
+- **follows the style `git log -5 --format=%s` shows** (no type prefix where the log has none; keep `feat:`/`fix:` where it uses them)
 - on a `fix/*` branch, carries the `D`/`Q` id or the Jira key **in every commit** —
   tests, tooling and docs groups too; the commit-msg hook refuses one without
   (`… (D1)`, `… (PROJ-310)`). Elsewhere, the id when the commit fixes or answers one
@@ -163,4 +161,4 @@ Left uncommitted: <paths> | none
   description, and pushes and opens the pull request only when the person asks (CLAUDE.md, Git).
 - **Stopped on a blocker:** fix it, then run `/book:commit` again; nothing was committed.
 - **Not recorded:** the tool said why — commit what is left, or review again, then record.
-- **In a flow** (`/book:flow`): `build-task` → `/book:ship`; `fix-defect` → `/book:ship`; `upgrade-book` → `/book:ship`.
+- **In a flow** (`/book:flow`): `build-task` → `/book:ship`; `fix-defect` → `/book:ship`.

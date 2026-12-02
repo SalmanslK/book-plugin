@@ -25,15 +25,15 @@ Statuses: VERIFIED · PARTIAL · MISSING · CONTRADICTED · UNTRACED · UNVERIFI
 
 | ID | FSD ref | Requirement | Plan ref | Code evidence | Test evidence | Status |
 |---|---|---|---|---|---|---|
-| FSD-2.5.1-R01 | §5.1.1 | Total record count shown on Pending | §1, §6 | `…/WidgetReadRepository.cs:98` | `CompanyListTests.Listing_pending_…` | VERIFIED (observed) |
-| FSD-2.5.1-R08 | §5.1.8 | Pending list not paginated (BA, 2026-01-14) | §2 Q8 | `…/ListPendingWidgetsQuery.cs:12` — paged | — | CONTRADICTED (observed) → D1 |
-| FSD-2.5.1-R07 | §5.1.7 | Frozen Action column on horizontal scroll | — | — | — | NOT_APPLICABLE — FE rendering |
+| FSD-2.5.1-R01 | §2.5.1 | Total record count shown on Pending | §1, §6 | `…/WidgetReadRepository.cs:98` | `WidgetListTests.Listing_pending_…` | VERIFIED (observed) |
+| FSD-2.5.1-R08 | §2.5.1 | Pending list not paginated (BA, 2026-01-14) | §2 Q8 | `…/ListPendingWidgetsQuery.cs:12` — paged | — | CONTRADICTED (observed) → D1 |
+| FSD-2.5.1-R07 | §2.5.1 | Frozen Action column on horizontal scroll | — | — | — | NOT_APPLICABLE — FE rendering |
 
 ### Untraced behaviour in this module
 
 | ID | Code evidence | What it does | Nearest justification found | Status |
 |---|---|---|---|---|
-| UNT-COM-001 | `…/ReorderPendingCompaniesCommand.cs:41` | Refuses a partial id set on reorder | plan §10 | UNTRACED — plan decision, no FSD line |
+| UNT-WID-001 | `…/ReorderPendingWidgetsCommand.cs:41` | Refuses a partial id set on reorder | plan §10 | UNTRACED — plan decision, no FSD line |
 ```
 
 Rules for the matrix:
@@ -46,7 +46,7 @@ Rules for the matrix:
   per rule, whose evidence is the **shared mechanism** and its test. Module
   blocks cite the global ID in prose and add a row **only** where the module
   bypasses the mechanism — that row's ID is the module's own
-  (`FSD-2.2.6-R02` in the global block; `FSD-2.5.1-R23` for Companies'
+  (`FSD-2.2.6-R02` in the global block; `FSD-2.5.1-R23` for Widgets'
   unpaged Pending list, which cites it).
 - **`VERIFIED` / `CONTRADICTED` carry `(observed)` or `(traced)`** — see the
   skill's status vocabulary.
@@ -68,10 +68,11 @@ Rules for the matrix:
 
 ## Coverage
 
-| Module | Rows | VERIFIED | PARTIAL | MISSING | CONTRADICTED | UNTRACED | UNVERIFIED | N/A |
-|---|---|---|---|---|---|---|---|---|
+| Module | Rows | VERIFIED | BUILT | NOT_BUILT | CONTRADICTED | UNTRACED | REVERIFY | NOT_BACKEND | DEFERRED | Not verified |
+|---|---|---|---|---|---|---|---|---|---|---|
 
-Counts only — no percentage, no score.
+Counts only — no percentage, no score. Before 1.6 the columns are the matrix's: VERIFIED, PARTIAL,
+MISSING, CONTRADICTED, UNTRACED, UNVERIFIED, N/A.
 
 ## FSD → Plan
 What the plan omits, waters down, or reinterprets. One line per item, ID-linked.
@@ -112,8 +113,8 @@ Ordered list, each pointing at an `SA-<nnn>` finding, a `D<nn>`, or a
 # Spec audit findings
 
 Actionable items only. Compliance findings, not defects — a finding that
-turns out to be a defect is logged in `docs/defects.md` by whoever owns the
-fix and referenced here by `D<nn>`; this file never adds a `D` row itself.
+turns out to be a defect goes, once the person approves, to `/book:raise` with
+the others as one batch, and is referenced here by `D<nn>`; this file never adds a `D` row itself.
 
 Severity: HIGH — FSD behaviour missing or contradicted on a shipped path ·
 MEDIUM — partial, or reinterpreted without a recorded decision ·
@@ -122,10 +123,10 @@ LOW — untested, or traceability gap only.
 ## Open
 
 ### SA-001 · HIGH · CONTRADICTED (observed) · Pending list is paginated
-- **FSD:** §5.1.8 + BA comment 2026-01-14 (Q8)
-- **Plan:** `companies-and-locations.md` §2 (stated default while Q8 was open)
+- **FSD:** §2.5.1 + BA comment 2026-01-14 (Q8)
+- **Plan:** `widgets.md` §2 (stated default while Q8 was open)
 - **Code:** `…/ListPendingWidgetsQuery.cs:12` (`IPagedQuery`)
-- **Test:** `CompanyListTests.Listing_pending_and_completed_costs_a_fixed_number_of_queries` asserts the paged shape
+- **Test:** `WidgetListTests.Listing_pending_and_completed_costs_a_fixed_number_of_queries` asserts the paged shape
 - **Expected:** whole list in one response
 - **Actual:** §2.2.6 page, max 100 rows
 - **Action:** already D1 — verify on merge of the fix, then flip R08
@@ -147,3 +148,15 @@ Rules for findings:
 - **Questions are not findings.** An FSD ambiguity becomes an
   `open-questions.md` question; the finding that exposed it is `UNVERIFIED` until the
   answer lands, and says which question it waits on.
+
+## The matrix's status vocabulary (a Book before 1.6)
+
+| Status | Means | Needs |
+|---|---|---|
+| `VERIFIED` | Behaviour is in code **and** a test exercises it | code `path:line` + a named test |
+| `PARTIAL` | Part of it, or all of it without test evidence | say which half is missing |
+| `MISSING` | No implementation and no documented deferral | — |
+| `CONTRADICTED` | Code does something different | FSD quote + code line |
+| `UNTRACED` | Behaviour with no FSD, answer or plan decision behind it | code line; needs a human |
+| `UNVERIFIED` | Could not be determined from what is available | say what would settle it |
+| `NOT_APPLICABLE` | Not this repository's to implement | the reason |

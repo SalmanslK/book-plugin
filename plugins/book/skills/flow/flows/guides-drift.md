@@ -7,9 +7,8 @@
 
 1. `/book:check-guides`.
 2. ✋ Fix the guides, on approval.
-3. ✋ `/book:publish-guides`.
-4. ✋ `/book:write-for` — the FE team; the person sends it.
+3. ✋ `/book:publish-guides` — the FE team reads the Drive copy.
 
 ## Done when
 
-Every guide is CURRENT and published, and the FE team is told.
+Every guide is CURRENT and published.

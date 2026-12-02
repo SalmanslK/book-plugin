@@ -37,24 +37,25 @@ as the template says.
    its field tables (type, required,
    limits, defaults), validation messages word for word, list columns, filters, sorts and search,
    and every action and its rule.
-2. **The permissions** — the module's rows in
-   authorization §2, drawn from the
-   FSD (and the permissions matrix, if `requirements/read-me.txt` lists one): rows not yet there come from the FSD's
-   permission sections, added as authorization §3
-   says; where the FSD names none, it is a question.
+2. **The permissions** — the module's rows in `docs/plans/authorization.md` §2, drawn from the FSD
+   (and the permissions matrix, if `requirements/read-me.txt` lists one). No such plan, or the module
+   has no rows: read the FSD's permission sections, use them in the contract, and list the missing rows
+   for `/book:check-permissions` — this skill does not edit that plan. Where the FSD names none, it is a
+   question.
 3. **The wireframes** — the module's frames in the highest `requirements/wireframes/wireframes-V<n>/`.
    They are PDFs and a board is far too large to read whole: render the module's pages to images
    in the scratchpad (never inside the repository), crop each screen with Pillow, and read the
    crops. Note every list, form, dropdown, filter, button and detail panel, per screen.
-4. **What already exists** — `api-conventions.md` (the dotnet pack)
-   (paging envelope, errors, auth, tenant scoping, dropdowns), the existing routes in
-   `api-contracts.md`, and the shared lookups. Reuse a lookup that exists; never draw a second one.
-5. **The front end's own contract** — the module's rows in
+4. **What already exists** — `api-conventions.md` (the fe-guides pack: paging envelope, errors, auth,
+   tenant scoping, dropdowns), the existing routes in `api-contracts.md` (the dotnet pack), and the
+   shared lookups. **A pack not installed** (`python devtools/book.py config --json book.packs`): say so
+   and skip its source. Reuse a lookup that exists; never draw a second one.
+5. **The front end's own contract** (the fe-guides pack) — the module's rows in
    `fe-api-coverage.md`, which owns the endpoints the front
    end requires, found by their paths, not by reading the file:
    the Grep tool, case-insensitive with line numbers, for `/<module-route>` in `docs/api/fe-api-coverage.md`
    (each row carries the path).
-   No hit: say "no front-end rows" — its §2 says whether any contract has arrived. Then
+   No file, or no hit: say "no front-end rows". Then
    `requirements/fe-api-contracts/` behind them: match their names and shapes where the FSD
    allows, and say where they differ.
 
@@ -66,7 +67,7 @@ For every screen, list what it calls, then merge into one endpoint list for the 
 |---|---|
 | A list | `GET` with the paging envelope; each filter, sort and search the FSD names; the columns as the item shape |
 | A form | `POST` (add) or `PUT` (edit) — the FSD's field table as the request: type, required, limits, defaults |
-| A details view | `GET {id}` — every field shown, with audit fields as `createdById`/`createdBy` |
+| A details view | `GET {id}` — every field shown, with the audit fields named as `api-conventions.md` names them |
 | A dropdown | An existing lookup, or a new one following the dropdown conventions |
 | A delete, a status toggle, a state change | Its own route; its guard's FSD message as the error |
 
@@ -82,17 +83,19 @@ For each endpoint, write:
 
 - **Every frame's element** has an endpoint, or a line saying why none is needed.
 - **Every FSD rule** that reaches the API (validation, permission, guard, lock) is on an endpoint.
-- **Every field has an FSD source.** A field only a design shows → a question in
-  `open-questions.md`, with a recommendation; the contract leaves it out and names the question.
+- **Every field has an FSD source.** A field only a design shows → a question, raised with
+  `/book:raise question` with a recommendation; the contract leaves it out and names the question.
 - **Tenant scoping** for every read and write, where the project is multi-tenant (`[book] scoping_word`), per
-  `api-conventions.md` (the dotnet pack).
+  `api-conventions.md` (the fe-guides pack).
 
 ### 4. Write — and stop for agreement
 
 1. Fill the plan's **§6 API surface**: the endpoint table, then the request and response shapes.
-   Add the questions to `open-questions.md` and link them from §8.
-2. Add the work to the plan's **Tasks**: one `BE` task per endpoint group, and one `FE` task to
-   agree the contract with the front-end team.
+   Raise the questions with `/book:raise question` (it takes the next free id and writes the State
+   line) and link them from §8.
+2. Add the work to the plan's **Tasks** — only what §9 does not already hold, keeping the existing
+   numbers: one `BE` task per endpoint group, and one `FE` task to agree the contract with the
+   front-end team.
 3. **Report and stop.** Print the endpoint count per screen, the questions raised, and anything
    that differs from the front end's own contract. The contract is agreed with the front-end team
    and the module's owner before code — this skill drafts it, people agree it.

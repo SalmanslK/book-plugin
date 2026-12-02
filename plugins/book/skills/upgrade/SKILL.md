@@ -34,7 +34,7 @@ over by hand what the tool never writes. One project, one branch, one pull reque
 `book upgrade --apply` writes the `BEHIND` and `NEW` template files, and stamps
 `book_version` in `devtools/factory/factory.toml` once nothing is left to merge (step 3). Going to 1.6 it
 also rewrites the project's own files once: every `CLAUDE.md` (the `SPLIT` lines), `factory.toml`, and
-`devtools/factory/book-files.lock` ([Going to 1.6](#going-to-16)). **Everything else is this skill's to
+`devtools/factory/book-files.lock` ([legacy migrations](references/legacy-migrations.md)). **Everything else is this skill's to
 carry, by hand, with the person:**
 
 - **The project's settings.** From 1.6 the Book's defaults files (`devtools/factory/book-defaults*`)
@@ -47,11 +47,6 @@ carry, by hand, with the person:**
 - **The project's documents.** `docs/` (but the plan template) is the project's. A rule the release
   adds to `docs/CLAUDE.md` or another owner document shows up as a `CONFLICT` or not at all: add it by
   hand.
-- **The move onto this plugin (template 1.3.0).** A Book from before it gets `WRONG` lines for each
-  step: enable `book@book-plugins` in `.claude/settings.json` (a project-edited file is a `CONFLICT`);
-  point `[review_scope]` at `book:peer-review/references/` and, for dotnet, `.claude/review/`; delete
-  the old skill and agent files the plugin now provides, once it is enabled, carrying any local edit
-  over first. Do all three in the upgrade's own commit.
 - **Files the project keeps on purpose** (its own CI script, generator wording, a stricter check):
   they stay `CHANGED`. A pack file the project replaces with its own goes into `[book] declined`, so
   the report stops offering it.
@@ -60,8 +55,13 @@ carry, by hand, with the person:**
 
 ### 1. Before the report
 
-- **Ask** where the newer template's checkout is, and which release (`git tag --list`, run in that
-  checkout). The checkout's tags rebuild the installed version, so it must hold `v<book_version>` too.
+- **The template.** Ask where the newer template's checkout is, and which release (`git tag --list`,
+  run in that checkout). It must hold the tag of the installed release, `v<book_version>`, too: the
+  tool rebuilds the installed copy from it. **No checkout:** offer to fetch one, after the person's yes,
+  into a temporary folder outside the repository — a full clone, not `--depth 1`, so every tag is there:
+  `git clone --quiet https://github.com/SalmanslK/book-boilerplate "<folder>/book"`, then
+  `git -C "<folder>/book" checkout --quiet v<release>`, then `git -C "<folder>/book" rev-parse HEAD` and compare it with the commit the release publishes (setup step 3 names it for the pinned release); a mismatch means the tag moved: stop, say so. Delete `<folder>` at the end, or on any stop.
+  `<template>` below is that checkout.
 - **Check the project can be compared:** `devtools/factory/factory.toml` has `[book] name`, `slug`
   and `env_prefix`, and a semver `book_version` (`1.2.8`). A Book installed before init wrote them
   needs them added first, set to the release it matches; a date-style version reads as newer than
@@ -72,10 +72,11 @@ carry, by hand, with the person:**
 
 ### 2. The report (read-only)
 
-The person runs it from the template's checkout, or approves it in this session:
+From the project's root, with the **template's** copy of the command (the project's own is the old
+release):
 
 ```sh
-python devtools/book.py upgrade --target <project>
+python <template>/devtools/book.py upgrade --target .
 ```
 
 Each file the template owns gets one state:
@@ -99,54 +100,20 @@ each is listed there once), and the report's *Diffs to decide on*. The diffs of 
 files, which `--apply` takes without a decision, are in the file the report names (`--diffs <path>`
 chooses it): offer it, never paste it whole. **Then stop for their approval.**
 
-**The old names' stubs.** Going to template 1.5.0 or later, each rename stub still under
-`.claude/skills/` is `DROPPED`, and the report's note names the `/book:` skill each points at. The old
-names stop working after this upgrade: delete those folders in the same pull request, and tell the team
-the new names (the AI guide's *Old names* table lists them).
-
-**Long-lived branches older than v1.4.0, going to 1.5.0.** Nothing to do first: never ask the person to
-promote the base branch into `qa`, `uat` or `main` to take 1.5, which would release unfinished work. From
-template 1.5.0 the pipelines' AI-files step judges a pull request into a branch whose Book is older than
-v1.4.0 with that branch's own `factory.py`, as before, until a promotion brings it 1.5. The report names each
-such protected branch for information; pass the note on and carry on.
-
 **Read `REMOVED` twice.** A pack file whose path the template renames with the project's name, while
 the project kept the old path, shows as `REMOVED` though it is there. Find it by content before
 calling it deleted.
 
-### Going to 1.6
+### Book files the project changed
 
-From 1.6 the Book's rules and defaults live in the Book's own files, and the project's files hold only
-what is the project's. The report's section *The 1.6 move* says what `--apply` will do, and its *Diffs to
-decide on* show each `CLAUDE.md` and `factory.toml` before and after the move; walk the person through
-both, file by file.
+From 1.6, on every upgrade:
 
-- **`SPLIT` lines.** Each `CLAUDE.md` (and, for dotnet, `src/CLAUDE.md` and the nested ones under
-  `src/<Name>.API/` and `src/<Name>.Persistence/`) loses the blocks that are the Book's and gains an
-  import of `.claude/book/`; the project's own blocks stay, under their headings. The nested files are
-  the project's now: **never delete one**, or Claude Code stops loading the stack's rules there.
-  `factory.toml` loses the keys equal to the defaults, and gains `[book] type_source_from` and, for
-  each Book file the project changed, a `[book] drift_accepted` entry.
-- **`CONFIRM` lines** are the person's, each one:
-  - read what each `CLAUDE.md` keeps: a block that says a Book rule in other words repeats it;
-  - a `factory.toml` comment the split kept, and each setting or code rule the project had removed that
-    the defaults now give again (named on the run that splits the file: set it again in `factory.toml`,
-    or switch a code rule off with `[[code_rules]]`, its `id` and `enabled = false`);
-  - `python devtools/book.py defects classify`, then `--apply` once the person has read it: each open
-    defect's Type and Source;
-  - `python devtools/book.py requirements import`, then `--apply`, where the project has
-    `docs/Audit/spec-traceability.md` and no register yet: the requirements register, `docs/requirements/`. Read its own CONFIRM
-    lines (an id held twice, a pass section to merge into its modules, columns kept in the evidence
-    appendix); it is not OK when an audit cell was lost or a link broke;
-  - `python devtools/checks/check-rules.py --write`: the enforced-rules table, which now names the
-    Book's rules files;
-  - `/book:check-sources` once: each open question's State, proposed for the person to approve.
 - **`[book] drift_accepted`.** A Book file the project changed is kept and listed there, so check-book
   warns rather than fails. Settle each entry in this pull request or the next: move the change to a
   setting (a project key wins; `[extend.<table>]` adds to a list) or to the project's `CLAUDE.md`, or
   list the file under `[book] declined` if the project owns it now (never a defaults file or a
   `.claude/book/` file: check-book fails such an entry); then take the entry out.
-- **Going to 1.7.4.** The shared `.claude/settings.json` approves no command (Book D114). Where the
+- **Going to 1.7.4** (from a Book at 1.7.0–1.7.3). The shared `.claude/settings.json` approves no command (boilerplate defect D114, fixed in v1.7.4). Where the
   project's copy is `CHANGED` or a `CONFLICT`, delete its `permissions` block; a person keeps their own
   approvals in `.claude/settings.local.json`. A file settled by hand as other than the Book's copy is
   named by `--apply` (`CONFIRM ... settled by hand`): list it under `[book] declined` or `drift_accepted`.
@@ -154,10 +121,15 @@ both, file by file.
   Book's copy fails check-book's drift rule: carry the template's change, then move the project's
   change out as above, or keep it under `drift_accepted` with its reason until it moves.
 
+**From a Book older than 1.7** — the move onto this plugin (1.3.0), the old names' stubs (1.5.0),
+long-lived branches older than 1.4.0, and the whole 1.6 move: read
+[`references/legacy-migrations.md`](references/legacy-migrations.md) first. A Book at 1.7 or later
+skips it.
+
 ### 3. Apply, then carry over
 
 ```sh
-python devtools/book.py upgrade --target <project> --apply
+python <template>/devtools/book.py upgrade --target . --apply
 ```
 
 Then, on the branch, in reviewable commits:
@@ -166,7 +138,7 @@ Then, on the branch, in reviewable commits:
 2. each `CONFLICT`: the template's change merged into the project's copy; say which side won where
    they disagree. Before 1.6, keep the project's stricter lines; from 1.6, a Book file that still
    differs fails check-book, so its change moves to a setting, `[book] declined` or
-   `[book] drift_accepted` ([Going to 1.6](#going-to-16));
+   `[book] drift_accepted` ([Book files the project changed](#book-files-the-project-changed));
 3. going to 1.6, each `CONFIRM` step of the report's *1.6 move*, in its own commit where it writes
    files (`defects classify --apply`, `requirements import --apply`, `check-rules.py --write`);
 4. the settings and document rules the tool never writes (above), each entry with its reason;
@@ -193,14 +165,14 @@ python devtools/checks/run-self-tests.py devtools/skills
 Compare the test count with the base: a test class the project had must not disappear in the merge.
 A failure is fixed on the branch, never skipped.
 
-### 5. Review, local CI, the pull request
+### 5. Hand over to review and ship
 
-- **`/book:self-review` in a fresh context** (a subagent), never this session. A fix after it needs the
-  checks again.
-- **`sh devtools/checks/ci-local.sh`** on the last commit; paste its *Local CI* section.
-- **The pull request:** `book pr open`, only when the person asks. Its description names the
-  release, the counts from the report, every conflict and how it was resolved, the settings added by
-  hand, and the *AI files* line (an upgrade changes the files that steer the AI, so an owner approves).
+This skill ends here; it opens no pull request. Next, as the `upgrade-book` flow runs it:
+**`/book:self-review` in a fresh context** (a subagent), then **`/book:ship`** — which checks the READY
+verdict for HEAD, runs the local CI and opens the pull request only when the person asks. Hand ship what
+its description needs: the release moved from and to, the report's counts, every conflict and how it was
+resolved, and the settings added by hand. (An upgrade changes the files that steer the AI, so an owner
+approves the pull request.)
 
 ## Report
 
@@ -214,7 +186,7 @@ Lead with where the project is: the release it moved from and to, and READY or n
 ## What next
 
 - Merged: the next project, one pull request each.
-- A new check reports findings in the project's own code: `/book:self-review`, or a `defects.md` row
+- A new check reports findings in the project's own code: `/book:self-review`, or `/book:raise defect`
   for a real defect.
 - Something found belongs in the template: note it for the template's next release.
-- **In a flow** (`/book:flow`): `upgrade-book` → `/book:self-review`.
+- **In a flow** (`/book:flow`): `upgrade-book` → `/book:self-review`, then `/book:ship`.

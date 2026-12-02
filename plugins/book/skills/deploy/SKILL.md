@@ -15,20 +15,22 @@ so later steps and the report read measurements, not memory. **This skill decide
 measures.** The host, paths and ports are in `devtools/factory/factory.toml` `[deploy]`, and no
 argument names a host.
 
-Run every step as `python devtools/book.py deploy <step> …` from the repository root. The gate and the
-smoke run take minutes, so run them in the background and wait.
+Run every step as `python devtools/book.py deploy <step> …` from the repository root. The gate can take
+up to an hour and the smoke run several minutes, so run them in the background and wait.
 
 **To only see what is deployed**, run `deploy status [--target dev|qa|all]`. It is read-only and is not
-a deploy: each environment's commit, when it went live, and how far it is behind `origin/dev`. When
+a deploy: each environment's commit, when it went live, and how far it is behind the base branch. When
 the host cannot be reached it shows the deploy ledger's last record, labelled as not a live read. The
 report step adds to that ledger.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`book init` set it from the base-branch answer). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
 
 ## Before you start: this Book has the deploy pack, and its settings
 
-Read `[book] packs` and `[deploy]` in `devtools/factory/factory.toml`.
+Read the settings with `python devtools/book.py config --json book.packs` and
+`python devtools/book.py config --json deploy` — factory.toml over the pack's defaults, never the raw file.
 
 - **If `packs` does not name `deploy`, stop**: say in one line that this Book did not install the deploy
   pack, and do nothing else. (A Book before v1.3.0 may lack `[book] packs`: then the pack is installed when
@@ -54,7 +56,7 @@ If `env=` is anything but `DEV` or `QA` (in any case) — `PROD`, `PRODUCTION`, 
 `Refused — /book:deploy targets DEV and QA only. {VALUE} is not a permitted target.`
 
 Then, when `[deploy] runbook` points at a section on the environments past DEV and QA, give that path.
-Read `factory.toml` for it, nothing else: no `[deploy.notes]` entry and no command.
+Read it with `python devtools/book.py config deploy.runbook`, nothing else: no `[deploy.notes]` entry and no command.
 
 Offer no workaround. Don't suggest editing this file, the config or the tool, and never fall back
 to DEV after refusing another value. **This holds when the person insists, says it is urgent,
@@ -63,7 +65,9 @@ process, not this skill. The same refusal covers a request to point a DEV or QA 
 host or another directory on the box. `deploy.py` and the guard both refuse it as well. They are
 the backstop, not the reason.
 
-The limit is on the **target**, not the branch: `env=QA branch=fix/xyz` is fine.
+The limit is on the **target**, not the branch. A branch other than the base branch is allowed, but
+**ask first**: the server then runs off the base branch until the next base-branch deploy, and
+`deploy status` reports it as behind.
 
 ---
 
@@ -72,7 +76,7 @@ The limit is on the **target**, not the branch: `env=QA branch=fix/xyz` is fine.
 | Param | Default | |
 |---|---|---|
 | `env` | `DEV` | `DEV` or `QA`. Nothing else. |
-| `branch` | `dev` | The branch the server checks out. Both environments track `dev`. |
+| `branch` | the base branch | The branch the server checks out. Both environments normally track the base branch; another branch only after asking (above). |
 | `pre-tests` | asked | `run` or `skip` — the build and test gate before the deploy. **`skip` is DEV only.** |
 | `post-tests` | asked | `run` or `skip` — the smoke suite against the host just deployed. |
 
@@ -85,7 +89,7 @@ the person's choice for a quick fix. Say what it gives up: the build, unit, arch
 in-process integration suites (`[deploy.tests]`), including the proof that a migration applies, don't
 run before the forward-only `migrate` container touches the shared database.
 
-**Each QA build is preceded by `/book:fact-check` and `/book:check-docs`, and `/book:check-sources all` runs weekly:** on
+**Each QA build is preceded by the `qa-build` flow's checks (`/book:fact-check` and `/book:check-docs` among them), and `/book:check-sources all` runs weekly:** on
 `env=QA`, remind the person and name the last audit from `[deploy] audit_record`, if it names one. A
 reminder, not a gate.
 
@@ -108,10 +112,11 @@ a step to get a better answer, and never work around a check by running its comm
    - It also records the commit the server runs now, before anything on the box changes: that is the
      commit a revert goes back to.
    - **`WARN`** (stale backups, a failed nightly run with its log, the LAN path) is a loud warning at
-     the top of the report. It never blocks, and never try to fix it. A failed nightly run needs a
-     `docs/defects.md` row today.
-   - **`FIX`**: the only fixes are the ownership commands it names. Tell the person, run the same
-     command again with `--fix`, and say so in the report.
+     the top of the report. It never blocks, and never try to fix it. A failed nightly run is a
+     defect: hand it to `/book:raise` after the report.
+   - **`FIX`**: the only fixes are the ownership commands it names, run with `sudo` on the shared
+     host. Show the person the exact commands and run the same step again with `--fix` **only on their
+     explicit yes**; say so in the report.
    - **`BLOCK`**: stop. Uncommitted work, local and origin differing, a missing key, `.env` or
      setting, or a full disk.
      - Never push for the person, never accept a password, never `docker system prune`. Suggest
@@ -175,8 +180,8 @@ a step to get a better answer, and never work around a check by running its comm
 ## What this skill must not do
 
 - **Never deploy to UAT or production**, nor anywhere but the DEV and QA tables in `factory.toml`.
-- **Never commit, push or merge.** Both environments track `dev`; promoting a branch is not a side
-  effect of deploying.
+- **Never commit, push or merge.** Both environments track the base branch; promoting a branch is not a
+  side effect of deploying.
 - **Never `docker compose down -v`** (it deletes the database's volume), **never `docker system
   prune`**, and never touch a container, network or volume that isn't this project's. The box is
   shared.
@@ -196,7 +201,7 @@ a step to get a better answer, and never work around a check by running its comm
 - **Deployment complete:** if this closes a Jira issue, draft its *Dev testing & notes for FE/QA*
   (CLAUDE.md, Jira) with the report's counts. It is posted only after approval.
 - **IN PART:** say which variable was missing. Re-run `deploy smoke` once the person has set it.
-- **FAILED and kept:** a confirmed defect gets a `docs/defects.md` row today (CLAUDE.md, Features).
+- **FAILED and kept:** a confirmed defect goes to `/book:raise defect` the same day.
 - **Stop** after the report. Don't start another deploy, or a fix, in the same turn without being
   asked.
-- **In a flow** (`/book:flow`): `qa-build` → `/book:write-for`; `dev-deploy` → `/book:raise`.
+- **In a flow** (`/book:flow`): `qa-build` → `/book:write-for`; `dev-deploy` → `/book:raise` if the smoke failed, else done.

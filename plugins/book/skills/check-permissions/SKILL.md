@@ -13,24 +13,25 @@ allowed-tools: Read, Grep, Glob
 
 1. **The FSD** — the role rules: which role may list, view, create, edit, delete, change status, approve.
    **It wins every conflict** (`docs/open-questions.md`, *Which document wins*).
-2. **`docs/plans/authorization.md` §2** — the permission catalogue drawn from it, the *Not
+2. **`docs/plans/authorization.md` §2**, where the project keeps one (none: say so and compare the FSD with the code alone) — the permission catalogue drawn from it, the *Not
    permission-gated* list, the *Rules that are not permissions*, and §4's recorded gaps.
 3. **The code** — the catalogue (`Permissions.cs` in the dotnet pack), the permission each request
    declares, what each route therefore needs (`docs/api/api-contracts.md`, generated), the seeded roles,
    and the handlers that enforce target rules.
 
-**This skill never makes a permissions matrix** (CLAUDE.md, *Layout*): the FSD stays the owner of
+**This skill never makes a permissions matrix** (`requirements/read-me.txt`; [Reading the FSD](../fact-check/references/reading-the-fsd.md)): the FSD stays the owner of
 who may do what, with the client's permissions matrix where the project has one (see
 `requirements/read-me.txt`; read its Sheet as CSV, never its PDF). The role × action view you build is part of the
 report, never a file. **You write nothing**: each gap becomes a defect, a question or a §2 fix only
 when the person approves it.
 
-Roles are data in the Book: only the Administrator is seeded, and every other role is created through
-the role API. So "role X may delete" is checked as **"a permission exists for delete, gates the delete
+Roles are data in the dotnet pack's code: only the Administrator is seeded, and every other role is
+created through the role API (another stack: check how its roles are made, and say so). So "role X may delete" is checked as **"a permission exists for delete, gates the delete
 route, and the FSD's roles can be given it"** — not as a seeded grant.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`book init` set it from the base-branch answer). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
 *An older Book?* A Book before 1.7.0 has no `devtools/skills/`, where the scripts this skill runs live: say `/book:upgrade` brings them, and stop.
 
 ## Scope — decide it first
@@ -38,7 +39,7 @@ route, and the FSD's roles can be given it"** — not as a seeded grant.
 | Asked about | Scope |
 |---|---|
 | A module | Its FSD section, its §2 row, its routes |
-| A branch or "this change" | `git diff --name-only <base>`: the modules whose requests, endpoints or catalogue changed |
+| A branch or "this change" | `git diff --name-only <base_ref>...HEAD` plus `git status`: the modules whose requests, endpoints or catalogue changed |
 | `all`, or before a QA build | Every module the FSD gates |
 
 Say the scope in the report's first line.
@@ -46,7 +47,7 @@ Say the scope in the report's first line.
 ## 1. The mechanical half — run the script
 
 ```
-python3 devtools/skills/permission_map.py
+python devtools/skills/permission_map.py
 ```
 
 It reads §2, the code's catalogue and the contracts, and prints: the catalogue differences (§2 against
@@ -55,8 +56,10 @@ routes map, and the routes **no permission gates** (any signed-in user) and the 
 counts are checked against the contracts' own count line; a **MISMATCH** means read the contracts by
 hand. **BLOCKED** (no plan, no catalogue, or a §2 it reads no permission from) stops the skill there: say
 what is missing. It reads §2 in either shape: one module per row, or one permission per row with role
-columns. A stack without
-generated contracts gets the catalogue comparison only; say the route checks were not made.
+columns. It finds the catalogue through the contracts, so a stack without generated contracts is
+**BLOCKED** unless it is told where things are: `--catalogue <the permissions file>` (and `--plan`,
+`--contracts` where they live elsewhere). With `--catalogue` and no contracts it makes the catalogue
+comparison only; say the route checks were not made.
 
 Cite its lines; do not re-derive them by reading.
 
@@ -64,7 +67,8 @@ Cite its lines; do not re-derive them by reading.
 
 For each module in scope, locate its permission and role sections with
 `book fsd-page "<heading>" --print` ([reading the FSD](../fact-check/references/reading-the-fsd.md)) and
-read them. Note every action the FSD names and **which roles may do it**, with the section number and
+read them — a section a delta since `V<n>` names reads from the delta's text instead (same reference).
+Note every action the FSD names and **which roles may do it**, with the section number and
 heading. Where the FSD is silent on an action the code gates, that is a question, not a finding against
 the code.
 
@@ -80,7 +84,7 @@ Then check, and record each failure as a finding:
 | P6 | Every rule that depends on the **target** ("may not edit an administrator", "only their own business unit") is in §2's *Rules that are not permissions*, and its error code is enforced in a handler (search the code with the Grep tool) | High |
 | P7 | §2 matches the code's catalogue (script section 1), and every catalogue permission gates a route (section 2) | Low (doc drift) / Medium (dead permission) |
 | P8 | Every contradiction already known is in §4 with a question in `open-questions.md` | Low |
-| P9 | Every permission in scope has a holder and a non-holder test (authorization §3, step 4): search the tests for it with the Grep tool. Every request on the open allow-list (`RequestPermissionCoverageTests`) has a reason | Medium |
+| P9 | Every permission in scope has a holder and a non-holder test (authorization §3, step 4): search the tests for it with the Grep tool. Every request on the open allow-list (the dotnet pack's `RequestPermissionCoverageTests`) has a reason | Medium |
 | P10 | A role the project seeds beyond the Administrator, or a default role the FSD names, holds exactly what the FSD grants it | High |
 
 **Never settle a P-finding by assuming.** If the FSD and the code disagree and the FSD is ambiguous, it
@@ -104,8 +108,8 @@ silent or contradicts itself), **§2 fix** (the plan is wrong against the code a
 
 ## What next
 
-- **A defect or a question the person approves:** `/book:raise defect` or `/book:raise question`, one at
-  a time; a contradiction also gets its §4 row.
+- **The defects and questions the person approves:** to `/book:raise` as **one batch** (one approval, one
+  id allocation); a contradiction also gets its §4 row.
 - **A §2 fix:** on a docs branch (docs/CLAUDE.md, *Which branch a doc change goes on*);
   the code changes only through a defect.
 - **Missing tests:** with the module's next change, or as a task in its plan.

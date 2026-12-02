@@ -7,6 +7,9 @@ many places must change, and will someone find them all?** Two copies that must
 be edited together are a defect. A one-line summary pointing at the detail is not
 — it stays true when the detail changes.
 
+**Who does what:** this pass names each duplicate, its kind and the fact's owner. The reduction itself is
+`/book:trim`'s, once the person approves: each *Action* below is what trim then does.
+
 ---
 
 ## The four kinds
@@ -19,7 +22,7 @@ document grown by importing a section from another.
 **Almost always harmful.** The copies drift, and the stale one is believed because
 nothing marks it as the copy.
 
-**Action:** keep the detail in the canonical home. Replace the others with a
+**Action (by `/book:trim`):** keep the detail in the canonical home. Replace the others with a
 summary and a link, or with a link alone where the surrounding text already
 provides the context.
 
@@ -36,7 +39,7 @@ the differences look like detail rather than disagreement.
 do not actually say the same thing, this is not a duplication finding; it is a
 contradiction (C1 or C5) wearing a disguise.
 
-**Action:** establish which is canonical, verify the other adds nothing true that
+**Action (by `/book:trim`):** establish which is canonical, verify the other adds nothing true that
 the canonical version lacks, fold in anything it does add, then reduce it.
 
 ### D3 — Partial duplication
@@ -47,7 +50,7 @@ A shared core, with each copy adding something unique.
 the reason each document exists, so consolidating carelessly deletes exactly what
 was worth keeping.
 
-**Action:** consolidate the shared core into the canonical home. Leave each
+**Action (by `/book:trim`):** consolidate the shared core into the canonical home. Leave each
 document its unique contribution, plus a link. If the "unique" parts turn out to
 be audience differences — the same explanation pitched at two readers — that is a
 signal the canonical home may need two sections rather than the duplication being

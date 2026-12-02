@@ -27,13 +27,13 @@ fixes the code it is reviewing, and never commits — that is
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
 
-*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`origin/dev` unless the project set another). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
+*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`book init` set it from the base-branch answer). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
 
 ---
 
 ## The review framework
 
-The review checklist, shared with `/book:peer-review`, is 161 checks in 12 dimensions, in parts:
+The review checklist, shared with `/book:peer-review`, comes in parts:
 the [method](../peer-review/references/review-method.md) (triage table, anti-noise rules, finding format,
 severity, the verdict, the coverage table), [Pass A, Conformance](../peer-review/references/review-pass-a.md)
 (always, first), and one file per Pass B dimension. **Read only the files
@@ -43,7 +43,7 @@ loads them all. A `book:<skill>/<path>` file is in this plugin, read it at `${CL
 committed or not, which on a stacked branch also holds the parent's paths — more files,
 never fewer.
 
-**161 checks are the coverage owed, not a target finding count.** A sound branch
+**The checklist is the coverage owed, not a target finding count.** A sound branch
 can produce zero findings.
 
 Two differences from running it against an open PR: there is no PR, so every
@@ -54,26 +54,22 @@ branch already changed under `docs/`.
 
 ## Steps
 
-1. **Fix the base, then classify.** `git fetch origin`, then
-   `git merge-base <base_ref> HEAD`, and write the sha it prints as `<base>` in the
-   commands that follow. The change is **`git diff <base>`**
-   — committed *and* uncommitted, because `/book:commit` runs this review before the
-   commit exists — plus `git ls-files --others --exclude-standard` (new files).
-   Feature branches merge into the base branch; compare against `main` only for a
-   promotion to production. **A branch stacked on another unmerged branch**
-   (its parent's commits appear in `git log <base>..HEAD`, and the user named the
-   parent or it is the branch this one was cut from): `<base>` is the parent's tip
-   — say so in the summary. Run `git diff <base> --stat` and
-   `git log <base>..HEAD --oneline`, then run `book review-scope`, read the
-   files it prints, and place every path in the method's triage table **before
-   opening any changed file**.
-   Then print the **fingerprint** of what you are about to review, the line
-   `/book:commit` matches to reuse this verdict and records it with:
-   `python devtools/book.py fingerprint`. It fetches and hashes the
-   change against `<base_ref>` — committed, uncommitted and untracked — even on a
-   stacked branch: it is `/book:commit`'s key, not the review's base. No hash printed
-   (fetch failed, no merge base): stop and say so. **That
-   command is the only fingerprint** — never hash the diff by hand.
+1. **Fingerprint, fix the base, then classify.**
+   - **Fingerprint first:** `python devtools/book.py fingerprint`. It fetches, then hashes the change
+     against `<base_ref>` — committed, uncommitted and untracked — and prints the `Fingerprint:` line
+     `/book:commit` matches to reuse this verdict and records it with. No hash printed (fetch failed,
+     no merge base): stop and say so. **That command is the only fingerprint** — never hash the diff
+     by hand. It is `/book:commit`'s key, not the review's base.
+   - **The base, with no second fetch** (the fingerprint just fetched, so both see the same origin):
+     `git merge-base <base_ref> HEAD`, written as `<base>` below. **A branch stacked on another
+     unmerged branch** (its parent's commits appear in `git log <base>..HEAD`, and the user named the
+     parent or it is the branch this one was cut from): `<base>` is the parent's tip — say so in the
+     summary. Compare against the promotion's target branch only for a promotion.
+   - **The change** is **`git diff <base>`** — committed *and* uncommitted, because `/book:commit` runs
+     this review before the commit exists — plus `git ls-files --others --exclude-standard`. Run
+     `git diff <base> --stat` and `git log <base>..HEAD --oneline`.
+   - **Classify:** run `book review-scope`, read the files it prints, and place every path in the
+     method's triage table **before opening any changed file**.
 2. **Understand the objective**: the commit messages, then the plan section
    and FSD section(s) the change claims, per Pass A — that section's pages
    only — `book fsd-page "<heading>" --print`, by [Reading the FSD](../fact-check/references/reading-the-fsd.md).
@@ -121,8 +117,8 @@ Ordered **CRITICAL → HIGH → MEDIUM → LOW → INFO**, each in the full
 ### Coverage Summary
 
 The [per-dimension table](../peer-review/references/review-method.md#coverage-summary)
-— Evaluated (finding count or "clean") or N/A with the reason, for all 12
-dimensions. Never the 161-item list.
+— Evaluated (finding count or "clean") or N/A with the reason, for every
+dimension. Never the item-by-item list.
 
 ### Positive Findings
 
@@ -131,7 +127,8 @@ transaction boundary, a migration) handled correctly. Otherwise omit.
 
 ### Branch Readiness
 
-Answer **only** one of, verbatim — `/book:commit` matches this string exactly:
+Answer **only** one of, verbatim — **this line is the verdict `/book:commit` matches**; the method's
+verdict block that follows carries the same answer, and never a second one:
 - "READY – Safe to submit PR"
 - "NOT READY – Fix blockers before submitting PR"
 
@@ -160,4 +157,4 @@ work. Recording is the one write this skill makes, and it is never in the reposi
 - **NOT READY:** fix the blockers, then review again; a verdict covers only the content it saw.
 - **A change to the Book** (`CLAUDE.md` files, `docs/`, skills, checks): the `book:reviewer` agent is a
   read-only second pair of eyes. It records no verdict; this skill's stands.
-- **In a flow** (`/book:flow`): `build-task` → `/book:commit`; `fix-defect` → `/book:commit`; `upgrade-book` → `/book:commit`.
+- **In a flow** (`/book:flow`): `build-task` → `/book:commit`; `fix-defect` → `/book:commit`; `upgrade-book` → `/book:ship`.

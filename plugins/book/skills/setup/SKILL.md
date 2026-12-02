@@ -1,11 +1,9 @@
 ---
 name: setup
 description: >
-  Use to set up the Book in any repository, new or existing, or to check one is ready — "set up the
-  Book here", "is this repo ready", "verify the Book". Fetches the Book's pinned release where the
-  repository has none, asks the person for every answer, runs `book init` (creates only what is
-  absent) and `book verify`, and reports READY, READY WITH GAPS or NOT READY. Not for taking a Book to a newer template (book:upgrade) or fixing what verify finds in the
-  documents.
+  Use to set up the Book in any repository, or to check one is ready — "set up the Book here", "verify
+  the Book". Fetches the pinned release if needed, asks for every answer, runs `book init` and
+  `book verify`, and reports READY, READY WITH GAPS or NOT READY. Not for upgrading (book:upgrade).
 ---
 
 # /book:setup — a Book that is set up, or a list of what is not
@@ -41,13 +39,12 @@ Nothing is guessed: an answer the person has not given stays an empty string, wh
 
 ### 0. A repository with no Book yet: fetch the Book
 
-**The Book release this plugin installs:** `v1.7.7`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `6cf1797298a4435dbce394898cadfc98b5eac820`.
+**The Book release this plugin installs:** `v1.7.8`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `f2b1a4a1a19153b72697badda8bffd42dd1c83e9`.
 
 If `devtools/book.py` is there, the repository has a Book: go to step 1. If it is not, the Book's command
 comes from that release, once:
 
-1. Check what it needs, and stop with what is missing: `git --version`, and `python --version` 3.11 or later
-   (`python3` where `python` is absent). Say the Book runs on any language: its core needs nothing else.
+1. Check what it needs, and stop with what is missing: `git --version`, and `python --version` 3.11 or later. Say the Book runs on any language: its core needs nothing else.
 2. Say what will happen — one download of the Book release above into a temporary folder outside the
    repository, removed at the end — and wait for the person's yes. A person who has a copy of that
    release already (behind a proxy, say) names its folder: that folder is `<template>`, nothing is
@@ -55,27 +52,30 @@ comes from that release, once:
 3. Make the folder and fetch the release into it:
    ```sh
    python -c "import tempfile; print(tempfile.mkdtemp(prefix='book-template-'))"
-   git clone --quiet --depth 1 --branch v1.7.7 https://github.com/SalmanslK/book-boilerplate "<folder>/book"
+   git clone --quiet --depth 1 --branch v1.7.8 https://github.com/SalmanslK/book-boilerplate "<folder>/book"
    git -C "<folder>/book" rev-parse HEAD
    ```
    The commit `rev-parse` prints must be the one named above. If it is not, the tag has moved: stop, delete
    `<folder>`, say so, and install nothing (a copy the person names is checked the same way).
    From here `<template>` is `<folder>/book`, and the Book's command is
    `python <template>/devtools/book.py`. Step 1's verify waits until init has installed the Book.
-4. Go on with step 2. After step 4's init, delete `<folder>` and say so: `rm -rf "<folder>"`, or in
+4. Go on with step 2. After step 4's init — **or on any stop after this step** (a refused tag, a failed
+   init, the person stopping part-way) — delete `<folder>` and say so: `rm -rf "<folder>"`, or in
    PowerShell `Remove-Item -Recurse -Force "<folder>"` (git marks some of its files read-only, which a plain
    delete skips). Check it is gone.
 
 ### 1. Verify first, always
 
 ```sh
-python3 devtools/book.py verify
+python devtools/book.py verify
 ```
 
 Read-only. One line per element (`OK`, `MISSING`, `WRONG <why>`, `TO FILL <slot>`,
 `COULD NOT CHECK <why>`, `N/A`), then the existing checks it calls, then a verdict. It takes a few
 minutes because it runs the self-test suites; `--no-self-tests` is faster but then cannot say READY.
-If the verdict is **READY**, say so and stop at *What next*. For another repository, run that
+If the verdict is **READY**, say so and stop at *What next*. **A Book that exists but is not READY**
+(`READY WITH GAPS` or `NOT READY`): skip steps 2–4 — never ask the answers again or re-run init on it —
+and go to step 6 with verify's lines as the punch list. Steps 2–4 are for a repository with no Book. For another repository, run that
 repository's own copy of the command — only its own run can say whether its private settings are set.
 
 ### 2. Greenfield or brownfield
@@ -94,7 +94,7 @@ Ask which, unless it is plain: a repository with no `CLAUDE.md` and no `docs/` i
 ### 3. Ask for each answer
 
 Ask in plain words, one at a time, and write each into `book.toml` at the repository root under
-`[book]` (init refuses a file that lacks any of them):
+`[book]` (init refuses a file that lacks any of them but `packs`, which defaults to `[]`):
 
 | Key | Ask |
 |---|---|
@@ -102,19 +102,44 @@ Ask in plain words, one at a time, and write each into `book.toml` at the reposi
 | `title` | The product's title as the documents' headings carry it (`Example Shop`): letters, digits, spaces, dots and hyphens |
 | `stack` | `none` for any language (the core alone), or `dotnet` or `pytest`, whose stack packs add that stack's code rules and checks |
 | `mode` | `greenfield` or `brownfield` (step 2) |
+| `packs` | Which optional packs: `deploy` (DEV/QA deploys over SSH), `bitbucket` (pull requests on Bitbucket), `fe-guides` (FE integration guides and their Drive copy). A list, `[]` for none. Without a pack its skills stop with "pack not installed" |
 | `base_branch`, `protected_branches` | The integration branch, and every branch reached only by promotion |
 | `git_host`, `ci_live` | Bitbucket or another host; whether CI runs today (if not, the local CI gate is required) |
 | `owners` | The AI-file owners: **each person runs `book pr whoami` themselves** and gives their account id. Written `owners = [{ name = "A Person", account_id = "<id>" }]`, one table per owner, or `[]` |
 | `jira_site`, `jira_key` | The Jira site and project key, or empty for no tracker |
 | `fsd_label`, `fsd_link` | The FSD's label in the index (`FSD`) and its live Google Doc link |
-| `fe_drive_folder_id` | The FE team's **existing** Drive folder, from its link — never created here |
+| `fe_drive_folder_id` | With `fe-guides` only: the FE team's **existing** Drive folder, from its link — never created here; else `""` |
 
-Also ask, and record in the documents after init rather than in `book.toml`: the other requirement
+Write the types as TOML has them — `init` refuses a string where a list or a boolean belongs:
+
+```toml
+[book]
+name = "Example.Shop"
+title = "Example Shop"
+slug = "example-shop"
+env_prefix = "EXAMPLE_"
+stack = "none"
+mode = "greenfield"
+packs = ["bitbucket", "fe-guides"]
+base_branch = "dev"
+protected_branches = ["dev", "qa", "main"]
+git_host = "bitbucket"
+ci_live = false
+owners = [{ name = "A Person", account_id = "<id>" }]
+jira_site = ""
+jira_key = ""
+fsd_label = "FSD"
+fsd_link = ""
+fe_drive_folder_id = ""
+```
+
+Also ask, and record in `devtools/factory/factory.toml` (and the requirements index) after init rather than in `book.toml`: the other requirement
 sources and their links (`requirements/read-me.txt`; a source delivered as files, with nothing to fetch,
 goes under NO LIVE LINK and needs no read-me), the snapshot folders besides the FSD
 (`[requirements.sources] snapshot_dirs`), the phase-table columns and the open-question recommendation
-heading if they differ from the defaults (`[book]`), the exact tracker paths for
-`[guard] read_only_maintained`, DEV and QA targets (`[deploy]`, DEV and QA only), and the modules
+heading if they differ from the defaults (`[book] phase_columns`, `[book] recommendation_heading`), whether the project is multi-tenant (`[book] scoping_word`, the word its scoping uses; blank if not), the exact tracker paths for
+`[guard] read_only_maintained`, the weekly capture day (`[requirements.sources] capture_day`, Friday by
+default), DEV and QA targets (`[deploy]`, with the `deploy` pack only; DEV and QA only), and the modules
 (`[[modules]]`). `book.toml` holds no secret, and leaves with the setup pull request, or is deleted
 once the person agrees it served its purpose.
 
@@ -124,17 +149,16 @@ On a work branch cut with `--no-track` (a repository with no commit yet has no b
 `chore/book-setup-<slug>`, and the base branch is made from it when it is first pushed):
 
 ```sh
-python3 devtools/book.py init --params book.toml
+python devtools/book.py init --params book.toml
 ```
 
-With the release fetched in step 0, run the template's copy into this repository instead:
-`python <template>/devtools/book.py init --params book.toml --target .`.
+With the release fetched in step 0, or any other template copy, run the template's copy into this
+repository instead: `python <template>/devtools/book.py init --params book.toml --target .`.
 
 It copies the template's files with the names replaced, writes skeletons with `<!-- FILL -->` slots,
 keeps empty folders with `.gitkeep`, stages exactly what it created, switches the hooks on
 (greenfield), regenerates the rules table, then runs verify. Run it again at any time: it creates
-nothing that exists. A template other than this repository's is the template's own
-`python <template>/devtools/book.py init --params book.toml --target <this repo>`. Init writes the template version into `factory.toml`
+nothing that exists. Init writes the template version into `factory.toml`
 `book_version`, which upgrade reads.
 
 ### 5. Upgrade, when a newer template is out
@@ -146,15 +170,15 @@ each conflict, the apply, verify, review and the pull request). Say so, and stop
 
 Lead with the verdict. Then, grouped for the person:
 
-- **What a person must do** — every `TO FILL`, and the `CONFIRM` line (the AI-file owners as
+- **What a person must do** — every `TO FILL`, and every `CONFIRM` line (for example the AI-file owners as
   default reviewers on the base branch, in the Git host's settings);
 - **What is wrong** — every `MISSING` and `WRONG`, each with the owner document or skill that fixes it;
 - **What could not be checked** — every `COULD NOT CHECK`, with what would let it run (`git fetch
   origin`, the self-tests, that repository's own run).
 
 In brownfield, turn the `WRONG` lines into the punch list for the next stage; never fix existing
-documents in this run. Show what init staged (`git status --short`) and commit it with an imperative message only on the
-person's yes; open a pull request only when the person asks.
+documents in this run. Show what init staged (`git status --short`); on the person's yes, land it with **`/book:commit`**, then
+**`/book:ship`**, which opens the pull request only when the person asks.
 
 ## What next
 

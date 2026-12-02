@@ -150,5 +150,5 @@ Report the numbers; do not assert success.
 | Concepts with exactly one canonical home | n of m |
 | Internal links resolving | n of m checked |
 | Contradictions resolved / flagged / open | |
-| Harmful duplication reduced | |
+| Harmful duplication named, with owner, for `/book:trim` | |
 | Intentional summaries preserved | |

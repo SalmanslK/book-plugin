@@ -8,6 +8,10 @@ documentation to match, and stops where it cannot be sure the code is right.
 Keeping one list means adding a concern here reaches both. Two copies drift, and
 the one nobody updated silently stops checking.
 
+**The .NET names below are the dotnet pack's** (`ISender`, `appsettings`, `[Fact]`, `UnitTests`,
+`dotnet test`, a `.Designer.cs`): on another stack, read each as that stack's equivalent, and skip what
+it has no equivalent for.
+
 **Prefer tracing one real path end to end over skimming ten.** A single flow
 followed from endpoint to database finds more than a survey of every file.
 
@@ -45,10 +49,8 @@ escalate it rather than writing it down.
 
 Route, method, request and response shapes, status codes, the permission each
 endpoint requires, paging, filtering, sorting, error contracts. Compare against
-the API surface tables in the feature plans, and a built module's FE guide in
-`docs/fe-integration-guides/` — its error codes and messages, and whether each *Deviations*
-row is still true and still explained. **A response-only change regenerates nothing
-`check-fe-guides.py` can see**, so only this comparison finds a guide it left stale.
+the API surface tables in the feature plans. **FE guides are `/book:check-guides`'s** (with
+`guides_check.py`): run it for a guide rather than comparing it by hand here.
 
 ## Flows
 
@@ -86,7 +88,7 @@ and case-sensitive on Linux.
 `UnitTests` for domain rules, `ArchitectureTests` for the guardrails,
 `IntegrationTests` for anything touching a database.
 
-**Test names in this repository are sentences.** Read them — they state intended
+**Read the test names** where they are sentences — they state intended
 behaviour more plainly than most comments, which makes them unusually good
 evidence of intent.
 
@@ -105,16 +107,16 @@ than replacing it with implementation detail.
 **Measure them. Do not carry them forward.**
 
 Test counts, feature counts, question counts and branch state are the
-most-quoted and least-checked facts in this repository, and they have been wrong
-more than once — including by arithmetic that looked reasonable. Run the suite and
+most-quoted and least-checked facts in any repository, and easily wrong — even by
+arithmetic that looks reasonable. Run the suite and
 read the total. Count the rows. Check `git log`.
 
 **Where a tool prints the real number, take it from the tool, not a grep:**
 
 | A doc states | The real number |
 |---|---|
-| Tests defined (`[Fact]`/`[Theory]` methods) | `python3 devtools/checks/test-trend.py` — its last line, the count on `origin/dev` today (`git fetch` first) |
-| Routes and endpoint groups | `python3 devtools/checks/gen-api-contracts.py --check`; when it says up to date, the **N routes across M endpoint groups** line of `docs/api/api-contracts.md` is current |
+| Tests defined (`[Fact]`/`[Theory]` methods) | `python devtools/checks/test-trend.py` — its last line, the count on `<base_ref>` today (`git fetch` first) |
+| Routes and endpoint groups | `python devtools/checks/gen-api-contracts.py --check`; when it says up to date, the **N routes across M endpoint groups** line of `docs/api/api-contracts.md` is current |
 | Modules | the Grep tool's count of `^\[\[modules\]\]` in `devtools/factory/factory.toml` — the modules `book impact` maps |
 
 No tool prints a run's **executed, passed or skipped** counts without running it — theories
@@ -128,18 +130,17 @@ is `could not check`, never the last known number.
 
 ---
 
-## Where drift has actually happened
+## Where drift does the most harm
 
-Not a list to pad a report with. These are the places this repository has been
-bitten, or would be hurt most.
+Not a list to pad a report with. These are the places a project is hurt most when docs and code part.
 
-- **Tenancy and tenant scoping.** Every aggregate tenant-scoped, the architecture
+- **Tenancy and tenant scoping** (only where `[book] scoping_word` names a scope; else skip). Every aggregate tenant-scoped, the architecture
   test's allow-list, unique indexes leading with `tenant_id`, the query filters,
   and the scoping marker on anything that belongs to one tenant
   (architecture, *Tenancy* (the architecture guide's tenancy section)). **A gap here is a
   cross-customer or cross-tenant data leak** — treat any finding as Critical until proven otherwise.
 - **Soft delete versus inactive.** Two different things that look identical in the
-  database. Conflating them has caused rework twice.
+  database; conflating them causes rework.
 - **Authorization.** The `Permissions` catalogue and the seeded roles against
   `docs/plans/authorization.md` §2 (the project's plan),
   which is drawn from the FSD (and the permissions matrix, if the project has one: see

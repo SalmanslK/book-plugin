@@ -1,7 +1,7 @@
 # Setup and troubleshooting
 
 Loaded by [`../SKILL.md`](../SKILL.md) the first time a developer publishes, and when the
-script or rclone fails. The script is [`../Publish-FeGuidesToDrive.ps1`](../Publish-FeGuidesToDrive.ps1).
+script or rclone fails. The script is the Book's `devtools/skills/Publish-FeGuidesToDrive.ps1`.
 
 ## One-time setup (per developer)
 
@@ -53,8 +53,8 @@ rclone lsjson gdrive: --drive-root-folder-id $folder --drive-export-formats md
 | `Rename map: no Doc titled '…'` | The key does not match the listing byte for byte | Copy the title from the script's own "match no guide" list, `／` and all |
 | `Rename map: a Doc titled '…' already exists` | Two Docs claim one guide | Resolve as a duplicate (above) before renaming |
 | `DUPLICATED` in the Action column | rclone created a second Doc instead of updating — the title comparison failed | Stop. List the folder, find the two, have the user trash the new one, and check the H1 for a character rclone encodes differently |
-| `docs/fe-integration-guides/ has uncommitted changes` | You are about to publish content the banner cannot name | Commit or stash, or publish `origin/dev` with `-Worktree -WorktreeRoot <root>` |
-| `This is not 'dev'` | Publishing a feature branch | Fine for a deliberate preview; say so in the report. Otherwise pass `-Worktree -WorktreeRoot <root>` |
+| `docs/fe-integration-guides/ has uncommitted changes` | You are about to publish content the banner cannot name | Commit or stash, or publish `<base_ref>` with `-Worktree -WorktreeRoot <root>` |
+| `This is not '<base branch>'` (`'dev'` in a Book at 1.7.7 or earlier) | Publishing a feature branch | Fine for a deliberate preview; say so in the report. Otherwise pass `-Worktree -WorktreeRoot <root>` |
 | `Verify: STILL STALE after <n> tries` | A Doc's banner still names another commit (or the Doc is missing or twinned) after every try | Not published as far as Drive shows. Read the listed Doc's head with `rclone cat`; a twin is the duplicate row above; a lag longer than the tries, rerun with `-VerifyTries`/`-VerifyDelaySeconds` raised — never report it as published |
 | `uploaded Docs read back wrong` | The banner is not under the H1, or a `](x.md)` link was left | Read the Doc; a link to a file that is not a guide stays dead until the guide is fixed in the repository |
 | `Could not remove the worktree` | `git worktree remove` failed at the end (a file held open) | Remove it by hand with the printed command; nothing else is affected |

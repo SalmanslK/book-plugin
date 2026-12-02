@@ -5,10 +5,10 @@
 
 ## Steps
 
-1. ✋ `/book:upgrade` — the report; each conflict and WRONG line with the person; then apply.
+1. ✋ `/book:upgrade` — the report; each `CONFLICT`, `REMOVED`, `DROPPED` and `UNKNOWN` file with the person; then apply, in
+   reviewable commits.
 2. ⏸ `/book:self-review` — in a fresh session or a subagent; until READY.
-3. `/book:commit`.
-4. ✋ `/book:ship`.
+3. ✋ `/book:ship`.
 
 ## Loops
 

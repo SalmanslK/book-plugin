@@ -9,7 +9,9 @@ allowed-tools: Read, Grep, Glob
 
 You are making a project's documentation **work as one system**.
 
+*The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`book init` set it from the base-branch answer). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
 
 Every document has a job. Concepts have one home and are referenced from
 everywhere else. Nothing contradicts anything. That is the whole skill:
@@ -23,8 +25,8 @@ everywhere else. Nothing contradicts anything. That is the whole skill:
 ## The boundary that defines this skill
 
 You compare **documentation against documentation**. You do not open the code to
-decide which document is right. (The sibling skills, by what each compares, are
-the AI guide's *Which docs skill* (the project's `AI-DEVELOPMENT-GUIDE.md`) table.)
+decide which document is right. (Which docs skill compares what: the *Which docs skill* table in the
+project's `AI-DEVELOPMENT-GUIDE.md`.)
 
 This matters because the two questions have different answers. Two documents can
 agree perfectly and both be wrong about the system — that is not yours. Two
@@ -45,7 +47,7 @@ in doubt.
 | Asked about | Scope | Read |
 |---|---|---|
 | Named documents, a concept, or a renamed term | **Scoped** | Those documents; the owner of each topic they touch; the Grep tool, with line numbers, for the concept or term across `docs/` and the root docs, and the passages it hits |
-| A change — a branch, a run, "after these edits" | **Scoped** | `git diff --name-only <base> -- docs/ '*.md'`, the changed sections, and the owner of each topic they touch |
+| A change — a branch, a run, "after these edits" | **Scoped** | `git diff --name-only <base_ref>...HEAD -- docs/ '*.md'` and `git status` (edits not yet committed), the changed sections, and the owner of each topic they touch |
 | "The whole docs", before a release, a periodic pass | **Full** | Everything below, in full |
 
 Say which scope you chose in the report's first line. A scoped pass that finds a
@@ -54,11 +56,11 @@ it does not widen itself into a full pass.
 
 **Start from what is already decided and already checked:**
 
-- **The project's `CLAUDE.md`, its *Where knowledge lives*
-  table is the canonical map.** Phase 3 reads ownership from it; it does not
-  rebuild it. A document violating it is a finding; a concept it does not place is
+- **The ownership tables are the canonical map**: the Book's own in `.claude/book/rules.md` (*Where
+  knowledge lives*), each installed pack's rows in `.claude/book/<pack>.md`, and the project's own
+  documents in its `CLAUDE.md`. Phase 3 reads ownership from them; it does not rebuild it. A document violating it is a finding; a concept it does not place is
   where Phase 3's judgement is needed.
-- **Run `python3 devtools/checks/check-book.py` first.** Broken links and anchors,
+- **Run `python devtools/checks/check-book.py` first.** Broken links and anchors,
   ownerless documents and history in live documents are its findings — cite them,
   do not re-derive them by reading.
 
@@ -74,6 +76,8 @@ Also read, but do not treat as yours to reorganise:
 - **Root-level docs** (`README.md`, `CONTRIBUTING.md` where one exists, a repo-level agent or rules
   file). They routinely duplicate `docs/` content, so they are in scope for
   *findings*. Edit them only when the project's own rules place them in your care.
+- **`.claude/book/*.md`** — the Book's own rules, never edited in a project (`check-book.py` fails a
+  changed copy). A finding there is reported for the Book upstream, never edited.
 - **Requirement and client source material** (specifications, contracts, exported
   designs). **Read-only.** These are evidence for settling a contradiction, often
   the deciding evidence — but a finding is never raised *against* them.
@@ -160,7 +164,7 @@ Default to **Audit** unless the invocation says otherwise.
 |---|---|---|
 | **Audit** | Phases 1–7. Changes nothing. | The report |
 | **Review** | Audit, plus sorting every finding into *safe*, *recommended*, or *needs a decision*. Changes nothing — applying any of it is Harmonize | The report, and a decision list |
-| **Harmonize** | Applies what is approved or unambiguously safe | A list of what changed, and what was left |
+| **Harmonize** | Applies what is approved or unambiguously safe; duplicates it hands to `/book:trim` | A list of what changed, and what was left |
 
 Use `templates/harmonization-report.md` for the report's shape.
 
@@ -175,7 +179,7 @@ applied and listed as done.
 | Apply freely | Ask first |
 |---|---|
 | Broken or misdirected internal links | Deleting a document |
-| Exact duplicate paragraphs, where a canonical home is already clear | Merging or splitting documents |
+| | Merging or splitting documents |
 | A cross-reference typo | Moving canonical ownership |
 | An established term used inconsistently | Resolving an ambiguous contradiction |
 | A missing link to an explicitly canonical document | Rewriting business or architectural content |
@@ -212,7 +216,7 @@ success**:
   compete
 - Every major concept has one canonical home, and no concept has two authoritative
   explanations without a stated reason
-- Harmful duplication is reduced; intentional summaries survived
+- Harmful duplication is named with its owner (trim removes the copies); intentional summaries survived
 - No contradiction is unresolved *and* unflagged
 - Terminology is consistent, or the exception is documented
 - `check-book.py` passes — links, anchors, owners, history
@@ -220,21 +224,12 @@ success**:
 
 ---
 
-## The rule that matters most
-
-**Map first. Change later.**
-
-Every edit you make is evidence destroyed about how the documentation got into the
-state it was in. Knowing *which* document was wrong, and saying so, is worth more
-than a directory that quietly agrees with itself.
-
----
-
 ## What next
 
 - `Requires Code/Documentation Reconciliation` findings: `/book:check-docs` on them.
-- Approved items after Audit or Review: run Harmonize. Then `/book:trim`, which may
-  remove copies only once this pass has named each fact's owner.
-- Edits on a `chore/docs-<slug>` branch: its pull request opens only when the person asks
+- Approved items after Audit or Review: run Harmonize. **Duplicates are named here and removed by
+  `/book:trim`**: this pass classifies them and names each fact's owner; trim deletes the copies.
+- Edits on a `chore/docs-<slug>` branch: `/book:commit`, then `/book:ship`; its pull request opens
+  only when the person asks
   (CLAUDE.md, *Git*).
 - **In a flow** (`/book:flow`): `docs-health` → `/book:check-docs`.

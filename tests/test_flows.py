@@ -96,6 +96,30 @@ class RecipeTests(unittest.TestCase):
                     with self.subTest(skill=skill, flow=name):
                         self.assertIn(f"`{name}` →", line)
 
+    def test_each_skill_names_the_step_the_recipe_runs_next(self):
+        """The *In a flow* line follows the recipe's order: the next skill step, else done (or another flow)."""
+        for name, text in recipes().items():
+            steps = step_skills(text)
+            for i, (number, skill, _) in enumerate(steps):
+                body = (SKILLS / skill / "SKILL.md").read_text(encoding="utf-8")
+                line = next((l for l in body.split("## What next", 1)[-1].splitlines() if "**In a flow**" in l), "")
+                if f"`{name}` →" not in line:
+                    continue  # the test above reports it
+                entry = line.split(f"`{name}` →", 1)[1].split(";", 1)[0].strip()
+                # A skill a recipe runs twice has one line: it may name what follows either run.
+                nexts = set()
+                for j, (_, other, _) in enumerate(steps):
+                    if other == skill:
+                        later = [s for _, s, _ in steps[j + 1:]]
+                        nexts.add(f"`/book:{later[0]}`" if later else "done")
+                with self.subTest(flow=name, step=number, skill=skill):
+                    # A lead-in may name a step that is no skill ("fix the guides, then …"): the first skill named counts.
+                    named = re.search(r"`/book:[a-z-]+`", entry)
+                    if named:
+                        self.assertIn(named.group(0), nexts, f"{entry!r}, expected one of {sorted(nexts)}")
+                    else:
+                        self.assertIn("done", nexts, entry)
+
 
 if __name__ == "__main__":
     unittest.main()

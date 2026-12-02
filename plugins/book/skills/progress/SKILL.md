@@ -2,19 +2,18 @@
 name: progress
 description: >
   Use after a run of merges, before a status meeting, or when asked "what is left". Brings each plan's
-  tasks and docs/project.md up to date with what merged into the base branch (Built with its PR, In progress for
-  open branches) and fixed defects' PRs, regenerates the roll-up, suggests (read-only) what the work
-  tracker lacks, and lands it through a pull request. Not for asks of people, or whether a plan matches
-  the code (book:check-docs).
+  tasks and docs/project.md up to date with what merged, regenerates the roll-up, suggests what the
+  work tracker lacks, and lands it through a pull request. Not for plan-versus-code drift (book:check-docs).
 ---
 
-# /book:progress — the task lists, from what dev holds
+# /book:progress — the task lists, from what the base branch holds
 
 **One question:** what has merged into the base branch since the last update, and which tasks did it
 deliver? The answer goes into the plans' **Tasks** sections — the only place a task's status is
 written — and `docs/project.md`'s three generated tables follow — *Task progress*, *Open tasks*
 and *Delivery pace* (`devtools/checks/gen-task-rollup.py`).
 
+*The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
 
 **Only the base branch counts.** `Built` means merged into it, nothing else: not a green branch, not a
@@ -25,7 +24,7 @@ is never evidence.
 branch cut from `<base_ref>`, and its pull request into it opens only when the person asks
 (CLAUDE.md, *Git*).
 
-*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`origin/dev` unless the project set another). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
+*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`book init` set it from the base-branch answer). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
 
 ---
 
@@ -43,7 +42,7 @@ branch cut from `<base_ref>`, and its pull request into it opens only when the p
 ### 2. Read the evidence
 
 ```
-python devtools/checks/task-evidence.py            # merged since dev last changed docs/project.md
+python devtools/checks/task-evidence.py            # merged since the base branch last changed docs/project.md
 python devtools/checks/task-evidence.py --since <ref>
 ```
 
@@ -83,16 +82,17 @@ python devtools/checks/gen-task-rollup.py --check
 It rewrites the generated tables **and sets each plan's status line and Part 1 Status from its
 `BE` tasks** (the rule is in the script's header), printing each status it changed. **Never set
 those, or edit the generated tables, by hand** — a status that reads wrong is a task row to
-correct, then rerun. Yours, for each plan whose tasks changed: the Part 1 row's PR that completed
-it and its open items — one line, current state, no build story (`docs/CLAUDE.md`).
+correct, then rerun. **By hand:** each changed plan's Part 1 row, its PR and open-items text only (never its Status) — the PR
+that completed it and its open items, one line, current state, no build story (`docs/CLAUDE.md`).
 
 ### 5. The work tracker — suggest, never write
 
 Where the project tracks its tasks in a work tracker, compare it with the plans' Tasks and **suggest
 only**. Claude never creates, edits, moves or comments on a ticket: the person does (CLAUDE.md, *Jira*).
 
-- **Read it read-only, whatever the tool.** `[jira]` in `devtools/factory/factory.toml`: each key with
-  `python devtools/book.py jira <key>`. Any other tool, or none set: what the person gives — an export, a
+- **Read it read-only, whatever the tool.** A Jira project set (`python devtools/book.py config jira.project`
+  and `config jira.site` print it): `python devtools/book.py jira <key>` for the keys on tasks that are open, or `Built` and maybe not yet
+  closed in the tracker — not every key in the plan. Any other tool, or none set: what the person gives — an export, a
   pasted list, or a read-only connector they name — and say which. Nothing to read: list only the tasks
   with no key, and say the tracker was not read.
 - **The key column** is the Tasks table's ticket column (`Jira` in the template). A key goes into a row
@@ -112,20 +112,17 @@ Print one table: plan, task, old → new status, and the evidence (PR, branch or
 feature statuses the script changed. List what
 was **not** changed and why — a merge with no task, a branch too quiet to call progress, a
 `Blocked` row left blocked — the defects to close, and the tracker suggestions, apart, as the person's
-to do. Then ask before committing. With agreement:
-
-1. Commit: imperative, no tooling attribution — *"Record task progress through `<base sha>`"*.
-2. `/book:self-review` on that commit, which records its READY verdict.
-3. `/book:ship` — the local CI, the description, and the push and pull request only when the person
-   asks. A commit after step 2 needs both again.
+to do. Then ask before committing. With agreement: **`/book:commit`** (its review runs fresh, in a
+subagent, and records the verdict; the message: *"Record task progress through `<base sha>`"*), then
+**`/book:ship`** — the push and pull request only when the person asks.
 
 ---
 
 ## Never
 
 - **Commit or push to the base branch**, or mark anything `Built` from a branch, a deploy or Jira alone.
-- **Invent a PR number or a Jira key.** A Jira key goes in only when the issue itself says it
-  tracks the task.
+- **Invent a PR number or a Jira key.** A key goes in only when the person gives it, or the ticket
+  itself says it tracks that task.
 - **Change a plan's design text** — this skill moves task statuses and feature status lines only.
   A design that no longer matches the code is `/book:check-docs`'s finding.
 - **Delete a task row.** A task dropped from scope stays, `Dropped`, with the decision named; one

@@ -8,6 +8,14 @@ to any of them.
 with Glob `requirements/fsd/*.pdf` and compare the numbers; a lexical sort puts `V9` above `V17`.
 The filename is the only version marker.
 
+**Between weekly captures, the newest text is in a delta.** When
+`python devtools/book.py requirements status` says *"N delta(s) since V<n>"* for the FSD, the Doc moved
+after `V<n>` was captured: the latest `requirements/fsd/deltas/<week>/<stamp> - delta.md` names the
+sections that changed, and the latest `<stamp> - text.txt` (in that week or an earlier one) is the whole
+current text. **For a section a delta names, read it from that `text.txt`** (the Grep tool, on its
+heading) **and cite `V<n> + delta <stamp>`**; every other section reads from `V<n>` as below. A Book
+before the delta command has no `deltas/` folder: `V<n>` is the newest text.
+
 **Print, never write.** The guard refuses `pdftotext` unless its last argument is `-`, including
 `- > file`. Every recipe below prints or pipes; none leaves a file behind.
 
@@ -15,8 +23,8 @@ The filename is the only version marker.
 two. Locate, then print only those pages — **`book fsd-page` does both**:
 
 ```bash
-python3 devtools/book.py fsd-page "Log In"           # the highest V<n>, its pages, the command to print them
-python3 devtools/book.py fsd-page "Log In" --print   # and those pages' text
+python devtools/book.py fsd-page "Log In"           # the highest V<n>, its pages, the command to print them
+python devtools/book.py fsd-page "Log In" --print   # and those pages' text
 ```
 
 It takes the heading as the contents print it (without a number, if the FSD numbers its sections), finds it in the
@@ -39,11 +47,9 @@ The page either prints is the PDF's page index, for `-f`/`-l` — not the number
 table of contents. `-layout` keeps tables aligned for reading a section; `-raw` keeps reading
 order for diffing two revisions.
 
-**Two revisions, without a file** — each `pdftotext` prints into the comparison:
-
-```bash
-diff -U2 <(pdftotext -raw "$OLD" -) <(pdftotext -raw "$NEW" -)
-```
+**Two revisions:** `python devtools/skills/fsd_diff.py "<OLD>" "<NEW>" --out <scratch>` writes the two
+texts, the sections whose size changed and the diff into a scratch folder (the guard refuses a
+`pdftotext` output file in the repository, and the script writes outside it).
 
 **Cite** the heading text, and the section number if the FSD numbers its sections. Where the
 PDF's numbering is garbled, say so and cite page + heading — never adopt a plan's reading of the

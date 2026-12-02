@@ -79,7 +79,9 @@ class UpgradeSkillTests(unittest.TestCase):
     """/book:upgrade drives the 1.5 -> 1.6 move: its words must match what that upgrade does and asks."""
 
     def text(self) -> str:
-        return (SKILLS / "upgrade" / "SKILL.md").read_text(encoding="utf-8")
+        # The 1.6 move lives in a reference the skill reads only for a Book older than 1.7.
+        return ((SKILLS / "upgrade" / "SKILL.md").read_text(encoding="utf-8") + "\n"
+                + (SKILLS / "upgrade" / "references" / "legacy-migrations.md").read_text(encoding="utf-8"))
 
     def test_it_does_not_say_apply_writes_only_template_files(self):
         self.assertNotIn("writes only `BEHIND` and `NEW`", self.text())
@@ -88,8 +90,8 @@ class UpgradeSkillTests(unittest.TestCase):
 
     def test_it_has_a_going_to_1_6_section_with_each_step_the_report_asks_for(self):
         text = self.text()
-        self.assertIn("### Going to 1.6", text)
-        section = text.split("### Going to 1.6", 1)[1].split("\n### ", 1)[0]
+        self.assertIn("## Going to 1.6", text)
+        section = text.split("## Going to 1.6", 1)[1].split("\n## ", 1)[0]
         for step in ("`SPLIT`", "`CONFIRM`", "drift_accepted", "`[book] declined`", "`CONFLICT`",
                      "python devtools/book.py defects classify", "python devtools/book.py requirements import",
                      "check-rules.py --write", "/book:check-sources", "enabled = false"):
@@ -133,8 +135,24 @@ class BaseBranchTests(unittest.TestCase):
             with self.subTest(name):
                 text = skill(name)
                 self.assertIn("python devtools/book.py config base_ref", text)
-                self.assertEqual(text.count("origin/dev"), 1, "only as the default the settings line names")
-                self.assertIn("(`origin/dev` unless the project set another)", text)
+                self.assertEqual(text.count("origin/dev"), 0, "never a fixed origin/dev")
+                self.assertIn("(`book init` set it from the base-branch answer)", text)
+
+    def test_a_skill_naming_base_ref_carries_the_settings_line(self):
+        for path in sorted(SKILLS.glob("*/SKILL.md")):
+            text = path.read_text(encoding="utf-8")
+            if "<base_ref>" in text:
+                with self.subTest(path.parent.name):
+                    self.assertIn("python devtools/book.py config base_ref", text)
+
+    def test_a_skill_that_runs_the_book_names_the_command_and_python_not_python3(self):
+        for path in sorted(SKILLS.glob("*/SKILL.md")):
+            text = path.read_text(encoding="utf-8")
+            with self.subTest(path.parent.name):
+                self.assertNotIn("python3 devtools", text)
+                if "python devtools/book.py" in text:
+                    self.assertIn("*The Book's command is `book`: `python devtools/book.py <command>` from the "
+                                  "project's root.*", text)
 
     def test_commit_and_ship_name_the_protected_branches_from_the_settings(self):
         for name in ("commit", "ship"):
@@ -236,11 +254,20 @@ class AnyRepositoryTests(unittest.TestCase):
     """From 0.9.0 the plugin works on any codebase: /book:setup installs the Book, the rest offer it."""
 
     def test_every_skill_and_agent_but_flow_and_setup_offers_setup_where_there_is_no_book(self):
-        files = [p for p in sorted(SKILLS.glob("*/SKILL.md")) if p.parent.name not in ("flow", "setup")]
-        files += sorted((SKILLS.parent / "agents").glob("*.md"))
+        # write-for drafts from what the person gives where there is no Book, its facts marked unconfirmed.
+        files = [p for p in sorted(SKILLS.glob("*/SKILL.md")) if p.parent.name not in ("flow", "setup", "write-for")]
         missing = [p.relative_to(SKILLS.parent).as_posix() for p in files
                    if NO_BOOK not in p.read_text(encoding="utf-8")]
+        # An agent cannot offer anything to the person: it tells its caller, which offers /book:setup.
+        missing += [p.relative_to(SKILLS.parent).as_posix() for p in sorted((SKILLS.parent / "agents").glob("*.md"))
+                    if "has no Book yet: report exactly that to the agent that called you"
+                    not in " ".join(p.read_text(encoding="utf-8").split())]
         self.assertEqual(missing, [])
+
+    def test_write_for_drafts_without_a_book_and_marks_the_facts_unconfirmed(self):
+        text = " ".join((SKILLS / "write-for" / "SKILL.md").read_text(encoding="utf-8").split())
+        self.assertIn("mark every fact in the draft as unconfirmed", text)
+        self.assertIn("`/book:setup`", text)
 
     def test_setup_fetches_exactly_the_release_it_names_after_a_yes_and_removes_it(self):
         text = skill("setup")

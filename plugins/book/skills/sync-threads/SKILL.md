@@ -10,7 +10,9 @@ allowed-tools: Read, Grep, Glob
 
 # /book:sync-threads — the FSD's threads, true to the Book
 
+*The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`book init` set it from the base-branch answer). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
 
 The BA and the client read our questions, and answer them, in the FSD Doc's comment threads. This skill
 keeps those threads true to what the Book knows now and in step with `docs/open-questions.md` and its
@@ -24,9 +26,16 @@ or to a question record happens after the person says yes to the list that names
 
 ## 1. Read the sources (read only)
 
-- **The live threads**, read as `/book:check-sources` reads them (its *The FSD Doc's comment threads*):
-  `python devtools/book.py fsd-threads`, or the Drive connector's `read_file_content` with
-  `includeComments: true` and `python devtools/skills/fsd_comments.py <json>`. Never an old export.
+- **The live threads, every one, read only.** Today's `requirements/fsd/comment-threads - <date>.md`,
+  if `/book:check-sources` saved one (a delta is not enough: it holds only the threads new or replied to
+  since the last read); otherwise the
+  Drive connector's `read_file_content` with `includeComments: true`, then
+  `python devtools/skills/fsd_comments.py <json> --since 1970-01-01 --out <scratch>` and read
+  `<scratch>/fsd-comments-all.txt`. Never `fsd-threads --save` here (it writes into `requirements/`), and
+  never an old export. A Book before 1.7.0 has no `devtools/skills/`: `/book:upgrade` brings it.
+- **The States `/book:check-sources` proposed**, when it ran today: its lists of what to post, what to ask
+  the BA to add to the text and which threads to resolve are this skill's starting point — start from
+  them, do not derive them again.
 - **The questions**: `docs/open-questions.md` and `docs/archive/questions-resolved.md`.
 - **The evidence**: decisions recorded in the Book, each plan's Tasks and the requirements register
   (`docs/requirements/`) for what is built, the release notes for what reached a test release, and the
@@ -36,17 +45,22 @@ or to a question record happens after the person says yes to the list that names
 
 ## 2. Decide each thread
 
-For each thread, and each open or resolved question, one action with its evidence:
+For each question, by its **State** (`.claude/book/docs.md`, *Questions*), one action with its evidence:
 
-| Situation | Action |
+| State | Action |
 |---|---|
-| Answered, and the Book shows it done or decided | Reply with the outcome, then resolve |
-| Resolved, but the matter is back (a defect, a changed decision, a reopened question) | Reopen with a short reason |
-| Waiting on the client, nobody has followed up | Follow up |
-| Waiting on the client, a follow-up is already in the thread | Reply exactly **Reminder** |
-| An open question, or a decision the build needs, with no thread | New comment on its section; a question not yet in the ledger goes through `/book:raise` first |
-| A thread and its question disagree (one closed, one open; different answers) | Propose the question's change, or flag the conflict |
+| `OPEN · NOT POSTED` — no thread | New comment on its section (a question not yet in the ledger goes through `/book:raise` first) |
+| `OPEN · POSTED`, nobody has followed up | Follow up |
+| `OPEN · POSTED`, a follow-up is already in the thread | Reply exactly **Reminder** |
+| `ANSWERED · THREAD ONLY` — answered in the thread, not in the FSD text | Ask the BA to add the answer to the FSD text; **keep the thread open** |
+| `RESOLVED` (the highest `V<n>` says it) with **Thread resolved:** no | Reply with the outcome, then resolve |
+| A resolved thread whose matter is back (a defect, a changed decision) | Reopen with a short reason |
+| A thread and its question disagree (one closed, one open; different answers) | Flag the conflict under **Needs clarification** |
 | Current and correct | No action |
+
+**States are `/book:check-sources`'s to set.** This skill changes only a question's **Posted** (date and
+thread id) and **Thread resolved** after acting; a State that looks wrong goes under **Needs
+clarification**, for check-sources' next run.
 
 An assumption or a Recommendation is not an answer. Where the evidence is unclear or two sources disagree,
 propose no resolution: list it under **Needs clarification**.
@@ -69,7 +83,7 @@ Resolve: <section, the thread's first words> — evidence — the reply to post 
 Reopen: <section, thread> — evidence — the reply
 Follow up: <section, thread> — the wording ("Reminder" where a follow-up exists)
 New comments: <section> — why — the wording
-Questions: <Q id> — the change (resolve to the archive, reopen, link the thread, record the answer) — why
+Questions: <Q id> — the Posted or Thread resolved change — why
 Needs clarification: <item> — what conflicts or is missing
 No action: <threads or questions> — why
 ```
@@ -81,8 +95,10 @@ goes back to this step.
 
 - Post, resolve and reopen through the tool or service, where there is one. Without one, hand the person
   each approved item in order: the section, the thread's first words, the exact text.
-- Change `docs/open-questions.md` and its archive only as approved, in the shape `docs/CLAUDE.md` sets,
-  on a work branch; commit with `/book:commit` only when the person asks.
+- Change `docs/open-questions.md` only as approved (**Posted**, **Thread resolved**), in the shape
+  `.claude/book/docs.md` sets, on a `chore/docs-<slug>` branch cut with `--no-track` from `<base_ref>`
+  (`docs/CLAUDE.md`, *Which branch a doc change goes on*); commit with `/book:commit` only when the
+  person asks.
 - Never change the FSD's text, a requirement or any other document.
 
 ## 6. Verify

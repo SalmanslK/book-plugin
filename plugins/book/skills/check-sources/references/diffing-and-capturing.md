@@ -2,77 +2,59 @@
 
 Loaded by [`../SKILL.md`](../SKILL.md) only once Phase 2's fingerprint says a source moved.
 PDF reading follows [Reading the FSD](../../fact-check/references/reading-the-fsd.md): print,
-never write — the guard refuses `pdftotext` with an output file.
+never write — the guard refuses `pdftotext` with an output file. The scripts below are the
+project's, in `devtools/skills/`; a Book before 1.7.0 has none — `/book:upgrade` brings them.
 
-## Text documents and PDFs — fingerprint by counts
+## Between captures: the delta command does it
 
-`$OLD` is the committed `V<n>.pdf`; `$NEW` is the download, saved in the session's scratchpad
-(never in the repository) until Phase 4 captures it. Compare page count, line count and total
-characters, without writing either extraction (paragraph and table counts, where the two
-extractions keep them, corroborate):
+Before the capture day, or once the week's capture is taken, `python devtools/book.py requirements delta --pdf <the download>` (SKILL.md,
+Phase 4) compares the download with our newest `V<n>` — or the delta after it — and prints the sections
+that moved. Its output is the fingerprint and the diff; read its *Sections the text changed in* and its
+*Text diff*, and skip the rest of this page to *Reading the diff*.
 
-```bash
-for f in "$OLD" "$NEW"; do echo "pages $(pdftotext -raw "$f" - | tr -cd '\f' | wc -c)"; pdftotext -raw "$f" - | wc -lc; done
+## On the capture day: one script for counts, sections and the diff
+
+`OLD` is the committed `V<n>.pdf`; `NEW` is the download, saved in the session's scratchpad (never in
+the repository) until Phase 4 captures it:
+
+```
+python devtools/skills/fsd_diff.py "<OLD>" "<NEW>" --out <scratch>
 ```
 
-A headless run in the default mode refuses this loop: run it in an interactive session, or with
-`pdftotext`, `tr` and `wc` allowed (the plugin's README, *Headless runs*).
+It writes into `<scratch>`: `old.txt` and `new.txt` (`pdftotext -raw`), `sections.txt` — every body
+heading whose line count or title changed, table-of-contents lines and front matter left out — and
+`body.diff`, with page numbers stripped. **Identical counts and an empty `body.diff` mean the text has
+not moved** — say so and go on (the threads may still have: SKILL.md, Phase 1).
 
-Every count matching means that source almost certainly has not moved — say so and go on. **`-raw`,
-not `-layout`**, when comparing: `-raw` keeps reading order; `-layout` scrambles merged table cells.
+**A metadata move is what to act on, not the table of contents.** A contents page can match exactly
+while the Doc grew inside existing sections. When `modifiedTime` moved since the last capture, run the
+script even if the page count is the same.
 
-## When a live connector is available
+## Reading the diff
 
-**The table of contents is not sufficient on its own.** V7's TOC matched V6 exactly — 192/192
-entries, same titles, same page numbers — while the live Doc had grown by 10,268 bytes inside two
-existing sections. **`modifiedTime` and `fileSize` moving is what to act on.** If either moved
-since the last capture, pull the full live content and diff it against the previous live pull if
-one is saved from an earlier session, otherwise against the last committed `V<n>.pdf` — noisier
-(different extraction, different line-wrapping) but it still catches a real content difference.
-Save each live pull's text in the session's scratchpad (it is the connector's own tool output,
-not a `pdftotext` file), then:
-
-```bash
-git diff --no-index --unified=1 "<scratchpad>/fsd-live-previous.txt" "<scratchpad>/fsd-live-current.txt"
-```
-
-## The diff
-
-```bash
-diff -U2 <(pdftotext -raw "$OLD" -) <(pdftotext -raw "$NEW" -)
-```
-
-**Expect noise.** Page numbers extract inline, so a paragraph shifting across a page boundary shows
-as a two-line move with no content change — roughly two-thirds of the raw diff. Read past it.
-
-**Measure section sizes as well as reading the diff.** Count the lines between each body heading
-and the next, in both versions. The diff alone under-reports scale and hides removals:
-
-- **A section that grew from 1 line to 171 looks like an unremarkable run of additions.** V4's
-  largest change — §2.13.8 going from an empty heading to a full specification — was first
-  written up as a *rename*.
-- **A section that shrank is invisible.** V4 deleted a rule from §2.13.6 that nothing in the
-  hunks made stand out.
-- **"Nothing outside §X moved" is a claim to verify, not to infer.** V4 also changed §2.12.3,
-  which the first pass missed while asserting the opposite.
-
-**Match headings in the body, not the table of contents** — filter out lines with `....` and skip
-the front matter, or every section looks empty.
+- **Expect noise.** A paragraph that shifts across a page boundary shows as a move with no content
+  change. Read past it; a reordered table row is usually `pdftotext`, so confirm it against the Doc's
+  own text (`fsd_comments.py --out` writes it as `fsd-live-doc.txt`) before recording it.
+- **Read `sections.txt` as well as the diff.** A section that grew from one line to a hundred reads as
+  an unremarkable run of additions; a section that shrank is nearly invisible in hunks. The sizes show
+  both.
+- **"Nothing outside §X moved" is a claim to verify**, not to infer: check it against `sections.txt`.
+- **A heading inserted renumbers the ones after it** — note it; it is a rename list, not new scope.
 
 Sort real changes into the categories `docs/project.md` Part 3 uses:
 
 1. **New requirements** — sections that did not exist
 2. **Corrections to wrong text** — a rule whose meaning changed
 3. **Renames and rewording** — same meaning, different words
-4. **What did *not* change** — especially sections we are waiting on. **"§2.13.10 is still empty"
-   is a finding**, and the one that affects the schedule.
+4. **What did *not* change** — especially sections we are waiting on. **"§x is still empty" is a
+   finding**, and the one that affects the schedule.
 
 ## Capturing the download
 
-**Decode straight to disk, never through an intermediate text file.** A Google Doc's PDF export
-comes back as base64 in the tool result; write it with a script that reads the tool's own saved
-JSON output and decodes directly to the destination path. Re-pasting base64 through the Write tool
-once produced a file with the right byte count that failed to unzip with a bad CRC.
+**Decode straight to disk, never through an intermediate text file.** A Doc's PDF export comes back
+from a connector as base64 in the tool result: write it with a script that reads the tool's own saved
+output and decodes directly to the destination path. Re-pasting base64 by hand can produce a file with
+the right size and broken content.
 
-**Verify every capture:** a PDF must open with `pdftotext … -`, an `.xlsx` must unzip cleanly,
-and the specific text the diff found must be present in the saved file.
+**Verify every capture:** a PDF must open with `pdftotext … -`, an `.xlsx` must unzip cleanly, and the
+specific text the diff found must be present in the saved file.

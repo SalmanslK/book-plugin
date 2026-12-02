@@ -20,15 +20,14 @@ this skill keeps it.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`book init` set it from the base-branch answer). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
 *An older Book?* A Book before 1.7.0 has no `devtools/skills/`, where the scripts this skill runs live: say `/book:upgrade` brings them, and stop.
 
 ## Before you start: this Book has the fe-guides pack
 
 Read `[book] packs` in `devtools/factory/factory.toml`. **If it does not name `fe-guides`, stop**: say in one
 line that this Book did not install the fe-guides pack, so it has no front-end integration guides for this skill,
-and do nothing else. (A Book before v1.3.0 may lack `[book] packs`: then the pack is installed when
-`devtools/checks/check-fe-guides.py` exists.)
-
+and do nothing else. 
 ---
 
 ## The contract
@@ -51,27 +50,13 @@ and do nothing else. (A Book before v1.3.0 may lack `[book] packs`: then the pac
 
 ---
 
-## Why rclone, and why not the Drive connector
+## Why rclone, never the Drive connector
 
-The `claude.ai Google Drive` connector can create a Doc from Markdown, read one
-back, and — as of its last tool-list check — rename, move and trash
-one (`update_file` takes only `title` and `parentId`; `trash_file` exists). What
-it still cannot do is **replace a Doc's content**: there is no call that writes
-into an existing id. "Update" through it therefore means creating a second Doc
-beside the first — the old URL goes stale, the folder fills with near-duplicates,
-and someone has to clean up by hand. That is the opposite of the contract, so
-**do not reach for the connector to publish**, even for one guide, even when
-rclone is not set up yet. Set rclone up instead; it is a two-minute job
-([setup](references/setup-and-troubleshooting.md#one-time-setup-per-developer)).
-The connector is fine for the read-only half of the job — listing the folder by
-`parentId`, reading a banner with `read_file_content` — and for nothing else.
-Re-check its tool list before trusting this paragraph; it has grown once already.
-
-**rclone** talks to the Drive API with an OAuth token in the developer's own name.
-It imports `text/markdown` as a native Google Doc, updates an existing Doc when
-the name matches, and renames server-side. All three were proven on a real
-folder, id preserved throughout; tables, code fences and headings
-survive the round trip intact.
+The Drive connector cannot replace a Doc's content: "updating" through it makes a second Doc, the old
+URL goes stale and the folder fills with duplicates. **Publish only through rclone** (it imports Markdown
+as a Doc, updates a Doc of the same name in place and renames server-side, keeping the id); set it up
+first ([setup](references/setup-and-troubleshooting.md#one-time-setup-per-developer)). The connector is
+for reads only — listing the folder, reading a banner.
 
 ---
 
@@ -87,8 +72,7 @@ does not explain stops the publish: tell the user what failed, and publish nothi
 
 ## Running it
 
-Everything mechanical is in
-[`Publish-FeGuidesToDrive.ps1`](Publish-FeGuidesToDrive.ps1) beside this file
+Everything mechanical is in the project's `devtools\skills\Publish-FeGuidesToDrive.ps1`
 (`Get-Help devtools\skills\Publish-FeGuidesToDrive.ps1 -Detailed` from the repository root, for its parameters). The
 skill's own work is the part a script cannot do: **deciding which existing Doc is
 which guide, and getting the user's agreement before anything is renamed.**
@@ -96,23 +80,24 @@ which guide, and getting the user's agreement before anything is renamed.**
 ### Step 1 — Stand on the branch you mean to publish
 
 The banner in every Doc names the commit it was published from, and repository
-links inside the Docs point at that branch in Bitbucket. **Publish from `dev`**
-unless the user has asked for a preview of a feature branch — the FE team reads
+links inside the Docs point at that branch in Bitbucket. **Publish from the base branch**
+(`<base_ref>`) unless the user has asked for a preview of a feature branch — the FE team reads
 these Docs as the integration branch's truth, and a guide for an unmerged
 endpoint is a promise the API does not keep yet.
 
 The script refuses a dirty `docs/fe-integration-guides/` (the banner would name a
 commit the content does not match) and prints a warning when the ref is not
-`dev`. If the working tree is on something else, or another session is using it,
+the base branch. If the working tree is on something else, or another session is using it,
 **do not switch branches under them** — pass **`-Worktree -WorktreeRoot <root>`**.
-The script fetches `origin`, adds a detached worktree at `origin/dev` in
-`<root>\<repository name>\fe-guides-dev-<time>`, publishes from it and removes it at
+The script reads `base_ref`, fetches `origin`, adds a detached worktree at it in
+`<root>\<repository name>\fe-guides-<base branch>-<time>`, publishes from it and removes it at
 the end, whether the publish worked or not (a removal that fails is printed with the
 path); the checkout it is run from is never switched or changed. `<root>` is where the
 person's own instructions put worktrees; with none named, ask. Add `-WhatIf` to see the
 path and the git commands without running any of them.
 
-A detached worktree at `origin/dev` is recognised as `dev`. **A dry run does not
+A detached worktree at `<base_ref>` is recognised as the base branch (a Book at 1.7.7 or earlier hard-codes
+`origin/dev` in the script: `/book:upgrade` first if the base is another branch). **A dry run does not
 need the worktree** — run it from wherever the tree is; its verdict is about that
 branch's guides, which is usually what the question means.
 
@@ -210,7 +195,8 @@ and the table with those guides showing `renamed, would update`.
 ### Step 4 — Publish
 
 **First the dry run, then a yes.** Publishing overwrites the FE team's Google Docs, edits made in a Doc
-included. Run the command below with `-DryRun` first, show its table (each guide: create, update or
+included. Run the command below with `-DryRun` first — or reuse Step 3's dry-run table when nothing has
+changed since it ran — show its table (each guide: create, update or
 current), and run it for real only on the person's yes in this turn.
 
 ```powershell
@@ -255,11 +241,9 @@ cause is fixed; never report it as published.
 
 ## Do not
 
-- **Do not publish through the Drive connector, and do not create a Doc "just
-  this once" by another route.** It cannot update, so every such Doc is a
-  future duplicate with a URL nobody can reconcile.
+- **Do not create a Doc "just this once" by another route** (*Why rclone*, above).
 - **Do not merge FE edits found in a Doc into the upload.** Repo wins. If their
-  edit is right, it is a defect or a BA question — log it where `CLAUDE.md` says,
+  edit is right, it is a defect or a BA question — log it with `/book:raise`,
   fix the guide in the repository through a PR, then publish. If it is wrong,
   the next publish overwrites it, and the banner told them it would.
 - **Do not rename anything without showing the user the map first**, and do not
@@ -276,6 +260,6 @@ cause is fixed; never report it as published.
 
 - Hand the report's URLs to the FE team; a renamed Doc keeps its URL.
 - Unmatched Docs and `… (copy)` duplicates: the person decides and trashes them by hand.
-- A guide found wrong while publishing: fix it in the repository first (a defect row if the
+- A guide found wrong while publishing: fix it in the repository first (`/book:raise defect` if the
   code is wrong), then publish again.
-- **In a flow** (`/book:flow`): `new-fsd-revision` → `/book:progress`; `finish-feature` → `/book:progress`; `after-merge` → `/book:check-sources`; `guides-drift` → `/book:write-for`.
+- **In a flow** (`/book:flow`): `new-fsd-revision` → `/book:progress`; `finish-feature` → `/book:progress`; `after-merge` → `/book:check-sources`; `guides-drift` → done.

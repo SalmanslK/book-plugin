@@ -12,13 +12,15 @@ You are writing **one QA build's release notes**: a dated snapshot of what that 
 and the front-end team. It is a record, like the archive: **once merged it is never edited.** A later
 correction goes in the next build's notes.
 
+*The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`book init` set it from the base-branch answer). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
 
 **Your first deliverable is a draft, not a file.**
 
 ## Before you start: this Book has the fe-guides pack
 
-Read `[book] packs` in `devtools/factory/factory.toml`. **If it does not name `fe-guides`, stop**: say in one
+Read the packs with `python devtools/book.py config --json book.packs`. **If they do not name `fe-guides`, stop**: say in one
 line that this Book did not install the fe-guides pack, so it has no front-end integration guides for this skill,
 and do nothing else. (A Book before v1.3.0 may lack `[book] packs`: then the pack is installed when
 `devtools/checks/check-fe-guides.py` exists.)
@@ -31,10 +33,12 @@ The build is `<n>`, given by the person (`/book:release-notes 12`). The range is
 commit this build deploys**:
 
 - **The last QA build:** the commit the previous `docs/release-notes/qa-build-<n-1>.md` names in its
-  header; else a tag or deploy record for that build (`git tag --list "qa-*"`, the deploy log the
-  deploy skill writes, if this Book has one). **None found: ask.** Never guess a start.
-- **This build:** the commit the person names, else `origin/<base>` after `git fetch`. State both
-  commits in the header.
+  header; else a tag (`git tag --list "qa-*"`), or the commit QA runs now — `python devtools/book.py
+  deploy status --target qa` with the deploy pack (it says when it is the ledger's record, not a live
+  read). **None found: ask.** Never guess a start.
+- **This build:** the commit the person names, else `<base_ref>` after `git fetch`. State both
+  commits in the header. The commit deployed is this one plus the notes' own merge, which adds only
+  the notes.
 - No earlier notes at all: this is the first build. Say so, and ask whether to cover everything merged
   or a start the person names.
 
@@ -82,10 +86,12 @@ Show the draft and **stop for approval**.
 - **What:** `docs/release-notes/qa-build-<n>.md`, exactly the approved draft. A file for that build
   already merged is never rewritten: say so and stop.
 - **Verify:** `python devtools/checks/check-book.py`.
+- **Land it:** `/book:commit`, then `/book:ship` — the push and the pull request only when the person
+  asks. The notes merge before the build is deployed.
 
 ## What next
 
 - The FE guides changed in this build: **`/book:publish-guides`**, so the Drive copy matches.
 - A short summary for a PM or the client: **`/book:write-for <reader>`**.
-- A gap found while writing that has no defect or question yet: record it the day it is found.
-- **In a flow** (`/book:flow`): `qa-build` → `/book:deploy`.
+- A gap found while writing that has no defect or question yet: **`/book:raise`** the day it is found.
+- **In a flow** (`/book:flow`): `qa-build` → `/book:deploy` (once the notes are committed and shipped).

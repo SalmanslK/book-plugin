@@ -6,7 +6,9 @@ description: >
   of two disagreeing sources is right (book:check-consistency, book:check-docs).
 ---
 
+*The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`book init` set it from the base-branch answer). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
 *An older Book?* A Book before 1.7.0 has no `devtools/skills/`, where the scripts this skill runs live: say `/book:upgrade` brings them, and stop.
 
 You are gardening this repository's documentation: **minimum sufficient content
@@ -40,23 +42,22 @@ job, not this one's.
 
 ## Scope
 
-Everything under `docs/` (per `CLAUDE.md`'s ownership table) plus `CLAUDE.md`
-itself and `README.md`. A change to a `CLAUDE.md` file needs an owner's approval
-(CLAUDE.md, *Git*) and the guard asks first: propose it in the
-report, never apply it as a safe trim. **Not** `requirements/`
-(read-only: CLAUDE.md, *Layout*). **Not** `docs/archive/` — historical by
+Everything under `docs/` (per the ownership tables: the Book's in `.claude/book/rules.md`, the packs'
+rows, the project's `CLAUDE.md`) plus `CLAUDE.md` itself and `README.md`. A change to a `CLAUDE.md`
+file needs an owner's approval (the Book's rules, *Git*) and the guard asks first: propose it in the
+report, never apply it as a safe trim. **Not** `.claude/book/*.md` — the Book's own, never edited in a
+project; a finding there is for the Book upstream. **Not** `requirements/` (read-only). **Not** `docs/archive/` — historical by
 definition; check only that it still reads as superseded, don't compress it.
 **Not** application code, and no code changes even if a doc turns out to describe
 dead behaviour — that's a `book:update-docs` or `book:check-docs` finding, not a
 license to touch `src/`.
 
-Sources of truth, highest first: [`book:check-docs`'s Phase 4](../check-docs/SKILL.md#phase-4--weigh-the-evidence)
-— the FSD, dated answers, then approved plans and `docs/architecture.md`, then the code.
+Sources of truth, highest first: [`book:check-docs`'s Phase 4](../check-docs/SKILL.md#phase-4--weigh-the-evidence).
 Use the order only to judge whether a *doc* statement is still current — never
 to rewrite the FSD or the code.
 
 **Pick the documents before reading.** Named documents, or a folder: those.
-"The docs" with nothing named: start from `python3 devtools/checks/check-book.py`
+"The docs" with nothing named: start from `python devtools/checks/check-book.py`
 — its size warnings and the largest live documents are where density is lost —
 and say which documents you took. A whole-set pass is the exception, asked for.
 
@@ -68,7 +69,7 @@ and say which documents you took. A whole-set pass is the exception, asked for.
 
 Read every in-scope document in full — skimming misses both duplication and the
 sentence that justifies keeping something. For each, record its owner topic per
-`CLAUDE.md`'s ownership table, and check it against a two-line test: *what is
+the ownership tables, and check it against a two-line test: *what is
 this document's one job, and would that job survive if this document vanished?*
 A document with no clear job, or one already covered by its owner elsewhere, is
 itself a finding.
@@ -122,7 +123,7 @@ not `REMOVE`. [*What must survive*](../update-docs/SKILL.md#what-must-survive-no
 (open questions, requirements history, `[PROPOSED]`/`[DEFERRED]` markers, the
 `docs/archive/` record, trade-offs, warnings) is binding here.
 
-### Phase 4 — Optimize (only after the person approves the report)
+### Phase 4 — Optimize (after the person approves the report; asking for `optimize` is the approval for the *Apply directly* column)
 
 **Where the edits go.** A trim is a general refresh, never on a feature branch
 (docs/CLAUDE.md, *Which branch a doc change goes on*): check `git branch --show-current` before
@@ -136,12 +137,12 @@ for the person's answer. For each:
   Prefer a table or list over prose when the content is enumerable.
   Reduce repeated examples to the one that earns its place; the rule can stand
   without a worked example if it's already unambiguous.
-- **Merge** into whichever side already owns the topic per `CLAUDE.md`'s
-  ownership table (or, absent a ruling there, whichever is more complete); leave
-  a reference in the other, don't leave two full copies.
+- **Merge** into whichever side already owns the topic per the ownership tables or a
+  `/book:check-consistency` pass that named the owner; with no owner named, route it to `/book:check-consistency` to name one — never pick the more complete side yourself — then trim the copy and
+  leave a reference in the other, don't leave two full copies.
   Deleting the losing side outright when it also carried nuance the winner
-  lacks is a `book:check-consistency` job (reconciling *content*, not just removing
-  the duplicate) — flag it there instead of quietly dropping the nuance.
+  lacks is `book:check-consistency`'s call (reconciling *content*, not just removing
+  the duplicate): ask it to reconcile first, then trim, rather than quietly dropping the nuance.
 - **Move** to the correct owner; leave a link behind, not a stub copy.
 - **Remove** only what Phase 3 confirmed obsolete/derivable/diary — delete
   outright, don't comment out, but see "Do not delete" below for history that
@@ -161,7 +162,7 @@ labelled as history is the point, not a violation of "remove what's dead".
 |---|---|
 | Compressing verbose prose without cutting a claim | Removing a full section, even if it looks diary-only |
 | Fixing a broken/misdirected internal link | Merging or splitting documents |
-| An exact duplicate paragraph with an obvious canonical home | Anything touching `requirements/` interpretation |
+| An exact duplicate paragraph whose owner a table or `/book:check-consistency` names | Anything touching `requirements/` interpretation |
 | Moving a passage to its stated owner, leaving a link | A `REVIEW` item — route it, don't resolve it yourself |
 
 ### Phase 5 — Validate
@@ -169,12 +170,13 @@ labelled as history is the point, not a violation of "remove what's dead".
 After applying changes (a trim keeps every claim — it does not re-check claims
 against the FSD or the code; that is `book:check-docs`):
 
-1. **Run the tools, both must pass.**
-   `python3 devtools/skills/heading_guard.py --claims` (exit 2: it could not read git or the `--since`
-   ref — nothing was compared, never a pass) —
+1. **Run the tools before committing** (or with `--since <base_ref>` after):
+   `python devtools/skills/heading_guard.py --claims` (exit 2: it could not read git or the `--since`
+   ref — nothing was compared, never a pass; exit 1 is expected **only** for `LOST` lines you name
+   below as approved) —
    every heading, id, link target and number the changed files held before still
    there, moves between changed files included — and
-   `python3 devtools/checks/check-book.py` (links, anchors, owners, history). Each
+   `python devtools/checks/check-book.py` (links, anchors, owners, history). Each
    `LOST` line is either an approved `REMOVE`/`MOVE` you name in the report, or put back.
 2. **Re-read only the passages whose claim changed** — reworded rather than cut,
    merged, or a `REMOVE` — against the text they replaced: the tools see the same ids
@@ -220,7 +222,7 @@ convenient tag.
 | Invocation | Does |
 |---|---|
 | `/book:trim` or `/book:trim audit` | Phases 1–3 and the report. Changes nothing; ends by asking what to apply |
-| `/book:trim optimize` | Phases 1–6: applies the *Apply directly* column on a `chore/docs-<slug>` branch, asks before the rest. Asking for `optimize` is the approval Phase 4 needs |
+| `/book:trim optimize` | Phases 1–3 and the report, then Phases 4–6 for the *Apply directly* column only, on a `chore/docs-<slug>` branch; the person sees the report first, and every *Ask first* item waits for their word. Asking for `optimize` is the approval for the *Apply directly* column only |
 
 Drift against the FSD or the code is not a trim: route it to `/book:check-docs`.
 
@@ -239,6 +241,6 @@ that's why `REVIEW` exists, and why it's never a shortcut to skip.
 
 - `REVIEW` items routed to `/book:check-docs`, `/book:check-consistency` or `/book:check-sources` —
   run those next.
-- Edits made: commit them on the `chore/docs-<slug>` branch; its pull request opens only
-  when the person asks (CLAUDE.md, *Git*).
+- Edits made: `/book:commit` on the `chore/docs-<slug>` branch, then `/book:ship`; its pull request
+  opens only when the person asks (CLAUDE.md, *Git*).
 - **In a flow** (`/book:flow`): `docs-health` → `/book:check-guides`.

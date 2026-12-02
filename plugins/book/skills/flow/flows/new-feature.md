@@ -5,7 +5,7 @@
 
 ## Steps
 
-1. `/book:check-sources` — is the section current?.
+1. `/book:check-sources` — is the section current?
 2. `/book:plan` — the template, the FSD sections, the feature-index row, the Tasks.
 3. `/book:outline-api` — the plan's API section, from the wireframes and the FSD.
 4. `/book:fact-check before-build` — each requirement's id and the test that must prove it; the plan's tasks cite the ids.
@@ -15,7 +15,7 @@
 
 ## Loops
 
-- ⟲ steps 2–6 while questions come back answered.
+- ⟲ steps 2–6 while questions come back answered, at most 3 rounds.
 
 ## Done when
 

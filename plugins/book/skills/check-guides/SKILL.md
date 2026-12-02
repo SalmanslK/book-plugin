@@ -8,6 +8,7 @@ description: >
 allowed-tools: Read, Grep, Glob
 ---
 
+*The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
 *An older Book?* A Book before 1.7.0 has no `devtools/skills/`, where the scripts this skill runs live: say `/book:upgrade` brings them, and stop.
 
@@ -25,9 +26,7 @@ the truth, prove it, and say so.
 
 Read `[book] packs` in `devtools/factory/factory.toml`. **If it does not name `fe-guides`, stop**: say in one
 line that this Book did not install the fe-guides pack, so it has no front-end integration guides for this skill,
-and do nothing else. (A Book before v1.3.0 may lack `[book] packs`: then the pack is installed when
-`devtools/checks/check-fe-guides.py` exists.)
-
+and do nothing else. 
 ---
 
 ## What is compared with what
@@ -37,7 +36,7 @@ and do nothing else. (A Book before v1.3.0 may lack `[book] packs`: then the pac
 | Routes, permissions, request fields | `docs/api/api-contracts.md` (generated from the source) | the code |
 | Response fields and example keys | the contracts' *Response schemas*, then the source's identifiers | the code |
 | Error codes, limits, defaults | the source | the code |
-| Behaviour and rules | *Resolved* in `docs/open-questions.md`, then the feature's plan | the FSD, through those |
+| Behaviour and rules | *Resolved* in `docs/open-questions.md`, then *Answered, waiting for the FSD text* (an answer not yet in the FSD: the guide says so), then the feature's plan | the FSD, through those |
 | What every module does the same way | `docs/fe-integration-guides/api-conventions.md` | that file |
 | A defect or question it cites | `docs/defects.md`, `docs/open-questions.md` and their archives | those files |
 | What the front end asked for | `docs/api/fe-api-coverage.md` | the FE contract in `requirements/` |
@@ -46,7 +45,7 @@ and do nothing else. (A Book before v1.3.0 may lack `[book] packs`: then the pac
 owns that. A guide that agrees with the code but maybe not with the FSD is listed for `/book:fact-check`, never
 "fixed" here.
 
-*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`origin/dev` unless the project set another). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
+*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`book init` set it from the base-branch answer). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
 
 **Read from `<base_ref>`** (`git fetch origin` first), never the working tree: the guides are
 published from what has merged, and a dirty checkout hides drift. State the commit in the report. In Git
@@ -54,7 +53,7 @@ Bash on Windows, `git show <base_ref>:<path>` needs `MSYS_NO_PATHCONV=1` in fron
 rewritten and git says *unknown revision*; the script calls git directly and is unaffected.
 
 `requirements/` is read-only evidence. A guide is never edited to match the FSD where the code differs:
-that is a code finding (a `defects.md` row, or `/book:fact-check`), not a guide fix.
+that is a code finding (`/book:raise defect`, or `/book:fact-check`), not a guide fix.
 
 ---
 
@@ -64,11 +63,15 @@ that is a code finding (a `defects.md` row, or `/book:fact-check`), not a guide 
 python devtools/skills/guides_check.py --ref <base_ref> [--json]
 ```
 
-Exit 2 is could not check, never a pass: the ref does not resolve, or this checkout's ledger or
-guide code differs from the ref's (fetch, or check out the ref, and run it again).
+Run it from the project's root: the script is the project's `devtools/skills/` copy. **Exit 2 is could
+not check, never a pass**: the ref does not resolve, this checkout's ledger or guide code differs from the
+ref's (fetch, or check out the ref, and run it again), a file or ledger heading is missing, a setting is
+malformed, `source_files` match nothing, or git failed. Stop and say so; never report a guide CURRENT
+from a run that did not finish. Settings are read at the same ref as the guides.
 
-Also run `python devtools/checks/gen-api-contracts.py --check` where the stack has a generator: a stale
-`api-contracts.md` makes every route comparison wrong.
+**The dotnet pack only:** also run `python devtools/checks/gen-api-contracts.py --check`, on a clean
+checkout of `<base_ref>` — it checks the working tree, not the ref. A stale `api-contracts.md` makes every
+route comparison wrong.
 
 The script prints, per guide, **candidates, never verdicts**:
 
@@ -96,18 +99,14 @@ And once, for all guides:
 - **`C-UNPARSED`**: a route registration in a source file no contracts row names. Every route check is
   blind to it. `not checked` means `[fe_guides] route_calls` is unset for this stack: say so.
 - **`E-UNNAMED`**: error codes the source returns that no guide names, less `[fe_guides]
-  internal_error_codes` in the settings (`python devtools/book.py config --json`, from Book 1.6: `factory.toml`
-  over the Book's defaults; codes no route can return, each with a reason).
+  internal_error_codes` in the settings (`python devtools/book.py config --json`; codes no route can
+  return, each with a reason).
   A stale entry there (it matches no code) is listed too.
 - **Response fields:** whether the contracts carry *Response schemas*. Without them, sample the response
   shapes in Step 2 and say they were sampled, not checked.
 - **Coverage** against `fe-api-coverage.md`: **not applicable** until the FE sends a contract. Report it
   that way, never as *passed*.
 
-Run it from the project's root: the script is the plugin's, the project is the current directory's git top
-level. **Exit 2 means it could not check** (a missing file or ledger heading, a malformed setting, `source_files`
-that match nothing, a git failure). Settings are read at the same ref as the guides (from Book 1.6, `factory.toml` merged over the Book's defaults by the project's `book_config.py`). Stop and say
-so; never report a guide CURRENT from a run that did not finish.
 
 ## Step 2 — Read what it flagged, and the behaviour
 
@@ -124,7 +123,8 @@ settles them:
    every default it promises (an omitted filter, sort or page size): search the code for the constant (the
    Grep tool). These go
    stale silently and cost nothing to check.
-5. **Rules** a guide states as decided: is there a *Resolved* entry or a plan decision? A rule found only
+5. **Rules** a guide states as decided: is there a *Resolved* entry or a plan decision? One under
+   *Answered, waiting for the FSD text* is decided but not yet in the FSD: the guide may state it, saying so. A rule found only
    in a chat or the archive is not in force.
 6. **`E-UNNAMED`:** for each code, can a client receive it? One a route returns belongs in a guide
    (missing); one no route can return goes into `[fe_guides] internal_error_codes` with its reason,
@@ -153,7 +153,7 @@ Each with **evidence on both sides (file:line)**, the fix in one sentence, and a
 | **Low** | a *Last checked* line, the table's shape, wording, a link |
 
 **3. Findings that are not the guides'**: a generator gap (`C-UNPARSED`), code that disagrees with a
-decision, a contracts file that claims more than it holds. Each named for its owner (a `defects.md` row,
+decision, a contracts file that claims more than it holds. Each named for its owner (`/book:raise defect`,
 `/book:check-docs`, `/book:fact-check`), never fixed here.
 
 **Then stop.** A *Last checked* move on a guide that is otherwise CURRENT may be listed as "proposed,
@@ -169,13 +169,13 @@ trivial", and is still applied only on approval.
   YYYY-MM-DD (<commit>)` to the commit you checked against.
 - **A route, request or permission changed in the guide** but not in the code means you are documenting
   something the contracts do not show. Stop: that is a code change, not a guide fix.
-- **Verify:** `python devtools/checks/check-book.py`, `python devtools/checks/check-fe-guides.py`, and the
+- **Verify:** `python devtools/checks/check-book.py`, `python devtools/checks/check-fe-guides.py --base <base_ref>` (`config --json base_ref`), and the
   script again: every approved finding gone, nothing new.
-- **A confirmed defect** (the code is wrong, not the guide) gets its `defects.md` row the day it is found.
+- **A confirmed defect** (the code is wrong, not the guide): `/book:raise defect` the day it is found.
 
 ## What next
 
 - Guides changed and merged: **`/book:publish-guides`**. The FE team reads Drive, not the repository.
 - A guide agrees with the code, but the code may not agree with the FSD: **`/book:fact-check <module>`**.
 - A requirement looks moved: **`/book:check-sources`**.
-- **In a flow** (`/book:flow`): `new-fsd-revision` → `/book:publish-guides`; `answers-arrived` → done; `finish-feature` → `/book:update-docs`; `docs-health` → done; `guides-drift` → `/book:publish-guides`; `qa-build` → `/book:release-notes`.
+- **In a flow** (`/book:flow`): `new-fsd-revision` → `/book:publish-guides`; `answers-arrived` → `/book:sync-threads`; `finish-feature` → `/book:update-docs`; `docs-health` → done; `guides-drift` → fix the guides, on approval, then `/book:publish-guides`; `qa-build` → `/book:release-notes`.

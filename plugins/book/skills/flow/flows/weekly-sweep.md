@@ -5,8 +5,10 @@
 
 ## Steps
 
-1. `/book:check-sources all` — every source, one verdict.
-2. For each source that moved: `new-fsd-revision`, `answers-arrived` or `qa-artifacts-changed`.
+1. `/book:check-sources all` — every source, one verdict. On the capture day it captures each
+   moved source and reconciles the week's deltas; before it, a moved source gets a delta instead.
+2. For each source that moved: `new-fsd-revision`, `answers-arrived` or `qa-artifacts-changed` —
+   from the delta between captures, or from the capture and what its reconcile says no delta had.
 3. `/book:progress` — if a question or task moved.
 
 ## Done when

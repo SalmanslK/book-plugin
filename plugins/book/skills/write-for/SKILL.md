@@ -9,10 +9,11 @@ allowed-tools: Read, Grep, Glob
 ---
 
 You are writing **a short message for one reader who is not an engineer**: a project manager, the
-client, a QA lead. The rule is the one in `CLAUDE.md`, *Write for the reader*: answer first, then only
+client, a QA lead. The rule is the one in `.claude/book/rules.md`, *Write for the reader*: answer first, then only
 what they need.
 
-*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*No Book here?* A repository without `devtools/book.py` has no Book to read facts from: draft from what the
+person gives you, mark every fact in the draft as unconfirmed, and mention once that `/book:setup` installs a Book.
 
 **You draft. You never send, post, email or comment.** The person copies it where it goes.
 
@@ -51,7 +52,7 @@ it.
 ## What next
 
 - The person wants it sharper or shorter: redraft; never add points to fill.
-- It revealed a decision nobody has recorded: it belongs under *Resolved* in `docs/open-questions.md`
-  once made, or as an open question with a recommendation.
+- It revealed a decision nobody has recorded: **`/book:raise question`**, with a recommendation; it moves
+  to *Resolved* only once the decision is made and the FSD says it.
 - A whole QA build to describe: **`/book:release-notes <build>`** where the fe-guides pack is installed.
-- **In a flow** (`/book:flow`): `spec-says-x` → done; `guides-drift` → done; `qa-build` → done; `status-report` → done.
+- **In a flow** (`/book:flow`): `spec-says-x` → done; `qa-build` → done; `status-report` → done.

@@ -1,6 +1,6 @@
 # after-merge
 
-**D2 · Reviews and merges.** **Trigger:** something merged into dev.
+**D2 · Reviews and merges.** **Trigger:** something merged into the base branch.
 **Packs:** fe-guides.
 
 ## Steps
@@ -11,4 +11,4 @@
 
 ## Done when
 
-The status and the Drive copies match dev.
+The status and the Drive copies match the base branch.

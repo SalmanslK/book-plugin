@@ -11,7 +11,9 @@ allowed-tools: Read, Grep, Glob
 
 # /book:raise defect | question | a list | close — each row written right
 
+*The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`book init` set it from the base-branch answer). "The base" below is that branch.*
 *An older Book?* A Book before 1.7.0 has no `devtools/skills/`, where the scripts this skill runs live: say `/book:upgrade` brings them, and stop.
 
 A defect or a question exists only once it is in its ledger: a finding left in a chat or a pull request
@@ -46,8 +48,9 @@ never guess a number. Re-run it just before the commit if the work took a while.
 
 - **What is wrong or open, in one or two sentences**, and **where**: the file and line, the route, the
   screen. Open the code; do not write from memory or from a grep hit alone.
-- **The FSD section** it breaks or leaves open, from the highest revision in `requirements/fsd/`. Quote
-  the words that matter. Infrastructure, CI, tests and code quality: "No FSD angle".
+- **The FSD section** it breaks or leaves open, from the highest revision in `requirements/fsd/` — or, for a
+  section a delta since it names, the delta's text, cited `V<n> + delta <stamp>`
+  ([reading the FSD](../fact-check/references/reading-the-fsd.md)). Quote the words that matter. Infrastructure, CI, tests and code quality: "No FSD angle".
 - **For a question:** the decision only someone outside can make, as **one closed question in plain
   words, with no section numbers**, and **your recommendation** (what gets built unless the answer says
   otherwise). Check *Resolved* first: an answered question is not asked twice.
@@ -71,18 +74,19 @@ never guess a number. Re-run it just before the commit if the work took a while.
 - The text short (about 600 characters): what is wrong, where, the FSD section. The investigation goes
   in the commit or the PR, not the row.
 
-**A question**, under *Still open* in `docs/open-questions.md`: a row in its summary table if the
-ledger keeps one, and a `#### Q<n> · <title>` section with `**Status:** OPEN · **Raised:** <date> ·
-**Area:** <topic>` — and, where the ledger keeps question States (a Book from 1.6), under it `**State:** OPEN ·
-NOT POSTED · **Posted:** — · **Answered:** — · **In FSD text:** not yet · **Thread resolved:** no` — the question, and the recommendation line, headed as the project sets it:
-`[book] recommendation_heading`, read with `python devtools/book.py config book.recommendation_heading`
-(from Book 1.6 the settings are `factory.toml` over the Book's defaults; `"**What we suggest:**"`, say), or
-`**Recommendation:**` when it sets none. Copy an existing question's heading if unsure. A plan
+**A question**, under *Still open* in `docs/open-questions.md`, in the ledger's own shape (its
+*The open questions in full* says it): a row in its summary table if the ledger keeps one, then a
+`#### Q<n> · <title>` heading; `**State:** OPEN · NOT POSTED · **Posted:** — · **Answered:** — ·
+**In FSD text:** not yet · **Thread resolved:** no` — the State line only, no second status line; the
+question in plain words; and the recommendation line, headed with what
+`python devtools/book.py config book.recommendation_heading` prints. A Book before 1.6 keeps no State
+line: copy an existing question's shape. A plan
 that depends on it lists the id in its open questions, and marks what it built on the recommendation
 `[PROPOSED]`.
 
 **The FSD comment** (a question for the client to answer in their document): draft it in the reply, in
-plain words with the recommendation. **Never post it** unless the person says so in this turn.
+plain words with the recommendation. **Never post it**: posting is `/book:sync-threads`'s, after the
+person approves its plan.
 
 ## 4. Check, and say where it goes
 
@@ -104,7 +108,7 @@ only once it is in the FSD text (`docs/CLAUDE.md`, *Questions*: `RESOLVED` needs
 
 1. **Split the input into points**, one finding or one ask each; keep the reporter's words and where it
    came from (the source: `qa`, `fe`, `ba-product`, `developer` …).
-2. **Check each against its owners**, never from memory: the FSD section (highest revision), *Resolved*
+2. **Check each against its owners**, never from memory: the FSD section (highest revision, or a delta since it), *Resolved*
    and the open questions, the open and fixed defects, the plan's Tasks and status — and the code, for a
    point that claims the code is wrong.
 3. **Sort each into exactly one**, with a one-line reason:
@@ -156,5 +160,6 @@ delete a row, never reuse an id.**
 - A batch sorted: the defects to fix, each through the `fix-defect` flow; the questions to chase.
 - A defect closed: the next `/book:release-notes` lists it under *What is fixed*.
 - A question that blocks a plan: the plan lists it; `/book:check-sources` before chasing the answer.
-- An answer arrived: `/book:sync-sources` moves it to *Resolved* and carries it through the Book.
-- **In a flow** (`/book:flow`): `answers-arrived` → `/book:impact`; `qa-artifacts-changed` → `/book:progress`; `new-feature` → done; `fix-defect` → `/book:self-review`; `spec-says-x` → `/book:write-for`; `dev-deploy` → done.
+- An answer arrived: `/book:check-sources` proposes its State — `ANSWERED · THREAD ONLY` until the FSD
+  text says it, `RESOLVED` once it does — and `/book:sync-sources` carries it through the Book.
+- **In a flow** (`/book:flow`): `answers-arrived` → `/book:check-guides`; `qa-artifacts-changed` → `/book:progress`; `new-feature` → done, once the person approves the plan; `fix-defect` → after the row, check and fix it, then `/book:raise close`, and after `close`, `/book:self-review`; `spec-says-x` → `/book:write-for`; `dev-deploy` → done.

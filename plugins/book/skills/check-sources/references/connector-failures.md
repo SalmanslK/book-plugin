@@ -2,7 +2,7 @@
 
 Loaded by [`../SKILL.md`](../SKILL.md) Phase 1 only when a Drive read fails.
 
-A connector can return "not found" for the FSD Doc and the matrix Sheet while other files open
+A connector can return "not found" for a source Doc or Sheet while other files open
 by direct id in the same session. Once it has worked, **a failure is a regression from a known-good state** — diagnose
 it the same way, and say plainly that it used to work.
 
@@ -17,9 +17,9 @@ it the same way, and say plainly that it used to work.
 4. **A `search_files` miss proves nothing.** Search indexed none of these documents, including
    ones that open perfectly by id. Never conclude "not shared" from a search returning nothing.
 
-**Being able to open a document in a browser does not mean the API can fetch it.** The user
-could view both the FSD and the matrix in the browser while metadata, content read and export
-all returned "not found" for the same ids. So **never diagnose this as "you don't have
+**Being able to open a document in a browser does not mean the API can fetch it.** A person can
+view a Doc or Sheet in the browser while metadata, content read and export all return "not
+found" for the same id. So **never diagnose this as "you don't have
 access"**. The two explanations that fit are both invisible from the browser:
 
 - **The file lives in a Shared Drive.** The Drive API returns 404 for shared-drive items unless
@@ -37,7 +37,6 @@ Copying the file into the person's own Drive would make it API-readable and is t
 answer — **a copy stops tracking the live document**, which is the one property the skill
 depends on.
 
-> **Always take CSV for a Sheet, never the PDF.** The matrix PDF does not extract reliably: a
-> spreadsheet export with merged cells, where `pdftotext` misaligns the Yes/No values against
-> the wrong features. **That has already produced one false "contradiction" finding.** Never
-> transcribe from PDF text.
+> **Always take CSV for a Sheet, never the PDF.** A spreadsheet's PDF does not extract reliably:
+> with merged cells, `pdftotext` misaligns values against the wrong rows, and a misread cell
+> reads as a false "contradiction". Never transcribe from PDF text.

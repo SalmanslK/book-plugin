@@ -14,7 +14,7 @@ parts a change needs** — this file and Pass A always, and every Pass B file wh
 path. A dimension not loaded is still a row in the [coverage table](#coverage-summary).
 
 Together the parts are the **internal coverage framework**: 161 named checks across 12
-review dimensions. It is not a form to fill in and not a source of findings by
+review dimensions (a stack pack's files keep the same numbering). It is not a form to fill in and not a source of findings by
 itself — **a check earns a finding only when the diff gives evidence for it.**
 Work through every applicable dimension on every review; report only what the
 evidence supports.
@@ -25,7 +25,7 @@ evidence supports.
 
 **1. Scope first.** Read the diff's shape — which projects, which layers,
 what kind of change (endpoint, migration, background job, config) — before
-opening the checklist. That tells you which of the 12 dimensions can
+opening the checklist. That tells you which dimensions can
 plausibly apply. A DTO rename touches Code Quality and API & Contracts; it
 does not touch Async & Concurrency or database migrations. **Record a
 dimension as N/A explicitly rather than silently skipping it** — "N/A: no
@@ -41,19 +41,20 @@ sections:
 | The diff touches | Press hardest on | Read | Normally N/A |
 |---|---|---|---|
 | Product code under `src/` | Pass A in full; the B dimensions of the layers touched | Each changed file in full, its nearest sibling, the plan's section for it | — |
-| An endpoint, request/response DTO or permission | B3 API, B4 Security; A3 (FE guide, `api-contracts.md`, Postman `JOURNEY`) | the API project's `CLAUDE.md` (the dotnet pack: `src/<Name>.API/CLAUDE.md`, `<Name>` being the project's own name — find it with Glob `src/*.API/CLAUDE.md`) | — |
+| An endpoint, request/response DTO or permission | B3 API, B4 Security; A3 (FE guide, `api-contracts.md`, and the API collection where the project keeps one) | the API project's `CLAUDE.md` (the dotnet pack: `src/<Name>.API/CLAUDE.md`, `<Name>` being the project's own name — find it with Glob `src/*.API/CLAUDE.md`) | — |
 | A migration | B5 Data; the idempotent-script proof | The migration's `.cs` in full; `Persistence/CLAUDE.md` (the dotnet pack) | — |
 | Tests only | B9 Testing; whether each test proves the behaviour its name claims | The tests and the code they exercise | B1–B8 unless the tests reveal a product defect |
 | Docs only (`docs/`, other `*.md`) | A2, A3: does each changed statement match the code and the FSD, in the doc that owns it | The changed sections; their owner per *Where knowledge lives* (the project's `CLAUDE.md`) | B1–B11 — say so in the coverage table |
 | Tooling (`devtools/`, `.claude/`, `.githooks/`, CI) | B2, B4 (secrets, what it can reach), B10, B11; whether the tool's own tests cover the change | The changed files in full; the tool's tests | A1 unless it changes what ships; B1, B3, B5 — they check the .NET layers, endpoints and EF Core, which tooling does not hold (a tool that generates them, such as `gen-api-contracts`, is still Tooling) |
 | A `CLAUDE.md` (root or nested) | As *Tooling*: B4, B11 — they are rules the guard and checks enforce; and A2 against the docs that own each topic | The changed sections | — |
 | `requirements/**` | Only that the read-only rule held: a new snapshot file; a tracker's current copy replaced with its predecessor added under `backup/`; a `read-me.txt` link, *Last checked* line, or standing rule that a recorded decision changed — never an edit to an existing snapshot or backup | The diff | Everything else — the client's content is not ours to review |
-| `database-scripts/`, `scripts/` | B5 Data (seed scripts idempotent; fixes dated, never schema), B10; `scripts/backup-database.sh` must not move (cron calls it by absolute path) | The changed scripts in full | — |
+| `database-scripts/`, `scripts/` | B5 Data (seed scripts idempotent; fixes dated, never schema), B10; a script something calls by absolute path (a cron job, say) must not move | The changed scripts in full | — |
 | Root build and deploy config — `Directory.Packages.props`, `compose*.yaml`, `Dockerfile`, `appsettings*.json`, `bitbucket-pipelines.yml` | B4 Security, B11 Configuration; licences and the `REPLACE` placeholder rule | The changed files in full | — |
 | Generated files — `docs/api/api-contracts.md`, `docs/database-erd.md`, a migration's `.Designer.cs`, the model snapshot | Only that they were regenerated with their source | The diff, never the whole file | Everything else — review the source they came from |
 
 `book review-scope` applies this table to the change's paths; its rows are `[[review_scope.rows]]`
-in `devtools/factory/factory.toml`, held to this table by a test, so a row changes in both.
+in the stack's `devtools/factory/book-defaults/<stack>.toml` (a project may override them in `factory.toml`),
+held to this table by a test, so a row changes in both.
 
 **Pass A still runs on every diff.** On one with no product code, A1 reduces
 to checking that what the changed text says about a requirement matches the
@@ -62,8 +63,8 @@ FSD.
 **2. Evaluate every applicable check mentally.** For each dimension the diff
 touches, run down its checks below. Most resolve instantly — "no state
 transition here", "no external call here" — and leave nothing behind. That is
-the correct, common outcome. **Evaluating 161 checks does not mean producing
-161 findings; it means not missing the one that matters because nobody
+the correct, common outcome. **Evaluating every check does not mean producing
+a finding for each; it means not missing the one that matters because nobody
 looked.**
 
 **3. A check becomes a finding only with evidence.** Point at the line, the
@@ -230,7 +231,7 @@ one line per dimension, covering whichever dimensions actually applied:
 | Configuration & Dependencies | N/A — no config or package changes |
 ```
 
-This is a **summary**, not the 161-item list — never paste the full framework
+This is a **summary**, not the full check list — never paste the full framework
 into a report or a PR comment (only into this file). Its purpose is letting
 the next reader tell "checked and clean" apart from "not applicable" apart
 from "never looked" — the same reason Pass A's conformance table records
@@ -275,7 +276,7 @@ touches; read the diff, decide which can plausibly break, and press hardest
 there. **Record every dimension you didn't press on as N/A in the
 [Coverage summary](#coverage-summary) rather than leaving it unsaid.**
 
-Without a stack pack the dimensions are one stack-free file, `review-b-core.md` (B0, checks 16–161). A stack pack may split them into one file per dimension in its place (the dotnet pack's `review-b1-architecture.md` … `review-b11-configuration.md`; a pack's files that stop at check 160 lack 161, *Code the requirement did not ask for*: apply it from B2 in `review-b-core.md`, beside this file). `[review_scope.dimensions]` in `factory.toml` names the files this Book has.
+Without a stack pack the dimensions are one stack-free file, `review-b-core.md` (B0, checks 16–161). A stack pack may split them into one file per dimension in its place (the dotnet pack's `review-b1-architecture.md` … `review-b11-configuration.md`; a pack's files that stop at check 160 lack 161, *Code the requirement did not ask for*: apply it from B2 in `review-b-core.md`, beside this file). `[review_scope.dimensions]` in `book-defaults/<stack>.toml` (or `factory.toml`, where the project overrides it) names the files this Book has.
 
 ### Principles
 

@@ -75,7 +75,7 @@ different, and both legitimately owned where they are. The fix then is not to
 merge but to **name the two things differently** and cross-link them. Merging them
 destroys a real distinction and produces a document that is wrong about both.
 
-Where it is genuinely one concept:
+Where it is genuinely one concept (this pass does 1 and names the rest; `/book:trim` does 2–5, on approval):
 
 1. Choose the owner by the criteria above.
 2. Move anything true that only exists in the loser into the winner **before**

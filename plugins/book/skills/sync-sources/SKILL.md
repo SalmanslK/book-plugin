@@ -14,13 +14,14 @@ phase names the skill that owns it — load that skill and follow it. What this 
 
 - the **order** of the phases, and the **handoffs** between them;
 - how to run it **without re-reading the same docs** three times;
-- the lessons from the first full run (a full run spends millions of subagent tokens).
+- how to keep the cost down: a full run spends millions of subagent tokens.
 
 Its helper scripts are the Book's, in `devtools/skills/`; run them from the repository root. Read
 [`references/parallel-agents.md`](references/parallel-agents.md) before fanning out to subagents.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`book init` set it from the base-branch answer). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
 *An older Book?* A Book before 1.7.0 has no `devtools/skills/`, where the scripts this skill runs live: say `/book:upgrade` brings them, and stop.
 
 ## Why this order
@@ -38,61 +39,70 @@ Its helper scripts are the Book's, in `devtools/skills/`; run them from the repo
 
 | Mode | Phases 2–4 read | When |
 |---|---|---|
-| **delta** (default) | Only docs changed since the last sync, plus docs that cite an FSD section that moved in this pass | Routine: a new FSD version, a run of merges |
-| **full** | Every living doc | First run, a long gap, or when asked. Roughly 3× the cost of delta |
-| **verify-only** | Nothing; skip phases 2–4 | The docs were synced recently and only "does DEV minus QA match the FSD?" is asked |
+| **delta** (default; the tool's name for the mode, not a requirements delta) | Only docs changed since the last sync, plus docs that cite an FSD section that moved in this pass | Routine: a new FSD version, a run of merges |
+| **full** | Every living doc | First run, a long gap, or when asked. Roughly 3× the cost of the delta mode |
+| **verify-only** | Nothing; skip phases 2–4 | The docs were synced recently and only "does the base branch minus QA match the FSD?" is asked |
 
 **The last sync** is the line `**Last requirements sync:**` under `project.md` Part 3 — its date,
-the `dev` commit it reached, its mode and its tokens. Every pass rewrites it (wrap-up). The delta set
+the base-branch commit it reached, its mode and its tokens. Every pass rewrites it (wrap-up). The changed-docs set
 is what changed under `docs`, `CLAUDE.md` and `README.md` since that commit — `book sync-plan`
 lists it — **plus** every doc that cites a section this pass's FSD change list names, which you add
-after Phase 1. No such line: run **full**. *Why:* searching merge messages for "sync" also finds
-FE-guide refreshes, which are not a sync.
+after Phase 1. No such line: run **full** — never search merge messages for "sync" instead.
 
 **Skip rules** — `sync-plan` prints them with the counts it has and decides none; you confirm each,
 and say which applied, in the report:
 
 - **Phase 2** when no source moved and no comment thread brought a new answer.
-- **Phase 3** when the delta set is empty and `id_status.py` and `check-book.py` are both clean.
-- **Phase 4** when the last trim is under two weeks old and the delta set is under about 10 files.
+- **Phase 3** when the changed-docs set is empty and `id_status.py` and `check-book.py` are both clean.
+- **Phase 4** when the last trim is under two weeks old and the changed-docs set is under about 10 files.
 - **Phase 5 is never skipped** — it is the question about code.
 
 ## Phase 0 — Preflight
 
 - **Run `python devtools/book.py sync-plan`** (`--mode full|verify-only` when the person
   asked for one). Read-only: it fetches, then prints the real state of the checkout (a status
-  captured at session start can be out of date), the pinned `origin/dev` and `origin/qa` SHAs, the
-  last-sync line, the suggested mode, the delta set, QA's deployed commit, DEV minus QA, and the skip
-  rules with their counts. Work from its SHAs. If DEV moves during the run, say so; never silently
-  re-base.
-- **The QA baseline is the commit deployed on the QA server**, not the `qa` branch: nothing deploys
-  from `qa` yet, and the QA environment runs `dev` with the QA overlay
-  (CLAUDE.md, *Branches*). `sync-plan` reads it through `book deploy
-  status --target qa` and prints a `→ baseline:` line. *From the ledger — NOT a live read*: say so
-  and ask the person to confirm it. *none* (`COULD NOT READ` and no ledger record): stop and ask;
-  never fall back to the `qa` branch, which it prints for reference only.
+  captured at session start can be out of date), the pinned `<base_ref>` SHA (and `origin/qa`, for
+  reference), the last-sync line, the suggested mode, the changed-docs set, QA's deployed commit, the base
+  branch minus QA, and the skip rules with their counts. Work from its SHAs. If the base branch moves
+  during the run, say so; never silently re-base. A Book at 1.7.7 or earlier pins `origin/dev` whatever
+  `base_ref` says: there, a base other than dev needs `/book:upgrade` first.
+- **The QA baseline is the commit deployed on the QA server**, not the `qa` branch, which `sync-plan`
+  prints for reference only. With the deploy pack it reads it through `book deploy status --target qa`
+  and prints a `→ baseline:` line; *from the ledger — NOT a live read*: say so and ask the person to
+  confirm it. *none* — no deploy pack, or `COULD NOT READ` and no ledger record: **ask the person for
+  the QA commit** (the one in the last QA build's release notes, say), and use it for Phase 5's
+  `task-evidence.py --since <sha>`. Never fall back to the `qa` branch.
 - **Branch.** A sync is a general refresh, so
   docs/CLAUDE.md, *Which branch a doc change goes on*
-  sends it to `dev` on a branch of its own:
-  `git checkout --no-track -b chore/docs-sync-<yyyy-mm-dd> origin/dev`. If the checkout holds
+  sends it to the base branch on a branch of its own:
+  `git checkout --no-track -b chore/docs-sync-<yyyy-mm-dd> <base_ref>`. If the checkout holds
   someone else's work, use a worktree and say so.
 - **Commit once per phase; push only at the end.** The phase commits follow `/book:commit`'s grouping
   and message steps without its review: the review comes once, at wrap-up, before the push (`/book:commit`, Step 1).
 - **Pick the mode** — `sync-plan` suggests one; a long gap since the last sync is your call for
-  **full** — and say it in one line, with the delta file count.
+  **full** — and say it in one line, with the changed-docs count.
 
 ## Phase 1 — Requirements refresh, then answers, defects and questions
 
-1. **`/book:check-sources all`** — every source in `requirements/read-me.txt`, checked live.
-   Metadata first; diff a source only if it moved.
+1. **`/book:check-sources all`** — every source in `requirements/read-me.txt`, checked live. Already run
+   in this session (a flow's earlier step): reuse its report, do not run it again.
+   Metadata first; diff a source only if it moved. **Between captures it captures nothing** (before the capture day, or once the week's capture is taken):
+   a moved source gets a delta (`book requirements delta`) instead — so a sync may run any day,
+   as often as the FSD moves, and the week still keeps one version.
 2. **The FSD change list is the Part 3 entry `/book:check-sources` just wrote** — new requirements,
    corrections, renames, what did not change, section by section. Reuse it; do not diff again.
+   **Between captures it is every delta no commit has carried yet** (`requirements/fsd/deltas/<week>/<stamp> -
+   delta.md`; a delta is carried once a commit names its stamp — `git log --grep "delta <stamp>"`), not
+   only today's: an earlier run of `/book:check-sources` may have recorded one. Each holds only what is new
+   since the one before, so together they are the change list. On the capture day, after a
+   capture, it is the Part 3 entry **plus** the reconcile record: only what no delta had is new work.
    `python devtools/skills/fsd_diff.py OLD.pdf NEW.pdf --out <scratch>` is for what that entry does not cover: a pass
    spanning two or more revisions (diff the oldest against the newest), or a section's size. A heading
    inserted renumbers the ones after it; note it.
-3. **Comment threads, on every run:** `/book:check-sources all` has already saved today's
-   `requirements/fsd/comment-threads - <date>.md` — read every thread in it new since the last
-   check; the BA answers there without editing the text. **Do not run `fsd-threads --save` again**:
+3. **Comment threads, on every run:** `/book:check-sources all` has already recorded them — in
+   the uncarried deltas between captures, or in `requirements/fsd/comment-threads - <date>.md` on the
+   capture day — read every thread there new since the last check; the BA answers there without
+   editing the text. **Do not run `fsd-threads --save` again**:
    the tool allows one save a day. (Threads not saved — no sign-in: the Drive connector's comment
    export, then `python devtools/skills/fsd_comments.py <json> --since <last check> --out <scratch>`.)
 4. **Summarise a big new section with an agent.** When a section is written for the first time, a
@@ -109,9 +119,10 @@ and say which applied, in the report:
    comment, an open defect fixed in the code but still *Open*. Give it the scratch copies.
 7. **Record what `/book:check-sources` did not.** It has already written the snapshot, the Part 3
    entry, the `Last checked:` lines and the answers from comment threads — check they are there; do
-   not write them twice. Add the `defects.md` rows and questions steps 5–6 found. A source it
-   reported `moved — captured at the next weekly sweep` has no new snapshot: phases 2–5 work from
-   its diff, and the report says the capture is pending.
+   not write them twice. Add the defects and questions steps 5–6 found, through `/book:raise`, as one batch. A source it
+   reported `moved — delta <stamp>, captured at the next weekly sweep` has no new snapshot: phases
+   2–5 work from that delta, **every phase commit names its stamp** (`delta <stamp>`) so the weekly
+   reconcile can find what carried it, and the report says the capture is pending.
    **Allocate every new Q and D id yourself**, never in parallel.
 8. **Renumbering:** code comments and tests in their **own** commit, then the build and the
    API-contracts check. Living docs are renumbered in phase 2. Leave alone: `project.md` Part 3,
@@ -121,13 +132,13 @@ Commit. Lead with the refresh verdict, as `/book:check-sources all` orders.
 
 ## Phases 2–4 — one agent per area, kept across all three
 
-The biggest cost of the first run was **re-reading the same files three times**. Instead, start
+The biggest cost is **re-reading the same files three times**. Instead, start
 **one agent per area** at phase 2 and **keep it across phases 2, 3 and 4 with SendMessage** — its
 files are already in its context.
 
 - **Areas (full mode):** **A** `project.md`, `defects.md`, `open-questions.md` and the root docs;
   **B** architecture, system overview, the infra plans, `api-conventions.md` and FE coverage;
-  **C** core module plans and guides; **D** the remaining module plans and guides, and the QA suite. In delta
+  **C** core module plans and guides; **D** the remaining module plans and guides, and the QA suite. In the delta mode
   mode, two or three areas on the same lines.
 - **A context nearly full** (above about 350k tokens): a fresh agent for the next phase, briefed with
   the previous phase's report, not the files.
@@ -178,16 +189,16 @@ moves go to the person; REVIEW items are routed onward. Compress only obvious ve
 project's record (*Resolved*, Part 3, `defects.md` rows). Afterwards `heading_guard.py --since HEAD --claims`
 reports 0 headings and 0 claims lost and `check-book.py` passes. Commit.
 
-## Phase 5 — Verify DEV minus QA against the requirements
+## Phase 5 — Verify the base branch minus QA against the requirements
 
 1. **Sort the range:** `python devtools/checks/task-evidence.py --since <qa>` — the line `sync-plan`
-   printed under *DEV minus QA*, with the confirmed baseline — lists every PR merged
+   printed under *<BASE> minus QA*, with the confirmed baseline — lists every PR merged
    since the QA baseline, with the plans and the D, Q and Jira ids it touched — the modules the code
    reaches. Split the PRs into docs-only and code-carrying with `git diff --stat` per merge.
 2. **`/book:fact-check`** against the current FSD, scoped to the modules the code touches and the modules
    whose FSD sections changed in this pass. Skip specified-but-unbuilt modules.
 3. **`/book:check-docs`** on the same modules, with every finding held back for code evidence.
-4. **Every mismatch** becomes a `defects.md` row or a question. Code fixes happen on their own
+4. **Every mismatch** becomes a defect or a question, through `/book:raise`. Code fixes happen on their own
    branches later.
 
 Commit.
@@ -195,14 +206,14 @@ Commit.
 ## Wrap-up
 
 1. **Record the pass first:** rewrite the `**Last requirements sync:**` line under `project.md`
-   Part 3 — `<date> · dev <short sha> · <mode> · <tokens>`, the tokens measured through Phase 5 —
+   Part 3 — `<date> · <base branch> <short sha> · <mode> · <tokens>`, the tokens measured through Phase 5 —
    and commit it, so the commit reviewed below is the commit the PR opens. The next delta starts
    from here, and the next run's cost can be compared.
 2. **`sh devtools/checks/ci-local.sh`** — for a docs-only pass, its repository (`checks`) tier: the
    generators' `--check`s, `check-book.py`, `check-private-data.py` and the rest. A Phase 1
    renumbering commit that touched code raises the tier to the build and tests — **check the skip
    count**.
-3. `/book:self-review`, then `/book:ship` on the same commit — the description (add the baseline SHAs
+3. `/book:self-review` — in a fresh session or a subagent, never the session that wrote the phases — then `/book:ship` on the same commit — the description (add the baseline SHAs
    `sync-plan` pinned), and the push and pull request only when the person asks. Any later commit
    needs both again.
 4. Offer `/book:publish-guides` if an FE guide changed, and `/book:progress` if tasks moved.
@@ -224,7 +235,7 @@ Commit.
 
 ## Never
 
-- Edit `requirements/`, except a new `V<n>.pdf` or a `read-me.txt`'s link or `Last checked:` line.
+- Edit anything in `requirements/` that `/book:check-sources`' *Rules* do not allow.
 - Fix code in this pass — log it.
 - Report "no change" for a source it could not reach — report "could not check".
 - Resolve a contradiction by deleting one side.
@@ -235,7 +246,7 @@ Commit.
 
 | Script | Replaces |
 |---|---|
-| *(the repo's own)* `book sync-plan [--mode M]` | Phase 0 by hand — the fetch, the pinned SHAs, the last-sync line, the delta set, QA's deployed commit and DEV minus QA; read-only, and it decides no skip rule |
+| *(the repo's own)* `book sync-plan [--mode M]` | Phase 0 by hand — the fetch, the pinned SHAs, the last-sync line, the changed-docs set, QA's deployed commit and the base branch minus QA; read-only, and it decides no skip rule |
 | `heading_guard.py [--since REF] [--claims]` | Hand-diffing headings after a compression pass; `--claims` also ids, link targets and numbers |
 | *(the repo's own)* `check-book.py` | Every agent writing its own link checker or duplicate-id hunt — it checks every link, anchor, owner and D/Q id, and runs on every commit |
 | *(the repo's own)* `task-evidence.py --since REF` | Sorting a range of merges by hand — it lists each PR with its plans and ids |
@@ -248,4 +259,4 @@ Commit.
 - The pull request, when the person asks; then `/book:publish-guides` and `/book:progress`
   where the wrap-up offered them.
 - Each mismatch Phase 5 logged: its own `fix/D<n>-…` branch later, never in this pass.
-- **In a flow** (`/book:flow`): `new-fsd-revision` → `/book:fact-check`; `answers-arrived` → `/book:raise`.
+- **In a flow** (`/book:flow`): `new-fsd-revision` → `/book:check-guides`; `answers-arrived` → `/book:raise`.

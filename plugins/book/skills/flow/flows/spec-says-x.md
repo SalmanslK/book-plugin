@@ -5,7 +5,7 @@
 
 ## Steps
 
-1. `/book:check-sources` — is our copy current?.
+1. `/book:check-sources` — is our copy current?
 2. `/book:fact-check` — on that requirement.
 3. `/book:raise` — `defect` (then `fix-defect`) or `question` (the FSD is unclear).
 4. ✋ `/book:write-for` — the reporter; the person sends it.

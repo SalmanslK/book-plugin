@@ -17,7 +17,7 @@
 
 ## Loops
 
-- ⟲ steps 3–6: each gap is fixed (`fix-defect`) or listed as a known gap in the notes.
+- ⟲ steps 3–6 until each gap is fixed (`fix-defect`) or listed as a known gap in the notes, at most 3 rounds.
 
 ## Done when
 
