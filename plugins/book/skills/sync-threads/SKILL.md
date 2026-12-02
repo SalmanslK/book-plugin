@@ -95,7 +95,8 @@ goes back to this step.
 
 - Post, resolve and reopen through the tool or service, where there is one. Without one, hand the person
   each approved item in order: the section, the thread's first words, the exact text.
-- Change `docs/open-questions.md` only as approved (**Posted**, **Thread resolved**), in the shape
+- Change `docs/open-questions.md`, or for a resolved question its entry in `docs/archive/questions-resolved.md`
+  (**Thread resolved** only), only as approved (**Posted**, **Thread resolved**), in the shape
   `.claude/book/docs.md` sets, on a `chore/docs-<slug>` branch cut with `--no-track` from `<base_ref>`
   (`docs/CLAUDE.md`, *Which branch a doc change goes on*); commit with `/book:commit` only when the
   person asks.

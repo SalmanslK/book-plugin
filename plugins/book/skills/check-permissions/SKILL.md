@@ -25,8 +25,8 @@ who may do what, with the client's permissions matrix where the project has one 
 report, never a file. **You write nothing**: each gap becomes a defect, a question or a §2 fix only
 when the person approves it.
 
-Roles are data in the dotnet pack's code: only the Administrator is seeded, and every other role is
-created through the role API (another stack: check how its roles are made, and say so). So "role X may delete" is checked as **"a permission exists for delete, gates the delete
+Check how this project creates and seeds its roles, and say so (many seed only an administrator and
+create the rest at run time). So "role X may delete" is checked as **"a permission exists for delete, gates the delete
 route, and the FSD's roles can be given it"** — not as a seeded grant.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
@@ -70,10 +70,12 @@ For each module in scope, locate its permission and role sections with
 `book fsd-page "<heading>" --print` ([reading the FSD](../fact-check/references/reading-the-fsd.md)) and
 read them — a section a delta since `V<n>` names reads from the newest `text.txt` among those deltas instead (same reference).
 Note every action the FSD names and **which roles may do it**, with the section number and
-heading. Where the FSD is silent on an action the code gates, that is a question, not a finding against
+heading. Where the FSD is silent, read the client's permissions matrix (CSV) where the project has one: it
+is the source then. Only where both are silent is an action the code gates a question, not a finding against
 the code.
 
-Then check, and record each failure as a finding:
+Then check, and record each failure as a finding. Where a check names a part of the authorization plan the
+project does not record (a list, §3 or §4), say it was not checked:
 
 | # | Check | Severity when it fails |
 |---|---|---|
@@ -81,11 +83,11 @@ Then check, and record each failure as a finding:
 | P2 | Every route open to any signed-in user (section 4) is one the FSD lets every user do, and is on §2's *Not permission-gated* list — own account, own session, reference lists, name-and-id dropdowns | **Critical** when it returns or changes someone else's data |
 | P3 | Every anonymous route (section 5) is one the FSD opens to the public (sign-in, reset, health, docs) | Critical |
 | P4 | **Granularity:** where the FSD lets one role do an action and not another, the two sides are separate permissions. One permission covering both cannot express the rule | High |
-| P5 | Every permission traces to an FSD action. One the FSD does not give is invented ([`/book:outline-api`](../outline-api/SKILL.md) forbids it) | Medium |
+| P5 | Every permission traces to an FSD action. One neither the FSD nor the matrix gives is invented ([`/book:outline-api`](../outline-api/SKILL.md) forbids it) | Medium |
 | P6 | Every rule that depends on the **target** ("may not edit an administrator", "only their own business unit") is in §2's *Rules that are not permissions*, and its error code is enforced in a handler (search the code with the Grep tool) | High |
 | P7 | §2 matches the code's catalogue (script section 1), and every catalogue permission gates a route (section 2) | Low (doc drift) / Medium (dead permission) |
 | P8 | Every contradiction already known is in §4 with a question in `open-questions.md` | Low |
-| P9 | Every permission in scope has a holder and a non-holder test (authorization §3, step 4): search the tests for it with the Grep tool. Every request on the open allow-list (the dotnet pack's `RequestPermissionCoverageTests`) has a reason | Medium |
+| P9 | Every permission in scope has a holder and a non-holder test (authorization §3, step 4): search the tests for it with the Grep tool. Where the project has an open allow-list and a test over it, every entry has a reason | Medium |
 | P10 | A role the project seeds beyond the Administrator, or a default role the FSD names, holds exactly what the FSD grants it | High |
 
 **Never settle a P-finding by assuming.** If the FSD and the code disagree and the FSD is ambiguous, it

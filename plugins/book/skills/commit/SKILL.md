@@ -76,8 +76,8 @@ Then `git status` and `git diff --stat`. **One logical concern → one commit.**
 (an application fix + new tooling + docs) → several commits, each independently
 meaningful, in this order:
 
-1. **Application code** (`src/`), grouped by the fix or feature it belongs to
-2. **Tests** (`tests/`) for that code
+1. **Application code**, grouped by the fix or feature it belongs to
+2. **Tests** for that code, wherever the stack keeps them
 3. **Tooling / skills** (`.claude/`, `devtools/`, config)
 4. **Documentation** (`CLAUDE.md`, `docs/`, README)
 

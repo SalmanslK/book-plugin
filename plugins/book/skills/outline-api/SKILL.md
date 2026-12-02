@@ -43,9 +43,9 @@ as the template says.
    for `/book:check-permissions` — this skill does not edit that plan. Where the FSD names none, it is a
    question.
 3. **The wireframes** — the module's frames in the highest `requirements/wireframes/wireframes-V<n>/`.
-   They are PDFs and a board is far too large to read whole: render the module's pages to images
-   in the scratchpad (never inside the repository), crop each screen with Pillow, and read the
-   crops. Note every list, form, dropdown, filter, button and detail panel, per screen.
+   Images are read as they are. PDF boards are far too large to read whole: render the module's pages
+   to images in the scratchpad (never inside the repository), crop each screen (Pillow is one way), and read
+   the crops. Note every list, form, dropdown, filter, button and detail panel, per screen.
 4. **What already exists** — `api-conventions.md` (the fe-guides pack: paging envelope, errors, auth,
    tenant scoping, dropdowns), the existing routes in `api-contracts.md` (the dotnet pack), and the
    shared lookups. **A pack not installed** (`python devtools/book.py config --json book.packs`): say so

@@ -39,7 +39,7 @@ Nothing is guessed: an answer the person has not given stays an empty string, wh
 
 ### 0. A repository with no Book yet: fetch the Book
 
-**The Book release this plugin installs:** `v1.7.9`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `bb38fc1425f2884387f1c37023d615b1031a37ff`.
+**The Book release this plugin installs:** `v1.7.10`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `33f50fe66e3bc88c0301ded5cd524cb3311a3d8f`.
 
 If `devtools/book.py` is there, the repository has a Book: go to step 1. If it is not, the Book's command
 comes from that release, once:
@@ -52,7 +52,7 @@ comes from that release, once:
 3. Make the folder and fetch the release into it:
    ```sh
    python -c "import tempfile; print(tempfile.mkdtemp(prefix='book-template-'))"
-   git clone --quiet --depth 1 --branch v1.7.9 https://github.com/SalmanslK/book-boilerplate "<folder>/book"
+   git clone --quiet --depth 1 --branch v1.7.10 https://github.com/SalmanslK/book-boilerplate "<folder>/book"
    git -C "<folder>/book" rev-parse HEAD
    ```
    The commit `rev-parse` prints must be the one named above. If it is not, the tag has moved: stop, delete
@@ -157,8 +157,8 @@ repository instead: `python <template>/devtools/book.py init --params book.toml 
 
 It copies the template's files with the names replaced, writes skeletons with `<!-- FILL -->` slots,
 keeps empty folders with `.gitkeep`, stages exactly what it created, switches the hooks on
-(greenfield), regenerates the rules table, then runs verify. Run it again at any time: it creates
-nothing that exists. Init writes the template version into `factory.toml`
+(greenfield), regenerates the rules table, then runs verify. Running it again is safe, as it creates
+nothing that exists (this skill still does not re-run it on an existing Book). Init writes the template version into `factory.toml`
 `book_version`, which upgrade reads.
 
 ### 5. Upgrade, when a newer template is out

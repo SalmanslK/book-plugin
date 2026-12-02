@@ -122,7 +122,7 @@ python devtools/book.py pr open --title "<title>" --body-file <draft path>
 ```
 
 The PR opens in the person's name into the base branch — never `--destination` another
-protected branch. A refusal names what is missing (no push, no READY or Local CI PASS for HEAD,
+protected branch. A refusal names what is missing (no push, no READY (or, when `[local_ci] required` is set, no Local CI PASS) for HEAD,
 a description section): fix that and run it again; never work around it. A guard
 refusal: report it and stop.
 
@@ -158,8 +158,8 @@ python devtools/book.py pr describe --number <n> --body-file <draft path>
 ```
 
 It changes only the description (and the title with `--title`), on the person's own open
-PR, after the same checks as `pr open` — the Local CI section must be a PASS for the
-PR's **current** head. A refusal names what is missing: fix it and run it again.
+PR, after the same checks as `pr open` — when `[local_ci] required` is set, the Local CI section must be a PASS
+for the PR's **current** head. A refusal names what is missing: fix it and run it again.
 
 Never approve, merge or decline the PR, even if asked: merging is a person's step,
 with an approval from someone other than the author (CLAUDE.md, *Git*).

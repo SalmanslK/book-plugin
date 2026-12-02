@@ -46,7 +46,9 @@ Everything under `docs/` (per the ownership tables: the Book's in `.claude/book/
 rows, the project's `CLAUDE.md`) plus `CLAUDE.md` itself and `README.md`. A change to a `CLAUDE.md`
 file needs an owner's approval (the Book's rules, *Git*) and the guard asks first: propose it in the
 report, never apply it as a safe trim. **Not** `.claude/book/*.md` — the Book's own, never edited in a
-project; a finding there is for the Book upstream. **Not** `requirements/` (read-only). **Not** `docs/archive/` — historical by
+project; a finding there is for the Book upstream. **Not** generated docs (`docs/api/api-contracts.md`, `docs/database-erd.md`, any file marked generated:
+regenerate instead), nor `docs/Audit/` or the `docs/requirements/` registers (`/book:fact-check` owns their shape).
+**Not** `requirements/` (read-only). **Not** `docs/archive/` — historical by
 definition; check only that it still reads as superseded, don't compress it.
 **Not** application code, and no code changes even if a doc turns out to describe
 dead behaviour — that's a `book:update-docs` or `book:check-docs` finding, not a
@@ -175,7 +177,8 @@ against the FSD or the code; that is `book:check-docs`):
    ref — nothing was compared, never a pass; exit 1 is expected **only** for `LOST` lines you name
    below as approved) —
    every heading, id, link target and number the changed files held before still
-   there, moves between changed files included — and
+   there (headings are compared per file, so a moved heading prints `LOST`: name it as moved; ids, links and
+   numbers are pooled across files) — and
    `python devtools/checks/check-book.py` (links, anchors, owners, history). Each
    `LOST` line is either an approved `REMOVE`/`MOVE` you name in the report, or put back.
 2. **Re-read only the passages whose claim changed** — reworded rather than cut,

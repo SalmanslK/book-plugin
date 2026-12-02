@@ -27,7 +27,8 @@ this skill keeps it.
 
 Read `[book] packs` in `devtools/factory/factory.toml`. **If it does not name `fe-guides`, stop**: say in one
 line that this Book did not install the fe-guides pack, so it has no front-end integration guides for this skill,
-and do nothing else. 
+and do nothing else.
+
 ---
 
 ## The contract

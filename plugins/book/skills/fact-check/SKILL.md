@@ -17,7 +17,8 @@ skill unless they change what the FSD asked for.
 
 **The FSD is immutable here. It wins every conflict, and this skill never edits
 it.** Everything this skill writes goes under **`docs/Audit/`** and, in a Book from 1.6,
-the requirements register **`docs/requirements/`** — nowhere else.
+the requirements register **`docs/requirements/`** — nowhere else (the one exception: `before-build`
+adds requirement ids to the plan's Tasks, step 4).
 
 ## Which record: the register or the old matrix
 
@@ -121,7 +122,7 @@ requirements, not a second one in the plan.
 2. **One row per requirement**, `NOT_BUILT` in the register (`MISSING`, `Code evidence` `—`, in the old
    matrix), and in *Tests* (*Test evidence*) the test it owes, prefixed `planned:` — a name in the project's test style that states the behaviour, and the
    cases: the success path; each validation and its FSD message word for word; each limit and default; the
-   role allowed and the one refused (authorization §2); a second tenant, account or user that must not see
+   role allowed and the one refused (authorization §2, or the FSD's permission sections where the project has no such plan); a second tenant, account or user that must not see
    or change it, where the data is scoped; a fixed query count for a list. One test may cover several
    rows; a row the backend cannot test is `NOT_BACKEND` (`NOT_APPLICABLE`) with its reason.
 3. **Nobody reads them as gaps.** In the register `NOT_BUILT` already says so. In the old matrix the
@@ -189,7 +190,7 @@ Say which two disagreed; never quietly pick.
 | In code, and a test proves it | `VERIFIED` — *Tests* names the test, *Verified at* the commit and date | `VERIFIED` |
 | In code, all or part, with no proving test | `BUILT` — the Note says what is missing | `PARTIAL` |
 | Not built, no deferral | `NOT_BUILT` | `MISSING` |
-| Code does something different | `CONTRADICTED` — the Note names its defect once raised, else *defect pending* | `CONTRADICTED` |
+| Code does something different | `CONTRADICTED` — the Note names its defect. Not raised yet: leave the row as it was (`check-book.py` rejects `CONTRADICTED` without a D id), list it as a candidate in `spec-audit-findings.md`, and write the row once raised | `CONTRADICTED` |
 | Behaviour no requirement asks for | a row in *Untraced behaviour*, `UNTRACED` (`ACCEPTED` with the decision) | `UNTRACED` |
 | Not this repository's | `NOT_BACKEND` — the reason in the Note | `NOT_APPLICABLE` |
 | Deferred by a decision | `DEFERRED` — the release or reason in the Note | a plan task marked `Moved` or `Dropped`, or a §2 decision |

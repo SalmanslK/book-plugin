@@ -72,8 +72,8 @@ change as the API it describes.
 
 ### A3 · The change to the docs it invalidated
 
-CLAUDE.md: *"If you change behaviour, fix the doc that owns it in the same
-commit."* A PR that alters behaviour and leaves its documentation behind has
+The Book's rules: *"Change behaviour, fix the doc that owns it in the same
+commit"*. A PR that alters behaviour and leaves its documentation behind has
 an unfinished change in it, not a follow-up ticket.
 
 Check the three that go stale fastest:
@@ -81,8 +81,7 @@ Check the three that go stale fastest:
 - **`docs/fe-integration-guides/<module>.md`** — written from shipped code and
   **trusted by another team**. A guide that now lies is worse than none, and
   it is a finding on the PR that made it lie.
-- **The feature's plan in `docs/plans/`** — *"If the implementation departs
-  from the plan, update the plan in the same commit."* Including its
+- **The feature's plan in `docs/plans/`** — the rules keep plan and code in step in the same commit. Including its
   Task statuses (`Moved`, `Dropped`) and §2 decisions, where a scope change should show up.
 - **`docs/api/fe-api-coverage.md`**, where the Book keeps it — a new or renamed endpoint needs its row.
 

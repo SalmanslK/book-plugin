@@ -35,7 +35,8 @@ likely — and stops for the person to approve it before any code is written.
 - **The FSD sections it claims**, from the highest revision in `requirements/fsd/` (`V15` is above `V9`).
   Read every one in full — `python devtools/book.py fsd-page "<heading>" --print` prints just that
   section's pages ([Reading the FSD](../fact-check/references/reading-the-fsd.md)) — with the tables and
-  the wireframe notes, and list the ones it touches but does not own. **A section or wireframe that
+  the wireframe notes, and list the ones it touches but does not own. A section a delta since that `V<n>`
+  names is read from the newest `text.txt` among those deltas and cited `V<n> + delta <stamp>` (same reference). **A section or wireframe that
   cannot be read: say what was blocked and stop** — never plan around it.
 - **What is decided already:** *Resolved* in `open-questions.md`, then *Answered, waiting for the FSD
   text* (decided, not yet in the FSD: cite the answer), the questions still open in its area,
@@ -51,7 +52,7 @@ likely — and stops for the person to approve it before any code is written.
 Copy `docs/plans/_template.md` to `docs/plans/<feature-slug>.md` and fill it, deleting what does not
 apply (an empty heading reads as an omission):
 
-- **The status line:** `Not started`, the owner (ask), `FSD: §<n>`, `Checked against: FSD V<n>`, the FE
+- **The status line:** `Not started`, the owner (ask), `FSD: §<n>`, `Checked against: FSD V<n>` (plus `+ delta <stamp>` where one was read), the FE
   guide (— until there is one), and what it depends on.
 - **§1 What the FSD says:** cited by section, the constraining words quoted (limits, defaults, exact
   messages). Anything unsettled marked `[PROPOSED]`.

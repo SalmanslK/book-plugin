@@ -49,7 +49,7 @@ rclone lsjson gdrive: --drive-root-folder-id $folder --drive-export-formats md
 | `didn't find section in config file` / `Failed to create file system for "gdrive:"` | rclone is installed but this developer has no `gdrive` remote yet | The `rclone config create` line in the setup section — the browser step, once |
 | `Failed to configure token` / `invalid_grant` on any call | The OAuth grant was revoked or expired | Re-run `rclone config create gdrive drive scope drive > $null`; it replaces the token in place |
 | `can't convert ".md" to a document with a different export filetype` | `--drive-export-formats md` missing — someone ran rclone by hand without it | Use the script, or add the flag; import and export formats must agree |
-| `Two Docs share a title` | A duplicate in the folder, usually from a hand upload | Ask the user which to keep; they trash the other in the Drive UI; re-run |
+| `Two Drive files share a title` | A duplicate in the folder, usually from a hand upload | Ask the user which to keep; they trash the other in the Drive UI; re-run |
 | `Rename map: no Doc titled '…'` | The key does not match the listing byte for byte | Copy the title from the script's own "match no guide" list, `／` and all |
 | `Rename map: a Doc titled '…' already exists` | Two Docs claim one guide | Resolve as a duplicate (above) before renaming |
 | `DUPLICATED` in the Action column | rclone created a second Doc instead of updating — the title comparison failed | Stop. List the folder, find the two, have the user trash the new one, and check the H1 for a character rclone encodes differently |

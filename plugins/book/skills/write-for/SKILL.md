@@ -9,7 +9,7 @@ allowed-tools: Read, Grep, Glob
 ---
 
 You are writing **a short message for one reader who is not an engineer**: a project manager, the
-client, a QA lead. The rule is the one in `.claude/book/rules.md`, *Write for the reader*: answer first, then only
+client, a QA lead. The rule is the one in `.claude/book/rules.md`, *Working with AI here*, the *Write for the reader* bullet: answer first, then only
 what they need.
 
 *No Book here?* A repository without `devtools/book.py` has no Book to read facts from: draft from what the

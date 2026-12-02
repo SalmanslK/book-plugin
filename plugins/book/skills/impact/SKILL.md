@@ -40,19 +40,19 @@ Answers one question: **what does this change reach?** The deterministic part is
    that prints none, the ids are the module's rows in `docs/requirements/<module>.md`.
 2. **Add what the map cannot see** — each only if the change reaches it:
    - **Callers in other modules.** A delete guard, a lookup, a shared handler another
-     module calls into: a grep for the type name under `src/`. Each caller's module joins the list — its tests run too
+     module calls into: a grep for the type name in the application code (the dotnet pack's `src/`). Each caller's module joins the list — its tests run too
      (`tests/CLAUDE.md`).
    - **The FE contract.** An endpoint, request or response DTO, permission or error
      message changed (the fe-guides pack): the module's guide, `api-conventions.md`
-     if the rule is global, and `fe-api-coverage.md`; in the dotnet pack also the Postman
+     if the rule is global, and `fe-api-coverage.md` (each where it exists); in the dotnet pack also the Postman
      journey (`src/<Name>.API/CLAUDE.md`).
    - **Permissions.** The permission catalogue, the role model or a command's permission (in the dotnet pack:
      `Permissions`, the `Role` aggregate):
-     `plans/authorization.md` (the project's plan) and whatever endpoint returns the signed-in user's
+     `plans/authorization.md` (the project's plan, where it keeps one) and whatever endpoint returns the signed-in user's
      permissions.
    - **Schema.** A migration: the ERD, the idempotent-script proof
      (`src/<Name>.Persistence/CLAUDE.md` (the dotnet pack)),
-     and any seed script in `database-scripts/seed/`.
+     and any seed script (the dotnet pack: `database-scripts/seed/`).
    - **QA.** The requirement ids' rows in
      `docs/qa-artifact-test-suite.md`.
    - **Open items.** Open `D`/`Q` rows in `docs/defects.md` and

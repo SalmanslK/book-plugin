@@ -115,7 +115,7 @@ read the total. Count the rows. Check `git log`.
 
 | A doc states | The real number |
 |---|---|
-| Tests defined (`[Fact]`/`[Theory]` methods) | `python devtools/checks/test-trend.py` — its last line, the count on `<base_ref>` today (`git fetch` first) |
+| Tests defined (`[Fact]`/`[Theory]` methods) | `python devtools/checks/test-trend.py` — its `From … tests … to N on <date>` line gives the count on `<base_ref>` (`git fetch` first) |
 | Routes and endpoint groups | `python devtools/checks/gen-api-contracts.py --check`; when it says up to date, the **N routes across M endpoint groups** line of `docs/api/api-contracts.md` is current |
 | Modules | the Grep tool's count of `^\[\[modules\]\]` in `devtools/factory/factory.toml` — the modules `book impact` maps |
 
@@ -137,7 +137,7 @@ Not a list to pad a report with. These are the places a project is hurt most whe
 - **Tenancy and tenant scoping** (only where `[book] scoping_word` names a scope; else skip). Every aggregate tenant-scoped, the architecture
   test's allow-list, unique indexes leading with `tenant_id`, the query filters,
   and the scoping marker on anything that belongs to one tenant
-  (architecture, *Tenancy* (the architecture guide's tenancy section)). **A gap here is a
+  (the architecture guide's tenancy section, where it has one). **A gap here is a
   cross-customer or cross-tenant data leak** — treat any finding as Critical until proven otherwise.
 - **Soft delete versus inactive.** Two different things that look identical in the
   database; conflating them causes rework.

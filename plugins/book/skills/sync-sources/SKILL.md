@@ -52,9 +52,11 @@ after Phase 1. No such line: run **full** — never search merge messages for "s
 **Skip rules** — `sync-plan` prints them with the counts it has and decides none; you confirm each,
 and say which applied, in the report:
 
-- **Phase 2** when no source moved and no comment thread brought a new answer.
+- **Phase 2** when no source moved, no comment thread brought a new answer, **no delta is still unapplied**
+  (Phase 1, step 2) and `requirements status` shows no reconcile owed.
 - **Phase 3** when the changed-docs set is empty and `id_status.py` and `check-book.py` are both clean.
-- **Phase 4** when the last trim is under two weeks old and the changed-docs set is under about 10 files.
+- **Phase 4** when the last trim is under two weeks old (`git log -i --grep trim -1 --format=%cs`; none found,
+  or unsure: ask the person) and the changed-docs set is under about 10 files.
 - **Phase 5 is never skipped** — it is the question about code.
 
 ## Phase 0 — Preflight
@@ -85,7 +87,8 @@ and say which applied, in the report:
 ## Phase 1 — Requirements refresh, then answers, defects and questions
 
 1. **`/book:check-sources all`** — every source in `requirements/read-me.txt`, checked live. Already run
-   in this session (a flow's earlier step): reuse its report, do not run it again.
+   in this session (a flow's earlier step): reuse its report if it covered every source; otherwise check only
+   the sources it did not.
    Metadata first; diff a source only if it moved. **Between captures it captures nothing** (before the capture day, or once the week's capture is taken):
    a moved source gets a delta (`book requirements delta`) instead — so a sync may run any day,
    as often as the FSD moves, and the week still keeps one version.
@@ -119,7 +122,8 @@ and say which applied, in the report:
    comment, an open defect fixed in the code but still *Open*. Give it the scratch copies.
 7. **Record what `/book:check-sources` did not.** It has already written the snapshot, the Part 3
    entry, the `Last checked:` lines and the answers from comment threads — check they are there; do
-   not write them twice. Add the defects and questions steps 5–6 found, through `/book:raise`, as one batch. A source it
+   not write them twice. Show the person its lists of what to post, what to ask the BA to add and which threads
+   to resolve (`/book:sync-threads` acts on them). Add the defects and questions steps 5–6 found, through `/book:raise`, as one batch. A source it
    reported `moved — delta <stamp>, captured at the next weekly sweep` has no new snapshot: phases
    2–5 work from that delta, **every commit of phases 2–5 that applies it carries the body line `applies delta <stamp>`** (one line per stamp), and a commit that only records it
    carries `records delta <stamp>`, so the weekly reconcile can find what carried it, and the report says the capture is pending.
@@ -137,7 +141,7 @@ The biggest cost is **re-reading the same files three times**. Instead, start
 files are already in its context.
 
 - **Areas (full mode):** **A** `project.md`, `defects.md`, `open-questions.md` and the root docs;
-  **B** architecture, system overview, the infra plans, `api-conventions.md` and FE coverage;
+  **B** architecture, system overview, the infra plans, `api-conventions.md` and FE coverage (where the project has them);
   **C** core module plans and guides; **D** the remaining module plans and guides, and the QA suite. In the delta mode
   mode, two or three areas on the same lines.
 - **A context nearly full** (above about 350k tokens): a fresh agent for the next phase, briefed with
@@ -195,6 +199,9 @@ reports 0 headings and 0 claims lost and `check-book.py` passes. Commit.
    printed under *<BASE> minus QA*, with the confirmed baseline — lists every PR merged
    since the QA baseline, with the plans and the D, Q and Jira ids it touched — the modules the code
    reaches. Split the PRs into docs-only and code-carrying with `git diff --stat` per merge.
+   It sees merge commits only. If the range `sync-plan` printed has more commits than its merges explain
+   (squash or rebase merging), or the list is empty, take the modules from `git log --first-parent <qa>..<base_ref>`
+   and `git diff --stat <qa>..<base_ref>` instead, and say so.
 2. **`/book:fact-check`** against the current FSD, scoped to the modules the code touches and the modules
    whose FSD sections changed in this pass. Skip specified-but-unbuilt modules.
 3. **`/book:check-docs`** on the same modules, with every finding held back for code evidence.
@@ -250,7 +257,7 @@ Commit.
 | *(the repo's own)* `book sync-plan [--mode M]` | Phase 0 by hand — the fetch, the pinned SHAs, the last-sync line, the changed-docs set, QA's deployed commit and the base branch minus QA; read-only, and it decides no skip rule |
 | `heading_guard.py [--since REF] [--claims]` | Hand-diffing headings after a compression pass; `--claims` also ids, link targets and numbers |
 | *(the repo's own)* `check-book.py` | Every agent writing its own link checker or duplicate-id hunt — it checks every link, anchor, owner and D/Q id, and runs on every commit |
-| *(the repo's own)* `task-evidence.py --since REF` | Sorting a range of merges by hand — it lists each PR with its plans and ids |
+| *(the repo's own)* `task-evidence.py --since REF` | Sorting a range of merges by hand — it lists each merge-commit PR with its plans and ids (not squash or rebase merges) |
 | `id_status.py [root]` | Reading every doc to find stale Q and D statuses; its section 2 is candidates only |
 | `fsd_diff.py OLD NEW --out DIR` | Ad-hoc `pdftotext` diffing and section sizing |
 | `fsd_comments.py JSON --since TS [--out DIR]` | Hand-parsing the Drive connector's comment JSON, when `book fsd-threads` cannot run |

@@ -197,6 +197,8 @@ is fixed later through the `fix-defect` flow, on its own branch. This phase appl
 **Documentation changes** describe only what the code, schema, contracts, tests and
 configuration actually do. Do not write intent as though it were behaviour.
 
+A change to a `CLAUDE.md` is proposed only (an owner approves it), and `.claude/book/*.md` is never edited.
+
 The house rules bind it: *one topic, one owner* (the project's `CLAUDE.md`),
 *no new file* (the project's `docs/CLAUDE.md`), *a question to `open-questions.md`* (the project's `CLAUDE.md`).
 
