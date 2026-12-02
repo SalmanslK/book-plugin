@@ -49,7 +49,7 @@ commit this build deploys**:
 | **Features** | `docs/project.md` Part 1 rows and each plan's Tasks whose status moved in the range (`git log -p <from>..<to> -- docs/project.md docs/plans/`) |
 | **Fixed defects** | ids that moved to *Fixed* in `docs/defects.md` (or into its archive) in the range |
 | **Known gaps** | defects still open, and questions still open in `docs/open-questions.md`, that touch a feature in this build |
-| **Changes for the front end** | `git diff <from>..<to> -- docs/api/api-contracts.md` (routes, fields, permissions added, changed or removed) and the guides in `docs/fe-integration-guides/` that changed |
+| **Changes for the front end** | `git diff <from>..<to> -- docs/api/api-contracts.md` (routes, fields, permissions added, changed or removed) and the guides in `docs/fe-integration-guides/` that changed. No `api-contracts.md` (only the dotnet pack generates it): say so, take API changes from the changed guides and plans or ask, and never write "None" from a missing file |
 | **What QA should test** | each feature's requirement rows — the register, `docs/requirements/<module>.md`, in a Book from 1.6, else `docs/Audit/spec-traceability.md` (the requirement, and the test that proves it) — each fixed defect's row, and `docs/qa-artifact-test-suite.md` rows if the Book has one |
 
 Merge commits and their pull request titles help you find things, but **a feature or fix is listed only

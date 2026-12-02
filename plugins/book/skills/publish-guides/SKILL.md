@@ -80,7 +80,8 @@ which guide, and getting the user's agreement before anything is renamed.**
 ### Step 1 — Stand on the branch you mean to publish
 
 The banner in every Doc names the commit it was published from, and repository
-links inside the Docs point at that branch in Bitbucket. **Publish from the base branch**
+links inside the Docs point at that branch on the Git host (the script writes Bitbucket-style
+`/src/<ref>` links; on another host they will not open, so say so). **Publish from the base branch**
 (`<base_ref>`) unless the user has asked for a preview of a feature branch — the FE team reads
 these Docs as the integration branch's truth, and a guide for an unmerged
 endpoint is a promise the API does not keep yet.
@@ -208,9 +209,8 @@ they have ids), then every guide that is not already current — staged with the
 provenance banner under its H1, `[text](other-guide.md#x)` links rewritten to the
 sibling Doc's URL, `[text](../x.md)` links rewritten to the file on the
 published ref in Bitbucket. A Doc whose banner already names the guide's current
-commit is skipped as `current`; `-Force` publishes it anyway (use it after
-changing the banner or the link rewriting, or when a Doc was edited by hand and
-must be put back).
+commit and text fingerprint is skipped as `current`; `-Force` publishes it anyway (use it when
+a Doc was edited by hand and must be put back).
 
 **A run that fails part-way** — after the renames, or with some Docs uploaded —
 leaves the folder partly published. Report exactly what landed (renamed, created,

@@ -169,8 +169,9 @@ trivial", and is still applied only on approval.
   YYYY-MM-DD (<commit>)` to the commit you checked against.
 - **A route, request or permission changed in the guide** but not in the code means you are documenting
   something the contracts do not show. Stop: that is a code change, not a guide fix.
-- **Verify:** `python devtools/checks/check-book.py`, `python devtools/checks/check-fe-guides.py --base <base_ref>` (`config --json base_ref`), and the
-  script again: every approved finding gone, nothing new.
+- **Verify:** `python devtools/checks/check-book.py`, `python devtools/checks/check-fe-guides.py --base <base_ref>` (`config --json base_ref`), and,
+  once the fixes are committed (it reads a ref, not the working tree), the
+  script again with `--ref HEAD`: every approved finding gone, nothing new.
 - **A confirmed defect** (the code is wrong, not the guide): `/book:raise defect` the day it is found.
 
 ## What next

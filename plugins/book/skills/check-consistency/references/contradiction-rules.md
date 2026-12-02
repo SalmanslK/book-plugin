@@ -113,7 +113,7 @@ believed stale artefact in any documentation set — people trust pictures.
 
 Two questions, two orders. **What is true** — which statement is right:
 
-1. **The FSD** (the highest `V<n>`) and the client's other read-only sources. **The FSD wins every
+1. **The FSD** (the highest `V<n>`, or a later delta for the sections it names) and the client's other read-only sources. **The FSD wins every
    conflict** (the Book's rules); a source is evidence, never itself a finding.
 2. **A dated decision** — a resolved question, an ADR, a decision log. A decision outranks any document
    written before it.

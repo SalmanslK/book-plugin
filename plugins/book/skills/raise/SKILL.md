@@ -49,7 +49,7 @@ never guess a number. Re-run it just before the commit if the work took a while.
 - **What is wrong or open, in one or two sentences**, and **where**: the file and line, the route, the
   screen. Open the code; do not write from memory or from a grep hit alone.
 - **The FSD section** it breaks or leaves open, from the highest revision in `requirements/fsd/` — or, for a
-  section a delta since it names, the delta's text, cited `V<n> + delta <stamp>`
+  section a delta since it names, the newest `text.txt` among those deltas, cited `V<n> + delta <stamp>`
   ([reading the FSD](../fact-check/references/reading-the-fsd.md)). Quote the words that matter. Infrastructure, CI, tests and code quality: "No FSD angle".
 - **For a question:** the decision only someone outside can make, as **one closed question in plain
   words, with no section numbers**, and **your recommendation** (what gets built unless the answer says

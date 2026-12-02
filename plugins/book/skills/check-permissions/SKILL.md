@@ -54,12 +54,13 @@ It reads §2, the code's catalogue and the contracts, and prints: the catalogue 
 the code), permissions declared by no route and routes declaring an unknown one, the module → action →
 routes map, and the routes **no permission gates** (any signed-in user) and the anonymous ones. Its
 counts are checked against the contracts' own count line; a **MISMATCH** means read the contracts by
-hand. **BLOCKED** (no plan, no catalogue, or a §2 it reads no permission from) stops the skill there: say
-what is missing. It reads §2 in either shape: one module per row, or one permission per row with role
+hand. **BLOCKED** (no plan, no catalogue, or a §2 it reads no permission from) stops the script there: say
+what is missing. With no plan, compare the FSD with the code by hand and report it as hand-checked. It reads §2 in either shape: one module per row, or one permission per row with role
 columns. It finds the catalogue through the contracts, so a stack without generated contracts is
 **BLOCKED** unless it is told where things are: `--catalogue <the permissions file>` (and `--plan`,
 `--contracts` where they live elsewhere). With `--catalogue` and no contracts it makes the catalogue
-comparison only; say the route checks were not made.
+comparison only; say the route checks were not made. It parses **C# constants only**: on another stack a code
+count of 0 means *not parsed*, not *missing* — compare the catalogue by hand and report it as hand-checked.
 
 Cite its lines; do not re-derive them by reading.
 
@@ -67,7 +68,7 @@ Cite its lines; do not re-derive them by reading.
 
 For each module in scope, locate its permission and role sections with
 `book fsd-page "<heading>" --print` ([reading the FSD](../fact-check/references/reading-the-fsd.md)) and
-read them — a section a delta since `V<n>` names reads from the delta's text instead (same reference).
+read them — a section a delta since `V<n>` names reads from the newest `text.txt` among those deltas instead (same reference).
 Note every action the FSD names and **which roles may do it**, with the section number and
 heading. Where the FSD is silent on an action the code gates, that is a question, not a finding against
 the code.
@@ -93,7 +94,7 @@ is a question for the BA. Report it so; do not pick a side.
 ## The report
 
 ```
-Scope: <module | branch | all> — FSD V<n>, plan §2, code at <commit>
+Scope: <module | branch | all> — FSD V<n> [+ delta <stamp>], plan §2, code at <commit>
 Script: <counts line>; <BLOCKED / MISMATCH / clean>
 
 | Role ↓ / Action → | list | view | create | edit | delete | setstatus | … |   ← per module, from the FSD

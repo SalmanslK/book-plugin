@@ -52,7 +52,7 @@ otherwise readable section is `UNVERIFIED` with the reason.
 
 | | Where | Read it how |
 |---|---|---|
-| **FSD** | `requirements/fsd/… - V<n>.pdf` — **highest `n` numerically**, plus any delta since it (`requirements/fsd/deltas/`) | `book fsd-page "<heading>"` locates the section's pages ([`references/reading-the-fsd.md`](references/reading-the-fsd.md)); print only those. A section a delta names reads from the delta's text and is cited `V<n> + delta <stamp>`. Quote section numbers **and** heading text |
+| **FSD** | `requirements/fsd/… - V<n>.pdf` — **highest `n` numerically**, plus any delta since it (`requirements/fsd/deltas/`) | `book fsd-page "<heading>"` locates the section's pages ([`references/reading-the-fsd.md`](references/reading-the-fsd.md)); print only those. A section any delta since it names reads from the newest `text.txt` among them and is cited `V<n> + delta <stamp>`. Quote section numbers **and** heading text |
 | **Plan(s)** | `docs/plans/<feature>.md`; find them through `docs/project.md` Part 1 (Feature → FSD § → Plan → Status) | §1 *What the FSD says*, §2 decisions, §8 open questions, the *Why* lines in the design sections, and the Tasks marked `Moved` or `Dropped` are the load-bearing parts; build history is in `docs/archive/plans-history.md` |
 | **Answered questions** | `docs/open-questions.md` — a dated BA answer outranks any plan text written before it | *Resolved* holds one line per answered question, by topic — the rule in force; the full record is `docs/archive/questions-resolved.md`. `project.md` Part 3 (latest) and `docs/archive/requirements-history.md` (earlier) for what moved between FSD revisions |
 | **Code** | Where the stack's own `CLAUDE.md` says the code lives — in the dotnet pack, `Domain/Features/`, `Application/Features/<Feature>/` (commands, queries, validators, errors), `API/Endpoints/`, `Persistence/` | Trace the path: entry point → handler → domain → storage |
@@ -126,7 +126,7 @@ requirements, not a second one in the plan.
    rows; a row the backend cannot test is `NOT_BACKEND` (`NOT_APPLICABLE`) with its reason.
 3. **Nobody reads them as gaps.** In the register `NOT_BUILT` already says so. In the old matrix the
    block header says `before build`, the FSD revision and the plan's date.
-4. **The plan's Tasks cite the ids** — each `BE` task names the requirement ids it delivers — so
+4. **The plan's Tasks cite the ids** — each task of our role (`[book] our_role`, default `BE`) names the requirement ids it delivers — so
    `/book:self-review` and the after-build audit check the same list. The plan does not copy the rows.
 5. **Where:** on the feature's own branch, with its plan (docs/CLAUDE.md, *Which branch a doc change goes
    on*). A requirement pass 1 finds the plan missing or reinterpreting is a finding, as always; a gap in

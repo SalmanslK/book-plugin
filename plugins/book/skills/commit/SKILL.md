@@ -38,8 +38,7 @@ context (a subagent's output in this conversation, or one the person pasted from
 whose `Fingerprint:` line equals this hash. Say so in one line and go to Step 2. (Before the commit
 there is no stored verdict to read: `book reviewed` records nothing on an uncommitted tree.) A verdict
 with no `Fingerprint:` line does not count. Anything else — no verdict, a different fingerprint, a
-`NOT READY`, or a review run inline in the session that wrote the change — run the `book:self-review` skill **in a subagent** (CLAUDE.md, *Working with AI
-here*) and wait for its full output.
+`NOT READY`, or a review run inline in the session that wrote the change — run the `book:self-review` skill **in a subagent** (CLAUDE.md, *Git*) and wait for its full output.
 
 - **"NOT READY – Fix blockers before submitting PR"**: show the blockers and
   **stop**. Do not commit.
@@ -65,6 +64,9 @@ work a tier out by hand:
 | `checks` | no build or tests; say so |
 | `build` | `[commands] build`, then `[commands] test` |
 | `modules`, `full` | `[commands] build`, then `[commands] test`, then `[commands] integration` with the printed filter passed as the `FILTER` environment variable: `FILTER=<filter> sh -c "<integration command>"` (as `ci-local.sh` does) |
+
+A command the Book leaves empty (`""`, a project with no stack) is **N/A**: say so, never report it as passed,
+and the rules below apply only to commands that exist.
 
 Read the executed, passed and skipped counts (`tests/CLAUDE.md`):
 a failure, an integration skip, or `0` executed **stops here** — nothing is committed. If
@@ -99,7 +101,8 @@ For each group: `git add` only its files, write its message (Step 3), commit
 - on a `fix/*` branch, carries the `D`/`Q` id or the Jira key **in every commit** —
   tests, tooling and docs groups too; the commit-msg hook refuses one without
   (`… (D1)`, `… (PROJ-310)`). Elsewhere, the id when the commit fixes or answers one
-- has **no** body, co-author line, trailer, or mention of Claude, Anthropic or AI
+- has **no** body (the one exception: `applies delta <stamp>` or `records delta <stamp>` lines, for a commit
+  that carries or records a requirements delta), co-author line, trailer, or mention of Claude, Anthropic or AI
   tooling
 
 ```

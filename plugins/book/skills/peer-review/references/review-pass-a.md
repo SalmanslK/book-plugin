@@ -26,8 +26,8 @@ noticing.**
 So for every feature the diff touches, go the other way — from the
 requirement to the code, not from the code to the requirement:
 
-1. **Read the FSD section the feature claims**, from the highest `V<n>.pdf` in
-   `requirements/fsd/` — that section's pages only (`book fsd-page "<heading>" --print`), by
+1. **Read the FSD section the feature claims**, from the highest `V<n>` in
+   `requirements/fsd/` (and any later delta) — that section only (`book fsd-page "<heading>" --print` for a PDF), by
    [Reading the FSD](../../fact-check/references/reading-the-fsd.md). Extract
    it rather than trusting a summary of it. **Unreadable: stop and tell the
    person** — this pass is never skipped, and a review without it is not a READY.
@@ -115,8 +115,8 @@ Beyond "is it there", is the rule **right**? This is where most of dimension
 | 2 | Business rule implemented incorrectly | Compare the code's actual condition against the FSD sentence word for word — an off-by-one on a comparison operator or an inverted boolean reads fine at a glance |
 | 5 | Incorrect default behaviour | What happens when the caller supplies nothing? Compare against the FSD's stated default, not what seems reasonable |
 | 6 | Incorrect edge-case behaviour | Empty collections, zero, boundary dates, the last item in a page, the first record for a new tenant |
-| 7 | Invalid state allowed | Can the aggregate be constructed or saved in a state the domain forbids? `ISoftDeletable` — deleted is invisible, inactive is visible and labelled; several aggregates carry both and conflating them is this check |
-| 8 | Invalid state transition allowed | Can a status move somewhere the domain doesn't permit — an entity re-entering a terminal state, a business-unit-scoped record changing unit when the FSD forbids it |
+| 7 | Invalid state allowed | Can the aggregate be constructed or saved in a state the domain forbids? Where deleted and inactive both exist (in the dotnet pack, `ISoftDeletable`), deleted is invisible and inactive is visible and labelled; conflating them is this check |
+| 8 | Invalid state transition allowed | Can a status move somewhere the domain doesn't permit — an entity re-entering a terminal state, a scoped record changing its owner or scope when the FSD forbids it |
 | 9 | Required state transition missing | A workflow step the FSD requires that nothing in the diff triggers |
 | 10 | Incorrect operation ordering | File write / row save / old-file delete must run in that order for uploads — a filesystem does not roll back; two separate saves in the wrong order (in the dotnet pack, two `SaveChangesAsync` calls) can commit a user with no invitation |
 | 11 | Duplicate business operation | Can the same request, retried or double-submitted, create two of something meant to be one? |

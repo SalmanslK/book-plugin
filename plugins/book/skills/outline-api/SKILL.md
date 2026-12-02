@@ -74,7 +74,7 @@ For every screen, list what it calls, then merge into one endpoint list for the 
 For each endpoint, write:
 
 - **Method and path** in the module's existing style (`/api/v1/<module>…`).
-- **Permission** — the exact permission from authorization §2. Default-deny: no permission, no endpoint.
+- **Permission** — the exact permission from authorization §2, or from the FSD's permission sections where the project has no such plan. Default-deny: no permission, no endpoint.
 - **Request and response** — fields, types, required, and the FSD section each comes from.
 - **Errors** — status, error code and the FSD's message **verbatim** (missing full stops included).
 - **Source** — the FSD section, and the wireframe frame that showed it.
@@ -94,7 +94,7 @@ For each endpoint, write:
    Raise the questions with `/book:raise question` (it takes the next free id and writes the State
    line) and link them from §8.
 2. Add the work to the plan's **Tasks** — only what §9 does not already hold, keeping the existing
-   numbers: one `BE` task per endpoint group, and one `FE` task to agree the contract with the
+   numbers: one task for our role (`[book] our_role`, default `BE`) per endpoint group, and one task for the consuming side (`FE` by default) to agree the contract with the
    front-end team.
 3. **Report and stop.** Print the endpoint count per screen, the questions raised, and anything
    that differs from the front end's own contract. The contract is agreed with the front-end team

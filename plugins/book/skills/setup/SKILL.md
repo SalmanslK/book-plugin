@@ -39,7 +39,7 @@ Nothing is guessed: an answer the person has not given stays an empty string, wh
 
 ### 0. A repository with no Book yet: fetch the Book
 
-**The Book release this plugin installs:** `v1.7.8`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `f2b1a4a1a19153b72697badda8bffd42dd1c83e9`.
+**The Book release this plugin installs:** `v1.7.9`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `bb38fc1425f2884387f1c37023d615b1031a37ff`.
 
 If `devtools/book.py` is there, the repository has a Book: go to step 1. If it is not, the Book's command
 comes from that release, once:
@@ -52,7 +52,7 @@ comes from that release, once:
 3. Make the folder and fetch the release into it:
    ```sh
    python -c "import tempfile; print(tempfile.mkdtemp(prefix='book-template-'))"
-   git clone --quiet --depth 1 --branch v1.7.8 https://github.com/SalmanslK/book-boilerplate "<folder>/book"
+   git clone --quiet --depth 1 --branch v1.7.9 https://github.com/SalmanslK/book-boilerplate "<folder>/book"
    git -C "<folder>/book" rev-parse HEAD
    ```
    The commit `rev-parse` prints must be the one named above. If it is not, the tag has moved: stop, delete
@@ -105,7 +105,7 @@ Ask in plain words, one at a time, and write each into `book.toml` at the reposi
 | `packs` | Which optional packs: `deploy` (DEV/QA deploys over SSH), `bitbucket` (pull requests on Bitbucket), `fe-guides` (FE integration guides and their Drive copy). A list, `[]` for none. Without a pack its skills stop with "pack not installed" |
 | `base_branch`, `protected_branches` | The integration branch, and every branch reached only by promotion |
 | `git_host`, `ci_live` | Bitbucket or another host; whether CI runs today (if not, the local CI gate is required) |
-| `owners` | The AI-file owners: **each person runs `book pr whoami` themselves** and gives their account id. Written `owners = [{ name = "A Person", account_id = "<id>" }]`, one table per owner, or `[]` |
+| `owners` | The AI-file owners. On Bitbucket **each person runs `book pr whoami` themselves** and gives their account id; on another host write `[]` and say owner approval is then not enforced. Written `owners = [{ name = "A Person", account_id = "<id>" }]`, one table per owner, or `[]` |
 | `jira_site`, `jira_key` | The Jira site and project key, or empty for no tracker |
 | `fsd_label`, `fsd_link` | The FSD's label in the index (`FSD`) and its live Google Doc link |
 | `fe_drive_folder_id` | With `fe-guides` only: the FE team's **existing** Drive folder, from its link — never created here; else `""` |

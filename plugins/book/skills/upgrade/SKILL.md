@@ -60,7 +60,7 @@ carry, by hand, with the person:**
   tool rebuilds the installed copy from it. **No checkout:** offer to fetch one, after the person's yes,
   into a temporary folder outside the repository — a full clone, not `--depth 1`, so every tag is there:
   `git clone --quiet https://github.com/SalmanslK/book-boilerplate "<folder>/book"`, then
-  `git -C "<folder>/book" checkout --quiet v<release>`, then `git -C "<folder>/book" rev-parse HEAD` and compare it with the commit the release publishes (setup step 3 names it for the pinned release); a mismatch means the tag moved: stop, say so. Delete `<folder>` at the end, or on any stop.
+  `git -C "<folder>/book" checkout --quiet v<release>`, then `git -C "<folder>/book" rev-parse HEAD` and compare it with the commit the release publishes (setup step 0 names it for the pinned release; for another, the person gives it from the release page); a mismatch means the tag moved: stop, say so. No published commit to compare: say it is unverified and get the person's yes. Delete `<folder>` at the end, or on any stop.
   `<template>` below is that checkout.
 - **Check the project can be compared:** `devtools/factory/factory.toml` has `[book] name`, `slug`
   and `env_prefix`, and a semver `book_version` (`1.2.8`). A Book installed before init wrote them
@@ -94,6 +94,7 @@ Each file the template owns gets one state:
 | `SPLIT` | a `CLAUDE.md` the Book owned before 1.6, the project's own from now on | kept, importing the Book's rules: never delete it |
 | `UNKNOWN` | no installed version to compare | kept; read its diff |
 | `DECLINED` | in `[book] declined` | never written |
+| `RESOLVED` | a conflict or removal a person already settled | kept |
 
 Show the person the counts, every file under *For a person* (`CONFLICT`, `REMOVED`, `DROPPED`, `UNKNOWN`;
 each is listed there once), and the report's *Diffs to decide on*. The diffs of the `BEHIND` and `NEW`

@@ -22,7 +22,7 @@ fixes the code it is reviewing, and never commits — that is
 [`/book:commit`](../commit/SKILL.md)'s job, which runs this review first.
 `/book:peer-review` is the same review against an open PR, posted to it.
 
-**Run it in a fresh session or a subagent, never in the session that wrote the change** (CLAUDE.md, Working with AI here).
+**Run it in a fresh session or a subagent, never in the session that wrote the change** (CLAUDE.md, Git).
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.

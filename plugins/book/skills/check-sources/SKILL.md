@@ -206,7 +206,7 @@ python devtools/book.py requirements delta [--folder requirements/<source>] --pd
   delta records the time as *not read*). `--no-threads` only when they truly could not be read — the
   report then says *could not check* for them.
 - **A Sheet** (a permissions matrix) has no delta: the command reads only a PDF, and a Sheet is read
-  as CSV. A moved Sheet is reported `moved — waits for the capture day` and captured then.
+  as CSV. A moved Sheet is reported `moved — not captured, waits for the capture day` and captured then.
 - **No move, no file.** Run it without `--save` first; it prints the sections and threads that
   moved and the path it would write. With `--save` it writes
   `<folder>/deltas/<YYYY>-W<ww>/<YYYY-MM-DD HHMM> - delta.md` (UTC) and, when the text moved,
@@ -214,8 +214,9 @@ python devtools/book.py requirements delta [--folder requirements/<source>] --pd
   never edited, like a `V<n>`; neither is a capture.
 - Read the delta, not the whole Doc: its *Sections the text changed in* are Phase 3's scope, and
   its threads are Phase 1's. Record what Phase 5 can record without a snapshot, and say which plans
-  the change lands on. **Every commit that carries a delta names its stamp** (`delta 2026-12-02
-  1430`) — the weekly reconcile finds the commits by it.
+  the change lands on. **The commit that adds the delta files carries the body line `records delta <stamp>`** (`records delta
+  2026-12-02 1430`); only a commit that carries the change into plans, guides or code carries
+  `applies delta <stamp>`. The weekly reconcile counts only the `applies` lines.
 - Report the source as `moved — delta <stamp>, captured at the next weekly sweep`. Until the
   capture, the FSD's *Last checked* `modifiedTime` stays where it was (Phase 1), so the next check
   reports it stale — the honest answer while our copy is behind.
@@ -242,7 +243,7 @@ Decode and verify every capture as the reference says, before treating it as goo
 When the new `V<n+1>` is saved, and deltas were taken against `V<n>`:
 `python devtools/book.py requirements reconcile [--folder …]`, then `--save`. It compares `V<n+1>`
 with the last delta's text and writes `<stamp> - reconciled into V<n+1>.md` in this week's
-folder: the deltas it closes, the commits that carried each (by stamp), and anything in `V<n+1>`
+folder: the deltas it closes, the commits that applied each (`applies delta <stamp>`; a Book at 1.7.8 or earlier also counts a commit that only records it: check those), and anything in `V<n+1>`
 that **no delta had** — missed mid-week, or **undone by the BA**. Each such difference is carried
 now as any change is; an undone change that a plan already absorbed is flagged on that plan and
 put back, never left silently. No delta that week, no file: Part 3's comparison is the whole story.
@@ -298,7 +299,7 @@ moves into `backup/` (Phase 4 — the guard names those files exactly); and the
 link itself changes, and a folder's one **`Last checked:`** line, which each run
 **overwrites** with its date and outcome — captured `V<n>`; unchanged; moved, delta
 `<stamp>` recorded, captured at the next weekly sweep (the `modifiedTime` left at the last
-capture's); or could not check. A check that found nothing leaves only that line and the commit. **Never
+capture's); `moved — not captured, waits for the capture day` (a source with no delta); or could not check. A check that found nothing leaves only that line and the commit. **Never
 append a dated note** — what a revision changed goes in Part 3, what a
 comment answered goes on its question.
 

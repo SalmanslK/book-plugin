@@ -146,7 +146,8 @@ Rules for findings:
 - **Resolved is a state, not a deletion.** Move the entry, add the date and
   the commit or PR that resolved it.
 - **Questions are not findings.** An FSD ambiguity becomes an
-  `open-questions.md` question; the finding that exposed it is `UNVERIFIED` until the
+  `open-questions.md` question; the finding that exposed it is `UNVERIFIED` (a 1.6 Book: keeps its
+  status, noted "not verified at <commit>") until the
   answer lands, and says which question it waits on.
 
 ## The matrix's status vocabulary (a Book before 1.6)

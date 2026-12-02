@@ -16,7 +16,7 @@ Review the current pull request and **post the findings to it**.
 > terminal. This one requires an open PR and writes to it. Use `/book:self-review`
 > before opening; use this one after.
 
-**Run it in a fresh session or a subagent, never in the session that wrote the change** (CLAUDE.md, Working with AI here).
+**Run it in a fresh session or a subagent, never in the session that wrote the change** (CLAUDE.md, Git).
 
 **Arguments**
 

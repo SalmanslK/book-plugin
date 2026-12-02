@@ -77,7 +77,7 @@ and say which applied, in the report:
   sends it to the base branch on a branch of its own:
   `git checkout --no-track -b chore/docs-sync-<yyyy-mm-dd> <base_ref>`. If the checkout holds
   someone else's work, use a worktree and say so.
-- **Commit once per phase; push only at the end.** The phase commits follow `/book:commit`'s grouping
+- **Commit once per phase; push nothing until wrap-up, and then only when the person asks.** The phase commits follow `/book:commit`'s grouping
   and message steps without its review: the review comes once, at wrap-up, before the push (`/book:commit`, Step 1).
 - **Pick the mode** — `sync-plan` suggests one; a long gap since the last sync is your call for
   **full** — and say it in one line, with the changed-docs count.
@@ -91,11 +91,11 @@ and say which applied, in the report:
    as often as the FSD moves, and the week still keeps one version.
 2. **The FSD change list is the Part 3 entry `/book:check-sources` just wrote** — new requirements,
    corrections, renames, what did not change, section by section. Reuse it; do not diff again.
-   **Between captures it is every delta no commit has carried yet** (`requirements/fsd/deltas/<week>/<stamp> -
-   delta.md`; a delta is carried once a commit names its stamp — `git log --grep "delta <stamp>"`), not
+   **Between captures it is every delta compared with the newest `V<n>` that no commit has applied yet** (`requirements/fsd/deltas/<week>/<stamp> -
+   delta.md`; a delta is carried once a commit **applies** it — `git log -i -F --grep "applies delta <stamp>"`; a commit that only records it does not count; a threads-only delta is applied once the commit recording its answers says so), not
    only today's: an earlier run of `/book:check-sources` may have recorded one. Each holds only what is new
    since the one before, so together they are the change list. On the capture day, after a
-   capture, it is the Part 3 entry **plus** the reconcile record: only what no delta had is new work.
+   capture, it is the Part 3 entry **plus** the reconcile record: what no delta had is new work, **and so is every delta against the previous `V<n>` that no commit applied**; deltas older than that are closed.
    `python devtools/skills/fsd_diff.py OLD.pdf NEW.pdf --out <scratch>` is for what that entry does not cover: a pass
    spanning two or more revisions (diff the oldest against the newest), or a section's size. A heading
    inserted renumbers the ones after it; note it.
@@ -121,8 +121,8 @@ and say which applied, in the report:
    entry, the `Last checked:` lines and the answers from comment threads — check they are there; do
    not write them twice. Add the defects and questions steps 5–6 found, through `/book:raise`, as one batch. A source it
    reported `moved — delta <stamp>, captured at the next weekly sweep` has no new snapshot: phases
-   2–5 work from that delta, **every phase commit names its stamp** (`delta <stamp>`) so the weekly
-   reconcile can find what carried it, and the report says the capture is pending.
+   2–5 work from that delta, **every commit of phases 2–5 that applies it carries the body line `applies delta <stamp>`** (one line per stamp), and a commit that only records it
+   carries `records delta <stamp>`, so the weekly reconcile can find what carried it, and the report says the capture is pending.
    **Allocate every new Q and D id yourself**, never in parallel.
 8. **Renumbering:** code comments and tests in their **own** commit, then the build and the
    API-contracts check. Living docs are renumbered in phase 2. Leave alone: `project.md` Part 3,
@@ -208,7 +208,8 @@ Commit.
 1. **Record the pass first:** rewrite the `**Last requirements sync:**` line under `project.md`
    Part 3 — `<date> · <base branch> <short sha> · <mode> · <tokens>`, the tokens measured through Phase 5 —
    and commit it, so the commit reviewed below is the commit the PR opens. The next delta starts
-   from here, and the next run's cost can be compared.
+   from here, and the next run's cost can be compared. A Book at 1.7.8 or earlier reads only `· dev <sha>`: there,
+   write `dev` for the branch name.
 2. **`sh devtools/checks/ci-local.sh`** — for a docs-only pass, its repository (`checks`) tier: the
    generators' `--check`s, `check-book.py`, `check-private-data.py` and the rest. A Phase 1
    renumbering commit that touched code raises the tier to the build and tests — **check the skip

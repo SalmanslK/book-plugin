@@ -71,7 +71,7 @@ suggestion, and suggestions do not go inline on a PR.
 | 46 | Inconsistent coding patterns | The change solves a problem differently from how the codebase already solves it, with no reason given |
 | 47 | Poor separation of concerns | Grab-bag names (`Helper`, `Manager`, `Utils`, `Common`) are a symptom of unassigned responsibility — check the project's own banned-name list |
 | 48 | Code difficult to safely modify or extend | Would a reasonable next change require touching many unrelated places? |
-| 161 | Code the requirement did not ask for | An option, setting, parameter or extension point no criterion needs; a wrapper that only renames a library call; a "while I was here" change outside the Spec's scope. Name the criterion it serves, or it is a finding — the fix is to delete it, or to take it to its own tracked change |
+| 161 | Code the requirement did not ask for | An option, setting, parameter or extension point no criterion needs; a wrapper that only renames a library call; a "while I was here" change outside the plan's scope. Name the criterion it serves, or it is a finding — the fix is to delete it, or to take it to its own tracked change |
 
 ---
 
@@ -227,9 +227,7 @@ volume** — this project's own scale, not a hypothetical.
 **Check the skip count, not the colour.** Tests that need a database or a
 service often skip silently when it is missing, and a filter that matches
 nothing runs nothing — a run that executed nothing looks identical to one that
-passed. In a book run, the run file records which tests prove each
-criterion and that they ran; trust that evidence unless you can show it is
-wrong.
+passed.
 
 ---
 

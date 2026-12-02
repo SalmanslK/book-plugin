@@ -41,8 +41,8 @@ Tables, columns, nullability, keys, **indexes and their filters**, unique
 constraints and what they are scoped by, migrations against the model snapshot,
 and whether `database-scripts/seed/` still matches the schema.
 
-**Index filters are the ones that matter.** A unique index that forgets
-`deleted_at IS NULL` or `tenant_id` is a live bug, not a documentation defect —
+**Index filters are the ones that matter**, where the project soft-deletes or has a scope. A unique index that forgets
+the soft-delete filter (`deleted_at IS NULL`) or the scope column (`tenant_id`) is a live bug, not a documentation defect —
 escalate it rather than writing it down.
 
 ## API

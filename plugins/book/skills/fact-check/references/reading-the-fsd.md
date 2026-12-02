@@ -7,13 +7,18 @@ to any of them.
 **Which file.** `requirements/fsd/… - V<n>.pdf` with the highest `n` **numerically**: list them
 with Glob `requirements/fsd/*.pdf` and compare the numbers; a lexical sort puts `V9` above `V17`.
 The filename is the only version marker.
+An FSD that is not a PDF (Markdown or text) is read directly with Grep and Read; `book fsd-page` and
+the `pdftotext` recipes below are for PDFs only.
 
 **Between weekly captures, the newest text is in a delta.** When
 `python devtools/book.py requirements status` says *"N delta(s) since V<n>"* for the FSD, the Doc moved
-after `V<n>` was captured: the latest `requirements/fsd/deltas/<week>/<stamp> - delta.md` names the
-sections that changed, and the latest `<stamp> - text.txt` (in that week or an earlier one) is the whole
-current text. **For a section a delta names, read it from that `text.txt`** (the Grep tool, on its
-heading) **and cite `V<n> + delta <stamp>`**; every other section reads from `V<n>` as below. A Book
+after `V<n>` was captured. Each `requirements/fsd/deltas/<week>/<stamp> - delta.md` names only what changed
+since the delta before it, so read **every delta compared with `V<n>`**, not just the latest; the newest
+`<stamp> - text.txt` among those is the whole current text (none: the text did not change, `V<n>` stands).
+**For a section any of them names, read it from that `text.txt`** (the Grep tool, on its heading) **and cite
+`V<n> + delta <stamp>`**; every other section reads from `V<n>` as below. A delta names only numbered
+sections: top-level and unnumbered headings are missed,
+so always search each delta's text diff for the heading you need too. A Book
 before the delta command has no `deltas/` folder: `V<n>` is the newest text.
 
 **Print, never write.** The guard refuses `pdftotext` unless its last argument is `-`, including

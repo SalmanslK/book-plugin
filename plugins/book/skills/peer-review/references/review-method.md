@@ -45,9 +45,9 @@ sections:
 | A migration | B5 Data; the idempotent-script proof | The migration's `.cs` in full; `Persistence/CLAUDE.md` (the dotnet pack) | — |
 | Tests only | B9 Testing; whether each test proves the behaviour its name claims | The tests and the code they exercise | B1–B8 unless the tests reveal a product defect |
 | Docs only (`docs/`, other `*.md`) | A2, A3: does each changed statement match the code and the FSD, in the doc that owns it | The changed sections; their owner per *Where knowledge lives* (the project's `CLAUDE.md`) | B1–B11 — say so in the coverage table |
-| Tooling (`devtools/`, `.claude/`, `.githooks/`, CI) | B2, B4 (secrets, what it can reach), B10, B11; whether the tool's own tests cover the change | The changed files in full; the tool's tests | A1 unless it changes what ships; B1, B3, B5 — they check the .NET layers, endpoints and EF Core, which tooling does not hold (a tool that generates them, such as `gen-api-contracts`, is still Tooling) |
+| Tooling (`devtools/`, `.claude/`, `.githooks/`, CI) | B2, B4 (secrets, what it can reach), B10, B11; whether the tool's own tests cover the change | The changed files in full; the tool's tests | A1 unless it changes what ships; B1, B3, B5 — they check the application's layers, endpoints and data access, which tooling does not hold (a tool that generates them, such as `gen-api-contracts`, is still Tooling) |
 | A `CLAUDE.md` (root or nested) | As *Tooling*: B4, B11 — they are rules the guard and checks enforce; and A2 against the docs that own each topic | The changed sections | — |
-| `requirements/**` | Only that the read-only rule held: a new snapshot file; a tracker's current copy replaced with its predecessor added under `backup/`; a `read-me.txt` link, *Last checked* line, or standing rule that a recorded decision changed — never an edit to an existing snapshot or backup | The diff | Everything else — the client's content is not ours to review |
+| `requirements/**` | Only that the read-only rule held: a new snapshot file; a tracker's current copy replaced with its predecessor added under `backup/`; new delta files (`deltas/…`), a reconcile record or a `comment-threads - <date>.md`; a `read-me.txt` link, *Last checked* line, or standing rule that a recorded decision changed — never an edit to an existing snapshot or backup | The diff | Everything else — the client's content is not ours to review |
 | `database-scripts/`, `scripts/` | B5 Data (seed scripts idempotent; fixes dated, never schema), B10; a script something calls by absolute path (a cron job, say) must not move | The changed scripts in full | — |
 | Root build and deploy config — `Directory.Packages.props`, `compose*.yaml`, `Dockerfile`, `appsettings*.json`, `bitbucket-pipelines.yml` | B4 Security, B11 Configuration; licences and the `REPLACE` placeholder rule | The changed files in full | — |
 | Generated files — `docs/api/api-contracts.md`, `docs/database-erd.md`, a migration's `.Designer.cs`, the model snapshot | Only that they were regenerated with their source | The diff, never the whole file | Everything else — review the source they came from |
@@ -288,7 +288,7 @@ Where `CLAUDE.md`,
 `docs/architecture.md` or a plan in
 `docs/plans/` has already decided something, that decision wins. A pattern is
 not wrong merely because another pattern exists. **A change to product or test
-code: read `src/CLAUDE.md`, the code rules, before
+code: read `src/CLAUDE.md`, the code rules, where it exists (the dotnet pack), before
 reviewing it** — it loads by itself only when a file under `src/` is opened, and
 a review from a diff may open none.
 

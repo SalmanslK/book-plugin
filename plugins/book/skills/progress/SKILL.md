@@ -11,7 +11,7 @@ description: >
 **One question:** what has merged into the base branch since the last update, and which tasks did it
 deliver? The answer goes into the plans' **Tasks** sections — the only place a task's status is
 written — and `docs/project.md`'s three generated tables follow — *Task progress*, *Open tasks*
-and *Delivery pace* (`devtools/checks/gen-task-rollup.py`).
+and *Delivery pace* (and the *Ledgers* block) (`devtools/checks/gen-task-rollup.py`).
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
@@ -50,6 +50,9 @@ It lists each pull request merged in that span — its branch, the plans it chan
 Jira ids it carries, the task rows already citing it — and the work branches not merged. It
 reads git only and changes nothing.
 
+It recognises Bitbucket and GitHub **merge commits** only (a Book at 1.7.8 or earlier: Bitbucket only). A host or setting that squashes or rebases leaves
+none: an empty report there proves nothing, so take the merged pull requests from the host or the person.
+
 ### 3. Match each merged pull request to its tasks
 
 For every pull request in the report, decide which task rows it delivered, from — in this order —
@@ -80,7 +83,7 @@ python devtools/checks/gen-task-rollup.py --check
 ```
 
 It rewrites the generated tables **and sets each plan's status line and Part 1 Status from its
-`BE` tasks** (the rule is in the script's header), printing each status it changed. **Never set
+own-role tasks** (`[book] our_role`, default `BE`) (the rule is in the script's header), printing each status it changed. **Never set
 those, or edit the generated tables, by hand** — a status that reads wrong is a task row to
 correct, then rerun. **By hand:** each changed plan's Part 1 row, its PR and open-items text only (never its Status) — the PR
 that completed it and its open items, one line, current state, no build story (`docs/CLAUDE.md`).

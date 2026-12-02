@@ -199,7 +199,7 @@ a step to get a better answer, and never work around a check by running its comm
 ## What next
 
 - **Deployment complete:** if this closes a Jira issue, draft its *Dev testing & notes for FE/QA*
-  (CLAUDE.md, Jira) with the report's counts. It is posted only after approval.
+  (CLAUDE.md, Jira) with the report's counts. The person pastes it onto the issue; never comment on a ticket yourself.
 - **IN PART:** say which variable was missing. Re-run `deploy smoke` once the person has set it.
 - **FAILED and kept:** a confirmed defect goes to `/book:raise defect` the same day.
 - **Stop** after the report. Don't start another deploy, or a fix, in the same turn without being
