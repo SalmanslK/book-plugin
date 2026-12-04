@@ -143,7 +143,10 @@ python <template>/devtools/book.py upgrade --target . --apply
 
 Then, on the branch, in reviewable commits:
 
-1. the applied files, as the tool staged them;
+1. the applied files: the tool stages the new files and the lock, and leaves the files it updated unstaged for
+   review (`git diff`); stage those too, so the commit holds what the lock records. If its message says
+   `book_version stays` because the installed version could not be rebuilt, fetch that version's tag into the
+   template checkout (step 1) and run `--apply` again: a copy or an archive has no tags;
 2. each `CONFLICT`: the template's change merged into the project's copy; say which side won where
    they disagree. Before 1.6, keep the project's stricter lines; from 1.6, a Book file that still
    differs fails check-book, so its change moves to a setting, `[book] declined` or

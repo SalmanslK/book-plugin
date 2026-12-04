@@ -109,7 +109,7 @@ Ask in plain words, one at a time, and write each into `book.toml` at the reposi
 | `base_branch`, `protected_branches` | The integration branch, and every branch reached only by promotion |
 | `git_host`, `ci_live` | Bitbucket or another host; whether CI runs today (if not, the local CI gate is required) |
 | `owners` | The AI-file owners. On Bitbucket **each person runs `book pr whoami` themselves** and gives their account id; on another host write `[]` and say owner approval is then not enforced. Written `owners = [{ name = "A Person", account_id = "<id>" }]`, one table per owner, or `[]` |
-| `jira_site`, `jira_key` | The Jira site and project key, or empty for no tracker |
+| `jira_site`, `jira_key` | The Jira site and project key; `jira_site = "none"` for no tracker (Book 1.7.13 and later; empty means "not yet" and leaves a slot) |
 | `fsd_label`, `fsd_link` | The FSD's label in the index (`FSD`) and its live Google Doc link |
 | `fe_drive_folder_id` | With `fe-guides` only: the FE team's **existing** Drive folder, from its link — never created here; else `""` |
 
