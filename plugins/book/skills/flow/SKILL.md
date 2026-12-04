@@ -51,6 +51,8 @@ the request is plain words ("the BA answered our questions"), name the flow that
 3. **Run each step** by invoking its skill with the arguments the recipe gives, in order. A step with no
    skill is the session's own work or the person's, as the step says.
    - At **✋**, stop and wait for the person.
+   - **`/book:deploy` only the person starts**: it reaches a server, so the plugin lets no session invoke it.
+     At its step, ask the person to type it (`/book:deploy DEV`), and go on once its report is in.
    - At **⏸**, end the session's work here and print the resume prompt below.
    - At a **⟲**, count the rounds; after the third, stop with what is open.
    - A step that says "if …" runs only when that holds; say which way it went.

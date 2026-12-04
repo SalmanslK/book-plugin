@@ -2,9 +2,8 @@
 name: sync-sources
 description: >
   Use when the whole Book must catch up with the client's requirements — "sync the docs with the new
-  FSD", "a new FSD version landed, update everything". End to end: refresh every source, record new
-  answers, defects and questions, carry each FSD change into the plans, FE guides and QA suite, then
-  book:check-consistency, book:trim and book:fact-check. Not for one step alone (use that step's skill).
+  FSD", "a new FSD version landed". End to end: refresh the sources, record answers, defects and
+  questions, carry each FSD change into plans, FE guides and QA suite, then check. Not for one step alone.
 ---
 
 # /book:sync-sources — requirements → docs → code

@@ -1,11 +1,14 @@
 """
 Every Book command a skill names exists in the Book release `/book:setup` installs: a script renamed or a
 `book` subcommand dropped there would leave a skill running a command that is not there. The lists are Book
-1.7.10's, copied from its tree and its CLI; a new Book release updates them with the setup skill's tag.
+1.7.11's, copied from its tree and its CLI; a new Book release updates them with the setup skill's tag.
 """
 from __future__ import annotations
 
+import json
+import os
 import re
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -13,8 +16,8 @@ HERE = Path(__file__).resolve().parent
 PLUGIN = HERE.parent / "plugins" / "book"
 SETUP = PLUGIN / "skills" / "setup" / "SKILL.md"
 
-BOOK_RELEASE = "v1.7.10"
-# Book 1.7.10's scripts: its core tree, and each pack's (installed only where the pack is).
+BOOK_RELEASE = "v1.7.11"
+# Book 1.7.11's scripts: its core tree, and each pack's (installed only where the pack is).
 BOOK_SCRIPTS = {
     "devtools/book.py",
     "devtools/checks/check-book.py", "devtools/checks/check-commit-msg.py", "devtools/checks/check-rules.py",
@@ -27,10 +30,24 @@ BOOK_SCRIPTS = {
     "devtools/skills/next_id.py", "devtools/skills/permission_map.py",
 }
 PACK_SCRIPTS = {"devtools/checks/check-fe-guides.py", "devtools/checks/gen-api-contracts.py"}
-# Book 1.7.10's `python devtools/book.py <command>`: the AI tools' commands and book.py's own.
+# Book 1.7.11's `python devtools/book.py <command>`: the AI tools' commands and book.py's own.
 BOOK_COMMANDS = {"pr", "reviewed", "fingerprint", "protection", "pr-check", "ai-files", "jira", "fsd-threads",
                  "fsd-page", "requirements", "sync-plan", "review-scope", "impact", "deploy", "book", "settings",
                  "config", "verify", "init", "upgrade", "defects"}
+
+
+# The book plugin release Book 1.7.11's .claude/settings.json pins: a plugin release that installs a Book pinning an
+# older one hands every new project the older skills at its next session.
+BOOK_PINS_PLUGIN = "v1.0.14"
+PLUGIN_JSON = PLUGIN / ".claude-plugin" / "plugin.json"
+
+
+def book_checkout() -> Path | None:
+    """A local clone of the Book boilerplate (BOOK_CHECKOUT, else the sibling folder), to read the release from."""
+    for candidate in (os.environ.get("BOOK_CHECKOUT"), str(HERE.parents[1] / "book-boilerplate")):
+        if candidate and (Path(candidate) / ".git").exists():
+            return Path(candidate)
+    return None
 
 
 def texts() -> dict[str, str]:
@@ -57,6 +74,33 @@ class BookCommandTests(unittest.TestCase):
         self.assertGreater(len(named), 10)
         unknown = sorted(f"{rel}: {word}" for rel, word in named if word not in BOOK_COMMANDS)
         self.assertEqual(unknown, [])
+
+
+class ReleasePairTests(unittest.TestCase):
+    def test_the_book_setup_installs_pins_this_plugin_release(self):
+        version = json.loads(PLUGIN_JSON.read_text(encoding="utf-8"))["version"]
+        self.assertEqual(BOOK_PINS_PLUGIN, f"v{version}",
+                         "release a Book that pins this plugin, then point the setup skill at it")
+
+    def test_the_lists_match_the_release_where_a_book_checkout_is_at_hand(self):
+        checkout = book_checkout()
+        commit = re.search(r"at commit `([0-9a-f]{40})`", SETUP.read_text(encoding="utf-8")).group(1)
+        if checkout is None or subprocess.run(["git", "-C", str(checkout), "cat-file", "-e", commit],
+                                              capture_output=True).returncode != 0:
+            self.skipTest("no Book checkout holding the release commit (set BOOK_CHECKOUT): the hand-kept lists stand")
+
+        def git(*args: str) -> str:
+            return subprocess.run(["git", "-C", str(checkout), *args], capture_output=True, text=True,
+                                  encoding="utf-8", check=True).stdout
+
+        tree = set(git("ls-tree", "-r", "--name-only", commit, "devtools").splitlines())
+        packs = "devtools/factory/book-template/packs/"
+        pack_files = {path.split("/", 5)[-1] for path in tree if path.startswith(packs)}
+        self.assertEqual(sorted(BOOK_SCRIPTS - tree), [], "a script the lists name is not in the release")
+        self.assertEqual(sorted(PACK_SCRIPTS - pack_files), [], "a pack script the lists name is not in any pack")
+        settings = json.loads(git("show", f"{commit}:.claude/settings.json"))
+        ref = settings["extraKnownMarketplaces"]["book-plugins"]["source"]["ref"]
+        self.assertEqual(ref, BOOK_PINS_PLUGIN)
 
 
 class SetupPinTests(unittest.TestCase):

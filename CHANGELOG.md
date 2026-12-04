@@ -1,0 +1,19 @@
+# Changelog
+
+What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
+
+## 1.0.14
+
+`/book:deploy` starts only when the person types it (`disable-model-invocation`); `/book:flow` asks for it at its step. Shorter skill descriptions. Installs Book v1.7.11, which pins this release and raises `plugin_min` to 1.0.9.
+
+## Before 1.0.14
+
+Book template v1.6.0 to v1.6.3 need this plugin at 0.7.0 or later (its `plugin_min`; v1.5.1 needs 0.6.1, v1.5.0
+0.6.0). From 0.6.0 a skill runs only `python devtools/book.py`, the Book's command since template v1.4.0. From
+0.7.0 the scripts read a Book's settings through its own loader (`devtools/factory/book_config.py`:
+`factory.toml` over the Book's defaults, from template 1.6) and an older Book's `factory.toml` as before;
+`/book:raise` writes a defect's Type and Source and a question's State where the ledgers have them, and
+`/book:check-sources` proposes each question's State. From 0.8.0 the skills take the base branch from a Book's
+`base_ref` and the protected branches from its settings, not a fixed `dev`; `/book:raise close` closes a fixed
+defect before its review; `/book:fact-check before-build` writes the tests a module owes into the matrix before
+its code; and `/book:progress` suggests tickets, never creating one. In a 1.6 Book `/book:fact-check` writes the requirements register (`docs/requirements/`), `/book:sync-sources` marks a changed requirement `REVERIFY`, and `/book:ship` and `/book:peer-review` check the Git host first, as `book pr` works with Bitbucket only. 0.8.1 changes no skill: the plugin's README says what it runs and sends, with example prompts, troubleshooting and support, and `PRIVACY.md` is its privacy policy, for Anthropic's plugin directory. From 0.9.0 the plugin works on any codebase: in a repository without a Book, every other skill offers `/book:setup` instead of failing. From 1.0.0 the plugin holds no script (the skills run the Book's, in `devtools/skills/`), and from 1.0.4 it pre-approves no command, as Book 1.7.4's shared settings approve none.

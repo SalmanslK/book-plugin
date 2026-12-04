@@ -3,8 +3,8 @@ name: raise
 description: >
   Use when a defect is confirmed or the requirements leave something open — "log this as a bug", "ask
   the BA about X" — to sort a batch (QA findings, call notes), or to close a fixed defect ("close D12").
-  Writes each entry in the house shape with the next free id, a batch only once approved, and moves a
-  fixed row to the archive. Drafts FSD comments, never posts them. Not for fixing the defect.
+  Writes each entry with the next free id (a batch once approved) and archives a fixed row. Drafts FSD
+  comments, never posts them. Not for fixing the defect.
 argument-hint: defect | question | <a list to sort> | close <D id>
 allowed-tools: Read, Grep, Glob
 ---

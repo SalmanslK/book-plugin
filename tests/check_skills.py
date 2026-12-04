@@ -18,7 +18,8 @@ For each `agents/<name>.md`: a frontmatter block whose keys are ones Claude Code
 `name` equal to the file's name, a description within the same limit, and a `tools` list - an agent with
 no tools list inherits every tool, which a reviewer must not.
 
-Then the sum of every skill description is held to LISTING_BUDGET. Over it is a failure here: the plugin's
+Then the sum of the descriptions the model is shown (every skill but those with `disable-model-invocation: true`)
+is held to LISTING_BUDGET. Over it is a failure here: the plugin's
 skills share the session's listing with the project's own skills and the person's other plugins.
 """
 from __future__ import annotations
@@ -82,7 +83,9 @@ def problems(root: Path = ROOT) -> tuple[list[str], int]:
             failures.append(f"{rel}: no description — the skill would never trigger")
         elif len(description) > DESCRIPTION_LIMIT:
             failures.append(f"{rel}: description is {len(description):,} characters; the limit is {DESCRIPTION_LIMIT:,}")
-        total += len(description)
+        # A skill only the person can start (`disable-model-invocation: true`) is not in the model's listing.
+        if fields.get("disable-model-invocation", "").lower() != "true":
+            total += len(description)
         if not re.search(r"^## What next\s*$", text.replace("\r\n", "\n"), re.M):
             failures.append(f"{rel}: no `## What next` section — every skill says what comes after it")
     for path in sorted((root / "agents").glob("*.md")):

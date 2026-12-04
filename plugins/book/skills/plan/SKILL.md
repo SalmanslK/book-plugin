@@ -2,9 +2,9 @@
 name: plan
 description: >
   Use before a feature gets code — "plan the Invoices module", "start the plan for §7", "write the
-  design for this feature". Starts its plan from docs/plans/_template.md: the FSD sections it claims,
-  read and quoted; its row in project.md Part 1; its Tasks in build order with role and status. A gap
-  becomes a question, never a guess. Not for a feature already planned (edit its plan).
+  design for this feature". Starts the plan from docs/plans/_template.md: its FSD sections quoted, its
+  project.md row, its Tasks in build order. A gap becomes a question, never a guess. Not for a feature
+  already planned (edit its plan).
 argument-hint: <feature or FSD section>
 allowed-tools: Read, Grep, Glob
 ---

@@ -5,6 +5,7 @@ description: >
   where the Book has the deploy pack. DEV and QA only: refuse UAT, production or any other host, however
   it is phrased. Gates on a local build and tests, verifies with a smoke test that offers keep or revert,
   and reports; never commits, never prints a secret.
+disable-model-invocation: true
 ---
 
 Deploy the project's backend API to its DEV/QA Compose host. **Default environment is DEV.**

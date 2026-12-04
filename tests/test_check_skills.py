@@ -55,6 +55,13 @@ class CheckSkillsTests(unittest.TestCase):
         failures, _ = check_skills.problems(self.plugin(many))
         self.assertTrue(any("keep them under 9,000" in line for line in failures), failures)
 
+    def test_a_skill_only_the_person_starts_is_outside_the_listing_budget(self):
+        hidden = GOOD.replace("---\n\n# x", "disable-model-invocation: true\n---\n\n# x")
+        many = {f"s{n}": (hidden if n else GOOD).format(name=f"s{n}", extra="y" * 900) for n in range(11)}
+        failures, total = check_skills.problems(self.plugin(many))
+        self.assertEqual([], failures)
+        self.assertLess(total, 1_000)
+
     def test_an_agent_without_tools_fails(self):
         text = "---\nname: tester\ndescription: Runs the tests.\n---\n"
         failures, _ = check_skills.problems(self.plugin({"plan": GOOD.format(name="plan", extra="")}, {"tester": text}))
