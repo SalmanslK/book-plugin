@@ -39,7 +39,7 @@ Nothing is guessed: an answer the person has not given stays an empty string, wh
 
 ### 0. A repository with no Book yet: fetch the Book
 
-**The Book release this plugin installs:** `v1.7.12`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `7f08e31788dd67d18bbc274b1f15d2cf67c310bf`, whose tree (the checksum of every file in it) is `ee7209983392ccdbc37ced79146fd6f579ccb39b`. Both are pinned in the download itself: it asks for that one commit by its id, and stops if the commit or the tree it receives is different.
+**The Book release this plugin installs:** `v1.7.13`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `6c4b868bbc2a041f27a3b4afc7c2c94995a2f3c2`, whose tree (the checksum of every file in it) is `292db4c0e0af6d3d96d46a5aae7db1f4d054b693`. Both are pinned in the download itself: it asks for that one commit by its id, and stops if the commit or the tree it receives is different.
 
 If `devtools/book.py` is there, the repository has a Book: go to step 1. If it is not, the Book's command
 comes from that release, once:
@@ -53,7 +53,7 @@ comes from that release, once:
    ```sh
    python -c "import tempfile; print(tempfile.mkdtemp(prefix='book-template-'))"
    git init --quiet "<folder>/book"
-   git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate 7f08e31788dd67d18bbc274b1f15d2cf67c310bf
+   git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate 6c4b868bbc2a041f27a3b4afc7c2c94995a2f3c2
    git -C "<folder>/book" checkout --quiet --detach FETCH_HEAD
    git -C "<folder>/book" rev-parse HEAD "HEAD^{tree}"
    ```
@@ -74,8 +74,9 @@ python devtools/book.py verify
 ```
 
 Read-only. One line per element (`OK`, `MISSING`, `WRONG <why>`, `TO FILL <slot>`,
-`COULD NOT CHECK <why>`, `N/A`), then the existing checks it calls, then a verdict. It takes a few
-minutes because it runs the self-test suites; `--no-self-tests` is faster but then cannot say READY.
+`COULD NOT CHECK <why>`, `N/A`), then the existing checks it calls, then a verdict. From Book 1.7.13 it
+takes seconds: the self-test suites are N/A there (the local CI runs them; `--self-tests` runs them too). An
+older Book runs them (about 20 minutes) and cannot say READY with `--no-self-tests`.
 If the verdict is **READY**, say so and stop at *What next*. **A Book that exists but is not READY**
 (`READY WITH GAPS` or `NOT READY`): skip steps 2–4 — never ask the answers again or re-run init on it —
 and go to step 6 with verify's lines as the punch list. Steps 2–4 are for a repository with no Book. For another repository, run that

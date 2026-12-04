@@ -27,21 +27,24 @@ the skill says it will. Skills that change files show the change or ask first.
 
 ## Outside services, and when they are reached
 
-The plugin holds no script. The scripts its skills run are the Book's, in your repository's
-`devtools/skills/`, and none of them makes a network call, with one exception (`Publish-FeGuidesToDrive.ps1`,
-below). The others run only `git` and, for PDFs, `pdftotext` on your computer.
+The plugin holds no script. The scripts its skills run are the Book's, in your repository: those in
+`devtools/skills/` make no network call, with one exception (`Publish-FeGuidesToDrive.ps1`, below), and run only
+`git` and, for PDFs, `pdftotext` on your computer. The Book's command (`python devtools/book.py`) reaches a
+service only through the commands in the table below (`book pr`, `book jira`, `book fsd-threads`, `book
+requirements delta`, `book deploy`), each with your own credentials.
 
 | Skill | Service | What is sent | Whose credentials |
 |---|---|---|---|
 | `/book:peer-review`, `/book:ship` | Your team's Bitbucket | Review comments on a pull request; a pull request and its description | Your own Bitbucket token, read from your environment or credential store at the moment of use |
 | `/book:publish-guides` | Your team's Google Drive folder | The project's front-end integration guides, as Google Docs | Your own `rclone` Google Drive remote |
 | `/book:check-sources`, `/book:sync-sources` | Google Drive (read) | Nothing is sent; the client's requirement documents and their comments are read | Your own Google Drive connector in Claude |
+| `/book:sync-threads` | The FSD Google Doc's comment threads | Replies, resolutions and new comments you approved one by one | Your own Google Drive connector in Claude |
 | `/book:progress` | Your team's Jira (read) | Nothing is sent; issues are read, never created or changed | Your own Jira token |
 | `/book:deploy` | Your team's own DEV or QA server, over SSH | The project's build | Your own SSH key; it refuses any other server |
 | `/book:setup`, in a repository with no Book | github.com (public, read): the Book release it names, fetched by its exact commit and checked against its tree | Nothing is sent; one public download, after your yes | None |
 | Skills that run `git fetch` | Your project's own git remote | Nothing beyond a normal `git fetch` | Your own git credentials |
 
-`/book:setup` then runs that release's own `devtools/book.py init`, which installs the Book into the repository: its documents, checks and git hooks (`.githooks/`, switched on with `core.hooksPath`), and a Claude Code `PreToolUse` hook in `.claude/settings.json` that runs the Book's guard (`devtools/factory/hooks/guard.py`) on your computer before each file edit, shell command, read and Drive call. The guard sends nothing anywhere.
+`/book:setup` then runs that release's own `devtools/book.py init`, which installs the Book into the repository: its documents, checks and git hooks (`.githooks/`, switched on with `core.hooksPath`), and a Claude Code `PreToolUse` hook in `.claude/settings.json` that runs the Book's guard (`devtools/factory/hooks/guard.py`, through `run_guard.py`) on your computer before each file edit, shell command, read and MCP tool call. The guard sends nothing anywhere.
 
 Each of these runs only when you ask for that skill. Commands that post, publish, push or deploy wait
 for your yes in the session. The plugin never prints, stores or logs a credential.

@@ -2,6 +2,15 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.16
+
+Skills that act only when asked: `/book:progress` answers "what is left?" read-only and stops on any uncommitted
+change; `/book:self-review` in the session that wrote the change hands off to a subagent; `/book:deploy` refuses a
+target past DEV and QA before any command; `/book:check-sources` records `could not check — threads` where it
+cannot read them. Clearer steps in `/book:commit` (how to read `[commands]`), `/book:plan` (the branch and the
+roles), `/book:raise`, `/book:upgrade` (what apply leaves unstaged; a template with no tags) and `/book:setup`
+(`jira_site = "none"`). Installs Book v1.7.13.
+
 ## 1.0.15
 
 Installs Book v1.7.12, which gives a new Book `devtools/factory/deltas.py`: with 1.7.8 to 1.7.11 every `book`

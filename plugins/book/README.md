@@ -27,7 +27,7 @@ It needs git and Python 3.11 or later; nothing else, whatever language the code 
 
 1. Install the plugin (above) and open your repository in Claude Code.
 2. Run `/book:setup`. It asks a few questions (the product's name, its branches, its tracker), downloads the
-   Book release it is pinned to (v1.7.12, fetched by its commit id `7f08e31788dd…` and its tree checked, once, after your yes, into a temporary folder it removes afterwards),
+   Book release it is pinned to (v1.7.13, fetched by its commit id `6c4b868bbc2a…` and its tree checked, once, after your yes, into a temporary folder it removes afterwards),
    installs the Book into your repository on a `chore/book-setup-<name>` branch, and checks it. An existing
    repository keeps every file it has: setup only adds what is missing.
 3. Fill what `book verify` lists as `TO FILL` (the specification, the owners), then start with `/book:plan`
@@ -63,10 +63,13 @@ computer. The plugin has no telemetry and no server of its own: see [PRIVACY.md]
   front-end guides to Drive through your own `rclone`). Nothing pre-approves them: each asks you first,
   and you may allow the ones you trust for yourself.
 
-- **What `/book:setup` installs**, in a repository with no Book and after your yes: it downloads the Book release it names from github.com (fetched by its exact commit id, and stopped if the commit or its tree differs) and runs its `book init`, which writes the Book's documents and checks, switches on its git hooks (`.githooks/`), and adds a Claude Code `PreToolUse` hook to `.claude/settings.json` that runs the Book's guard before each file edit, shell command, read and Drive call. All of it is in your repository, readable, and changes only through a pull request.
+- **What `/book:setup` installs**, in a repository with no Book and after your yes: it downloads the Book release it names from github.com (fetched by its exact commit id, and stopped if the commit or its tree differs) and runs its `book init`, which writes the Book's documents and checks, switches on its git hooks (`.githooks/`), and adds a Claude Code `PreToolUse` hook to `.claude/settings.json` that runs the Book's guard before each file edit, shell command, read and MCP tool call. All of it is in your repository, readable, and changes only through a pull request.
 
-- **Outside services**, each only on the skill that needs it and with your own credentials: Bitbucket
-  (`/book:peer-review`, `/book:ship`), Google Drive (`/book:publish-guides`, `/book:check-sources`), Jira,
+- **Outside services**, each only on the skill that needs it and with your own credentials. The Git host is
+  **Bitbucket only** (`book pr`, `book protection`, `book ai-files`): on GitHub or elsewhere those commands
+  stop and say so, and the rest of the Book works. Bitbucket
+  (`/book:peer-review`, `/book:ship`), Google Drive (`/book:publish-guides`, `/book:check-sources`, and `/book:sync-threads`, which posts to the FSD's
+  comment threads only what you approve), Jira,
   read only (`/book:progress`), and your own DEV or QA server (`/book:deploy`). Those skills pre-approve
   no command: you approve each one.
 

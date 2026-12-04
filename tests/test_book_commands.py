@@ -1,7 +1,7 @@
 """
 Every Book command a skill names exists in the Book release `/book:setup` installs: a script renamed or a
 `book` subcommand dropped there would leave a skill running a command that is not there. The lists are Book
-1.7.12's, copied from its tree and its CLI; a new Book release updates them with the setup skill's tag.
+1.7.13's, copied from its tree and its CLI; a new Book release updates them with the setup skill's tag.
 """
 from __future__ import annotations
 
@@ -16,8 +16,8 @@ HERE = Path(__file__).resolve().parent
 PLUGIN = HERE.parent / "plugins" / "book"
 SETUP = PLUGIN / "skills" / "setup" / "SKILL.md"
 
-BOOK_RELEASE = "v1.7.12"
-# Book 1.7.12's scripts: its core tree, and each pack's (installed only where the pack is).
+BOOK_RELEASE = "v1.7.13"
+# Book 1.7.13's scripts: its core tree, and each pack's (installed only where the pack is).
 BOOK_SCRIPTS = {
     "devtools/book.py",
     "devtools/checks/check-book.py", "devtools/checks/check-commit-msg.py", "devtools/checks/check-rules.py",
@@ -30,15 +30,15 @@ BOOK_SCRIPTS = {
     "devtools/skills/next_id.py", "devtools/skills/permission_map.py",
 }
 PACK_SCRIPTS = {"devtools/checks/check-fe-guides.py", "devtools/checks/gen-api-contracts.py"}
-# Book 1.7.12's `python devtools/book.py <command>`: the AI tools' commands and book.py's own.
+# Book 1.7.13's `python devtools/book.py <command>`: the AI tools' commands and book.py's own.
 BOOK_COMMANDS = {"pr", "reviewed", "fingerprint", "protection", "pr-check", "ai-files", "jira", "fsd-threads",
                  "fsd-page", "requirements", "sync-plan", "review-scope", "impact", "deploy", "book", "settings",
                  "config", "verify", "init", "upgrade", "defects"}
 
 
-# The book plugin release Book 1.7.12's .claude/settings.json pins: a plugin release that installs a Book pinning an
+# The book plugin release Book 1.7.13's .claude/settings.json pins: a plugin release that installs a Book pinning an
 # older one hands every new project the older skills at its next session.
-BOOK_PINS_PLUGIN = "v1.0.15"
+BOOK_PINS_PLUGIN = "v1.0.16"
 PLUGIN_JSON = PLUGIN / ".claude-plugin" / "plugin.json"
 
 
