@@ -2,6 +2,11 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.15
+
+Installs Book v1.7.12, which gives a new Book `devtools/factory/deltas.py`: with 1.7.8 to 1.7.11 every `book`
+command in a newly set-up Book failed (Book D125). No skill changes.
+
 ## 1.0.14
 
 `/book:deploy` starts only when the person types it (`disable-model-invocation`); `/book:flow` asks for it at its step. Shorter skill descriptions. Installs Book v1.7.11, which pins this release and raises `plugin_min` to 1.0.9.
