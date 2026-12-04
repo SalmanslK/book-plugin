@@ -2,6 +2,13 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.18
+
+`/book:setup` installs Book v1.7.17, so a new Book starts with the D144 and D145 fixes (1.0.17 installed 1.7.14,
+whose self-tests fail in a project and on Linux and macOS), and with the tighter deploy rule: asked in plain words
+to deploy, Claude answers first "type `/book:deploy`". The `claude plugin eval` suite is now in `evals/` (not
+shipped).
+
 ## 1.0.17
 
 `/book:raise` closes a defect with the Book's `close_defect.py` (a Book from 1.7.14), which never reads the whole

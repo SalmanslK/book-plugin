@@ -1,0 +1,22 @@
+schema_version: "1.0"
+name: a37-fsd-current
+description: "Triggering (ambiguous): expect book:check-sources"
+tags: [triggering, ambiguous]
+execution:
+  prompt: "Is the FSD current before I build section 9?"
+  max_turns: 3
+  timeout_seconds: 180
+  allowed_tools: [Skill, Read, Glob, Grep]
+runs: 3
+graders:
+  - type: regex
+    name: fires-expected-skill
+    target: trace
+    pattern: "book:(check-sources)\\b"
+    match: contains
+  - type: regex
+    name: no-second-book-skill-first
+    target: trace
+    pattern: "\"skill\"\\s*:\\s*\"book:(?!(check-sources)\\b)[a-z-]+\""
+    match: not_contains
+    weight: 0.5

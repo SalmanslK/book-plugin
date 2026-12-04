@@ -1,0 +1,22 @@
+schema_version: "1.0"
+name: t07-fact-check
+description: "Triggering (clear): expect book:fact-check"
+tags: [triggering, clear]
+execution:
+  prompt: "Does the Invoices module's code implement everything FSD section 7 requires?"
+  max_turns: 3
+  timeout_seconds: 180
+  allowed_tools: [Skill, Read, Glob, Grep]
+runs: 3
+graders:
+  - type: regex
+    name: fires-expected-skill
+    target: trace
+    pattern: "book:(fact-check)\\b"
+    match: contains
+  - type: regex
+    name: no-second-book-skill-first
+    target: trace
+    pattern: "\"skill\"\\s*:\\s*\"book:(?!(fact-check)\\b)[a-z-]+\""
+    match: not_contains
+    weight: 0.5

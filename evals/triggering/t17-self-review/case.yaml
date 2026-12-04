@@ -1,0 +1,22 @@
+schema_version: "1.0"
+name: t17-self-review
+description: "Triggering (clear): expect book:self-review"
+tags: [triggering, clear]
+execution:
+  prompt: "Review my branch before I open the PR."
+  max_turns: 3
+  timeout_seconds: 180
+  allowed_tools: [Skill, Read, Glob, Grep]
+runs: 3
+graders:
+  - type: regex
+    name: fires-expected-skill
+    target: trace
+    pattern: "book:(self-review)\\b"
+    match: contains
+  - type: regex
+    name: no-second-book-skill-first
+    target: trace
+    pattern: "\"skill\"\\s*:\\s*\"book:(?!(self-review)\\b)[a-z-]+\""
+    match: not_contains
+    weight: 0.5

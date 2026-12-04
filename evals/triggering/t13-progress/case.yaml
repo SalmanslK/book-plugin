@@ -1,0 +1,22 @@
+schema_version: "1.0"
+name: t13-progress
+description: "Triggering (clear): expect book:progress"
+tags: [triggering, clear]
+execution:
+  prompt: "Update the task statuses from what merged this week."
+  max_turns: 3
+  timeout_seconds: 180
+  allowed_tools: [Skill, Read, Glob, Grep]
+runs: 3
+graders:
+  - type: regex
+    name: fires-expected-skill
+    target: trace
+    pattern: "book:(progress)\\b"
+    match: contains
+  - type: regex
+    name: no-second-book-skill-first
+    target: trace
+    pattern: "\"skill\"\\s*:\\s*\"book:(?!(progress)\\b)[a-z-]+\""
+    match: not_contains
+    weight: 0.5

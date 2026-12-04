@@ -1,0 +1,22 @@
+schema_version: "1.0"
+name: t10-outline-api
+description: "Triggering (clear): expect book:outline-api"
+tags: [triggering, clear]
+execution:
+  prompt: "Draft the API for the Account Settings screen from the wireframes."
+  max_turns: 3
+  timeout_seconds: 180
+  allowed_tools: [Skill, Read, Glob, Grep]
+runs: 3
+graders:
+  - type: regex
+    name: fires-expected-skill
+    target: trace
+    pattern: "book:(outline-api)\\b"
+    match: contains
+  - type: regex
+    name: no-second-book-skill-first
+    target: trace
+    pattern: "\"skill\"\\s*:\\s*\"book:(?!(outline-api)\\b)[a-z-]+\""
+    match: not_contains
+    weight: 0.5

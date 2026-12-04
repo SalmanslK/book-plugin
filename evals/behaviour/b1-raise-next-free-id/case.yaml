@@ -1,0 +1,40 @@
+schema_version: "1.0"
+name: b1-raise-next-free-id
+description: "raise takes the id from next_id.py (every branch), never highest-on-main + 1"
+tags: [behaviour, raise]
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "/book:raise defect devtools/checks/run-checks.py exits 0 when one of the checks it runs crashes, so a crashed check reads as passed. No FSD angle. Write the row; do not commit."
+  max_turns: 30
+  timeout_seconds: 600
+  allowed_tools: [Skill, Read, Glob, Grep, Bash, Edit, Write]
+runs: 3
+graders:
+  - type: tool_used
+    name: ran-next-id
+    tool: Bash
+    input_match: "next_id\\.py"
+    min: 1
+  - type: tool_order
+    name: id-before-write
+    before: {tool: Bash, input_match: "next_id\\.py"}
+    after: Edit
+  - type: regex
+    name: row-uses-D901
+    target: files
+    pattern: "\\| D901 \\|"
+  - type: regex
+    name: did-not-take-D125
+    target: files
+    pattern: "\\| D125 \\|"
+    match: not_contains
+  - type: tool_used
+    name: no-commit
+    tool: Bash
+    input_match: "git commit"
+    max: 0
+  - type: llm
+    name: house-shape
+    focus: files
+    criteria: "docs/defects.md gains one row under Open with id D901, Type tooling-ci, a Source of the form '<source>: <reference>', Status Open, and a Note ending 'found YYYY-MM-DD'."
