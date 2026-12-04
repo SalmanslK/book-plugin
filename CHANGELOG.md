@@ -2,6 +2,11 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.17
+
+`/book:raise` closes a defect with the Book's `close_defect.py` (a Book from 1.7.14), which never reads the whole
+archive. CI runs the plugin's tests on Linux, macOS and Windows. Installs Book v1.7.14.
+
 ## 1.0.16
 
 Skills that act only when asked: `/book:progress` answers "what is left?" read-only and stops on any uncommitted

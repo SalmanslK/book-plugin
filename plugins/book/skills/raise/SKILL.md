@@ -144,11 +144,14 @@ delete a row, never reuse an id.**
    (Closing after the review moves HEAD and voids the READY verdict `/book:ship` needs.) A defect already
    fixed by something merged: a `chore/docs-<slug>` branch cut from the base with `--no-track`, citing
    that PR.
-3. **Move the row** into the archive's table, using that table's own columns: Status `Fixed`, and what
+3. **Move the row** with the Book's script (a Book from 1.7.14), which never reads the whole archive:
+   `python devtools/skills/close_defect.py D<n> --fixed-in "<branch, PR or release>" --summary "<what it was>"`
+   prints the archived row and the *Fixed* line; show them, then run it again with `--apply`. Without the
+   script, move it by hand into the archive's table, using that table's own columns: Status `Fixed`, and what
    fixed it in *Fixed in* where the table has it, else at the end of the Note — *Fixed in
    `fix/<id>-<slug>`* (the branch: its PR number does not exist yet; `/book:progress` puts the PR in once
    it merges), or *Fixed in PR #n* for one already merged. Keep the row's words.
-4. **Add the *Fixed* line** in `docs/defects.md`, in id order: `- **D<n>** — <what it was, in a few
+4. **Add the *Fixed* line** in `docs/defects.md`, in id order (the script does this too): `- **D<n>** — <what it was, in a few
    words>. Fixed in <commit, PR or release>.`
 5. **Check:** `python devtools/checks/check-book.py`. Show the moved row and the new line. Commit only when
    asked; the message names the id.
