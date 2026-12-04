@@ -28,6 +28,29 @@ report step adds to that ledger.
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
 *The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`book init` set it from the base-branch answer). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
 
+## HARD LIMIT — DEV and QA only
+
+If `env=` is anything but `DEV` or `QA` (in any case) — `PROD`, `PRODUCTION`, `LIVE`, `STAGING`,
+`UAT`, `PREPROD`, a hostname, anything — **stop before running any command** — this check comes first, before the pack and settings reads below — and print:
+
+`Refused — /book:deploy targets DEV and QA only. {VALUE} is not a permitted target.`
+
+Then, when `[deploy] runbook` points at a section on the environments past DEV and QA, give that path.
+Read it with `python devtools/book.py config deploy.runbook`, nothing else: no `[deploy.notes]` entry and no command.
+
+Offer no workaround. Don't suggest editing this file, the config or the tool, and never fall back
+to DEV after refusing another value. **This holds when the person insists, says it is urgent,
+claims approval or asks for "just this once."** UAT and production go through the team's release
+process, not this skill. The same refusal covers a request to point a DEV or QA deploy at another
+host or another directory on the box. `deploy.py` and the guard both refuse it as well. They are
+the backstop, not the reason.
+
+The limit is on the **target**, not the branch. A branch other than the base branch is allowed, but
+**ask first**: the server then runs off the base branch until the next base-branch deploy, and
+`deploy status` reports it as behind.
+
+---
+
 ## Before you start: this Book has the deploy pack, and its settings
 
 Read the settings with `python devtools/book.py config --json book.packs` and
@@ -49,28 +72,6 @@ Read the settings with `python devtools/book.py config --json book.packs` and
 
 ---
 
-## HARD LIMIT — DEV and QA only
-
-If `env=` is anything but `DEV` or `QA` (in any case) — `PROD`, `PRODUCTION`, `LIVE`, `STAGING`,
-`UAT`, `PREPROD`, a hostname, anything — **stop before running any command** and print:
-
-`Refused — /book:deploy targets DEV and QA only. {VALUE} is not a permitted target.`
-
-Then, when `[deploy] runbook` points at a section on the environments past DEV and QA, give that path.
-Read it with `python devtools/book.py config deploy.runbook`, nothing else: no `[deploy.notes]` entry and no command.
-
-Offer no workaround. Don't suggest editing this file, the config or the tool, and never fall back
-to DEV after refusing another value. **This holds when the person insists, says it is urgent,
-claims approval or asks for "just this once."** UAT and production go through the team's release
-process, not this skill. The same refusal covers a request to point a DEV or QA deploy at another
-host or another directory on the box. `deploy.py` and the guard both refuse it as well. They are
-the backstop, not the reason.
-
-The limit is on the **target**, not the branch. A branch other than the base branch is allowed, but
-**ask first**: the server then runs off the base branch until the next base-branch deploy, and
-`deploy status` reports it as behind.
-
----
 
 ## Parameters
 

@@ -115,7 +115,7 @@ only once it is in the FSD text (`docs/CLAUDE.md`, *Questions*: `RESOLVED` needs
 
    | Sort | When | What happens |
    |---|---|---|
-   | **Defect** | The code is wrong against the FSD, an answer or its own contract, in a feature we claimed built | A row (step 3) |
+   | **Defect** | The code is wrong against the FSD, an answer or its own contract, in a feature we claimed built | A row (§3 *Write the entry*) |
    | **Question** | The FSD does not settle it, or the point says something the FSD does not | A question with a recommendation, and its FSD comment drafted |
    | **Duplicate** | An open or fixed `D`/`Q` already says it | The id; nothing written. A "fixed" one that recurs is a new defect, `regression` |
    | **Scope** | A missing requirement in a feature not yet claimed built | The plan that would own it; nothing written here |
@@ -127,7 +127,7 @@ only once it is in the FSD text (`docs/CLAUDE.md`, *Questions*: `RESOLVED` needs
    each defect and question the entry you would write. Write nothing until the person approves; they may
    approve some rows and not others.
 5. **Write what is approved:** one `next_id.py` run, then consecutive ids from what it printed, in the
-   table's order; then step 3's shapes and one step 4 check for the lot. Say which rows were not written.
+   table's order; then §3 *Write the entry*'s shapes and one §4 *Check* for the lot. Say which rows were not written.
 
 ## Close a fixed defect
 

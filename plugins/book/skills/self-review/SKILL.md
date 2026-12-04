@@ -1,8 +1,8 @@
 ---
 name: self-review
 description: >
-  Use before committing or opening a pull request, to review everything that differs from the base
-  branch against the team's review checklist. Read-only: prints a READY or NOT READY verdict
+  Use before committing or opening a pull request, or when asked to "review my branch / my changes / this",
+  to review everything that differs from the base branch against the team's review checklist. Read-only: prints a READY or NOT READY verdict
   and records it, which `book pr open` requires. For an
   open PR use book:peer-review; for FSD traceability, book:fact-check.
 allowed-tools: Read, Grep, Glob
@@ -23,6 +23,10 @@ fixes the code it is reviewing, and never commits — that is
 `/book:peer-review` is the same review against an open PR, posted to it.
 
 **Run it in a fresh session or a subagent, never in the session that wrote the change** (CLAUDE.md, Git).
+**If this session wrote or edited any of the change**, do not review it here: start a subagent (the Agent
+tool, a general-purpose agent) with the instruction "Run the `book:self-review` skill on this branch and return
+its full output", wait for it, and relay its verdict and findings word for word. A session that cannot start a
+subagent says so and asks the person to run `/book:self-review` in a fresh session.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.

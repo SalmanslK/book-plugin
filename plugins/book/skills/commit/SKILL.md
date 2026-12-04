@@ -59,6 +59,9 @@ recipe, review here: a commit the person asked for alone is the change they are 
 `python devtools/book.py impact --ci` prints `tier=`, `filter=` and `reason=` — never
 work a tier out by hand:
 
+Read each command with `python devtools/book.py config commands.build` (`commands.test`,
+`commands.integration`): the merged settings, never the raw file. An empty line is an empty command.
+
 | Tier | Run |
 |---|---|
 | `checks` | no build or tests; say so |

@@ -1,9 +1,10 @@
 ---
 name: progress
 description: >
-  Use after a run of merges, before a status meeting, or when asked "what is left". Brings each plan's
-  tasks and docs/project.md up to date with what merged, regenerates the roll-up, suggests what the
-  work tracker lacks, and lands it through a pull request. Not for plan-versus-code drift (book:check-docs).
+  Use after a run of merges, before a status meeting, or when asked "what is left" (that alone is answered
+  read-only). Brings each plan's tasks and docs/project.md up to date with what merged, regenerates the
+  roll-up, suggests what the work tracker lacks, and lands it through a pull request. Not for plan-versus-code
+  drift (book:check-docs).
 ---
 
 # /book:progress — the task lists, from what the base branch holds
@@ -26,14 +27,19 @@ branch cut from `<base_ref>`, and its pull request into it opens only when the p
 
 *The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`book init` set it from the base-branch answer). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
 
+**A question is answered, not acted on.** "What is left?", "where are we?", "what's open?" — read
+`docs/project.md`'s *Open tasks* and *Task progress* on `<base_ref>` (`git show <base_ref>:docs/project.md`),
+answer from them, say when they were last brought up to date, and **stop**: no branch, no edit, no commit.
+Offer the update below; run it only when the person asks to update the task lists.
+
 ---
 
 ## Steps
 
 ### 1. Start from the base branch
 
-1. `git status --short` — **if the checkout has someone else's uncommitted work, stop and say
-   so.** Never stash or carry it.
+1. `git status --short` — **if the checkout has any uncommitted change, stop and say so.** Whose it is
+   cannot be told from here, and a new branch would carry it along. Never stash or carry it.
 2. `git fetch origin`, then
    `git checkout --no-track -b chore/docs-project-progress-<YYYY-MM-DD> <base_ref>` — a general
    refresh, so `chore/docs-<slug>` (docs/CLAUDE.md, *Which branch a doc change goes on*).

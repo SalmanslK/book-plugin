@@ -317,8 +317,10 @@ comment answered goes on its question.
 3. **Moved or not.** If nothing moved, stop here
 4. **What changed**, in the four categories, with section numbers
 4a. **What the comment threads say** — threads new or replied-to since the last run,
-    and which questions they answer. "No new threads" is a result; "did not read them"
-    is not an option
+    and which questions they answer. "No new threads" is a result. Where they could not be read (no Drive
+    connector and no `live_credential`, so only a PDF export, which drops comments), the result is
+    **`could not check — threads: <why>`**, written where the person reads it, and the run is not called
+    complete; leaving the threads out silently is never a result (the Book's rules, *Blocked means stop*)
 5. **What it lands on** — questions answered, plans affected, contradictions with built
    code, schedule impact; the States proposed, and what to post, ask to add or resolve
 6. **What was captured or recorded** — new snapshot filenames and the Part 3 section added; or the

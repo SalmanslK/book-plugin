@@ -47,7 +47,9 @@ likely — and stops for the person to approve it before any code is written.
 ## 2. Write the plan
 
 **Check the branch first** (`git branch --show-current`): the plan goes on the feature's own branch
-(`docs/CLAUDE.md`, *Which branch a doc change goes on*); on the wrong one, stop and offer to cut it.
+(`docs/CLAUDE.md`, *Which branch a doc change goes on*); on the wrong one, stop and offer to cut it:
+`git fetch origin` then `git checkout --no-track -b feature/<KEY>-<n>-<feature-slug> <base_ref>` for a Jira-tracked
+feature, else `feature/<feature-slug>` (`<base_ref>`: `python devtools/book.py config base_ref`).
 
 Copy `docs/plans/_template.md` to `docs/plans/<feature-slug>.md` and fill it, deleting what does not
 apply (an empty heading reads as an omission):
@@ -59,7 +61,7 @@ apply (an empty heading reads as an omission):
 - **§2–§7:** only what the FSD and the architecture already decide; a load-bearing choice gets its case
   and what was rejected. **§6 API surface:** for a feature with screens, hand it to `/book:outline-api`.
 - **§8 Open questions:** each gap with its Q id, raised with `/book:raise question`.
-- **§9 Tasks:** every task in build order, each with the FSD § it delivers (the *FSD* column), its role (one of `[book] roles`; by default `BE`, `FE`, `QA`, `BA`,
+- **§9 Tasks:** every task in build order, each with the FSD § it delivers (the *FSD* column), its role (one of `[book] roles`, which `python devtools/book.py config --json book.roles` prints; by default `BE`, `FE`, `QA`, `BA`,
   `DevOps`), status `Not started`, and its Jira key if the project uses Jira; small enough that one pull request lands one.
 
 Then **its row in `docs/project.md` Part 1**, in the right phase table, and regenerate the roll-up:
