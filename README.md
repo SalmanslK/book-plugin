@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img src="assets/banner.svg" alt="book plugin: Sail by the Book. Claude Code skills that plan, review and ship your project by its Book." width="100%">
+</picture>
+
 # Book plugin
 
 The Book's AI skills and agents, packaged as one Claude Code plugin named `book`. Its skills are called
