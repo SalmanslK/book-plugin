@@ -13,12 +13,12 @@
   <path d="M226 222 C240.0 222 240.0 150 254 150 C270.0 150 270.0 206 286 206 C302.0 206 302.0 134 318 134 C332.0 134 332.0 186 346 186" fill="none" stroke="#ff5bb0" stroke-width="4.5" stroke-dasharray="11 8" stroke-linecap="round"/>
   <circle cx="226" cy="222" r="7" fill="#ff5bb0" stroke="#fbfbf2" stroke-width="2.5"/><circle cx="254" cy="150" r="7" fill="#ff5bb0" stroke="#fbfbf2" stroke-width="2.5"/><circle cx="286" cy="206" r="7" fill="#ff5bb0" stroke="#fbfbf2" stroke-width="2.5"/><circle cx="318" cy="134" r="7" fill="#ff5bb0" stroke="#fbfbf2" stroke-width="2.5"/><circle cx="346" cy="186" r="7" fill="#ff5bb0" stroke="#fbfbf2" stroke-width="2.5"/>
   <polygon points="200,35 368,64 368,128" fill="#ffe680" opacity=".5"/>
-  <path d="M186 176 L191 46 L209 46 L214 176 Z" fill="#ffffff" stroke="#13242e" stroke-width="3"/>
+  <path d="M186 176 L191 46 L209 46 L214 176 Z" fill="#ffffff" stroke="#cfe3ea" stroke-width="3"/>
   <path d="M188 150 h24 M189 120 h22 M190 90 h20 M190 62 h20" stroke="#c42b1c" stroke-width="11"/>
-  <rect x="187" y="24" width="26" height="22" fill="#ffe680" stroke="#13242e" stroke-width="3"/>
-  <path d="M200 24 v22" stroke="#13242e" stroke-width="2"/>
-  <path d="M182 46 h36" stroke="#13242e" stroke-width="5" stroke-linecap="round"/>
-  <path d="M184 24 L200 8 L216 24 Z" fill="#13242e"/>
+  <rect x="187" y="24" width="26" height="22" fill="#ffe680" stroke="#cfe3ea" stroke-width="3"/>
+  <path d="M200 24 v22" stroke="#cfe3ea" stroke-width="2"/>
+  <path d="M182 46 h36" stroke="#cfe3ea" stroke-width="5" stroke-linecap="round"/>
+  <path d="M184 24 L200 8 L216 24 Z" fill="#cfe3ea"/>
 </g>
   <text x="520" y="136" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="-1.5" fill="#e6f0f2">book plugin</text>
   <text x="520" y="183" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#ff5bb0">Sail by the Book</text>
