@@ -2,7 +2,8 @@
 # Scaffold: a fresh clone of the Book boilerplate in the case's working directory (cwd).
 set -euo pipefail
 SRC="${BOOK_BOILERPLATE:-https://github.com/SalmanslK/book-boilerplate}"
-git clone --quiet "$SRC" .
+# The Book release this plugin installs, so a later Book commit does not change the result.
+git clone --quiet --branch "${BOOK_REF:-v1.7.18}" "$SRC" .
 git config user.email eval@example.invalid
 git config user.name "Eval Runner"
 

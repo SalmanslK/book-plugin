@@ -2,6 +2,15 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.19
+
+`/book:setup` installs Book v1.7.18 (the guard refuses a git command built at run time and more credential
+read-outs; a template-only pin test no longer runs in projects: D146-D151). The README says what the skills need
+beyond git and Python (`python` by that name, and `sh`, `pdftotext`, `rclone` or `ssh` for a few skills). Tests
+now check every flag and `pr` action a skill passes to the Book, and the eval suite (each case's name, skills,
+scaffold and executable bit). The evals clone the Book release setup installs (`BOOK_REF`), run on macOS
+(`sed -i.bak`, `python3`), and `run.sh all` runs both sets and keeps each one's results.
+
 ## 1.0.18
 
 `/book:setup` installs Book v1.7.17, so a new Book starts with the D144 and D145 fixes (1.0.17 installed 1.7.14,

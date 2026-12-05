@@ -10,9 +10,9 @@ The plugin's `claude plugin eval` suite. Not shipped with the plugin.
 
 Run from the repository root: `bash evals/run.sh triggering|behaviour|all`. Each run costs money (the triggering
 set about $15 at most; `--max-cost-usd` caps it). Cases with a `scaffold.sh` clone the Book first, from
-`BOOK_BOILERPLATE` (a path or URL; default the GitHub repository): set it to a local checkout to test an unreleased
-Book. `--scaffold` runs those scripts as you, so run only cases from this repository. Results stay in
+`BOOK_BOILERPLATE` (a path or URL; default the GitHub repository) at `BOOK_REF` (default: the release
+`/book:setup` installs); set them to a local checkout and a branch to test an unreleased Book. `--scaffold` runs those scripts as you, so run only cases from this repository. Results stay in
 `evals/.stage/` (ignored).
 
 Last full run (2026-12-05, plugin 1.0.17): 39 of 41 triggering cases at 100%; `t27` 100% and `t26` 67% once
-scaffolded. Book 1.7.17's deploy rule aims at `t26`.
+scaffolded. With Book 1.7.17's deploy rule, `t26` scored 100% (3 of 3 runs, plugin 1.0.18).

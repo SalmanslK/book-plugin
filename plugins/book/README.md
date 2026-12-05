@@ -23,11 +23,14 @@ opens the project is offered the same version.
 
 ## Use it on your own codebase
 
-It needs git and Python 3.11 or later; nothing else, whatever language the code is in.
+It needs git and Python 3.11 or later, whatever language the code is in. The skills run `python`: where only
+`python3` exists (stock Linux and macOS), make `python` name it (`python-is-python3`, or an alias). A few skills
+need one more tool, only when used: `sh` for the local CI (`/book:ship`; Git Bash on Windows), `pdftotext`
+to read an FSD that is a PDF, `rclone` to publish the guides to Drive, and `ssh` to deploy.
 
 1. Install the plugin (above) and open your repository in Claude Code.
 2. Run `/book:setup`. It asks a few questions (the product's name, its branches, its tracker), downloads the
-   Book release it is pinned to (v1.7.17, fetched by its commit id `dbc7df9cfcf4…` and its tree checked, once, after your yes, into a temporary folder it removes afterwards),
+   Book release it is pinned to (v1.7.18, fetched by its commit id `be09a09fa51d…` and its tree checked, once, after your yes, into a temporary folder it removes afterwards),
    installs the Book into your repository on a `chore/book-setup-<name>` branch, and checks it. An existing
    repository keeps every file it has: setup only adds what is missing.
 3. Fill what `book verify` lists as `TO FILL` (the specification, the owners), then start with `/book:plan`
