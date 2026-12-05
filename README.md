@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner.png" alt="book plugin: Sail by the Book. Claude Code skills that plan, review and ship your project by its Book." width="100%">
+  <img src="assets/banner.png" alt="book plugin: Claude Code skills that plan, review and ship your project by its Book, with a guard on every command." width="100%">
 </picture>
 
 # Book plugin

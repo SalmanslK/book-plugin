@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!--
+  Source of the repo artwork. Open with a hash to see one piece:
+    #banner        README banner, light   (1280x400, rendered at 2x to banner.png)
+    #banner-dark   README banner, dark    (1280x400, rendered at 2x to banner-dark.png)
+    #social        GitHub social preview  (1280x640, rendered to social-preview.png)
+  Render: a browser window of the piece's size (x2 for the banners, with ?x2), screenshot the viewport.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>book plugin artwork</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--dot:#e7e9ee;--ink:#0f1419;--mute:#566270;--line:#e3e6eb;--term:#0f1419;--tink:#d7dde4;--tmute:#7d8a97;--ok:#3fb950;--no:#f85149;--brand:#b4232a;--cmd:#e6edf3}
+.dark{--bg:#0b0f14;--dot:#18202a;--ink:#f0f3f6;--mute:#9aa7b4;--line:#232c37;--term:#121a23;--tink:#c9d1d9;--tmute:#7d8a97}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+html.x2{zoom:2}
+.piece{display:none;position:relative;overflow:hidden;background:var(--bg);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-size:22px 22px;font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+.piece:target{display:grid}
+#banner,#banner-dark{width:1280px;height:400px;grid-template-columns:1fr 500px;align-items:center;gap:48px;padding:0 64px}
+#social{width:1280px;height:640px;grid-template-columns:1fr 560px;align-items:center;gap:64px;padding:0 80px}
+.mark{width:56px;height:56px;border-radius:14px;background:var(--brand);display:grid;place-items:center;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.mark svg{width:34px;height:34px}
+.brand{display:flex;align-items:center;gap:18px;margin-bottom:26px}
+.name{font-size:52px;font-weight:700;letter-spacing:-.035em;line-height:1}
+.name span{color:var(--mute);font-weight:500}
+.tag{font-size:20px;line-height:1.5;color:var(--mute);margin:0 0 24px;max-width:580px;letter-spacing:-.01em}
+.tag b{color:var(--ink);font-weight:600}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font:500 13px/1 Inter,system-ui,sans-serif;color:var(--ink);border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 12px;display:flex;align-items:center;gap:8px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--brand)}
+.term{background:var(--term);border:1px solid #1f2933;border-radius:14px;box-shadow:0 24px 48px -16px rgba(15,20,25,.35),0 2px 6px rgba(15,20,25,.12);overflow:hidden}
+.bar{height:36px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid #1f2933}
+.bar b{width:11px;height:11px;border-radius:50%;background:#2d3743}
+.bar span{margin-left:10px;font:500 12px/1 Inter,system-ui,sans-serif;color:var(--tmute)}
+pre{margin:0;padding:18px 20px 20px;font:400 14.5px/1.75 "JetBrains Mono",ui-monospace,Consolas,monospace;color:var(--tink)}
+#social pre{font-size:16px;padding:22px 24px 24px}
+.p{color:var(--tmute)}.c{color:var(--cmd);font-weight:500}.ok{color:var(--ok)}.no{color:var(--no)}.m{color:var(--tmute)}
+#social .name{font-size:64px}
+#social .mark{width:68px;height:68px;border-radius:17px}
+#social .mark svg{width:42px;height:42px}
+#social .tag{font-size:25px;max-width:560px}
+#social .pills{display:grid;grid-template-columns:repeat(2,max-content);gap:10px}
+#social .pill{font-size:15px;padding:10px 15px}
+</style>
+</head>
+<body>
+<template id="markT"><div class="mark"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M16 9.5C13 7.2 9 6.6 4.5 7.2v16.6c4.5-.6 8.5 0 11.5 2.2 3-2.2 7-2.8 11.5-2.2V7.2C23 6.6 19 7.2 16 9.5Z"/><path d="M16 9.5V26"/><path d="M20 14.5l2 2 3.5-4" stroke-width="2"/></svg></div></template>
+<template id="bodyT">
+  <div>
+    <div class="brand"><slot-mark></slot-mark><div class="name">book <span>plugin</span></div></div>
+    <p class="tag">Claude Code skills that <b>plan, review and ship</b> your project by its Book, with a guard on every command.</p>
+    <div class="pills"><div class="pill"><i></i>Spec-first plans</div><div class="pill"><i></i>Fresh review</div><div class="pill"><i></i>Guarded branches</div><div class="pill"><i></i>Human sign-off</div></div>
+  </div>
+  <div class="term"><div class="bar"><b></b><b></b><b></b><span>claude · feat/invoices</span></div>
+<pre><span class="p">&gt;</span> <span class="c">/book:plan</span> invoices
+  <span class="ok">✓</span> plan written · <span class="m">2 questions raised</span>
+<span class="p">&gt;</span> <span class="c">/book:self-review</span>
+  <span class="ok">✓</span> READY <span class="m">for 4a5baf3</span>
+<span class="p">&gt;</span> git push origin main
+  <span class="no">✗</span> guard: <span class="m">main is protected</span>
+<span class="p">&gt;</span> <span class="c">/book:ship</span>
+  <span class="ok">✓</span> local CI passed · <span class="m">PR opened for review</span></pre></div>
+</template>
+<section class="piece" id="banner"></section>
+<section class="piece dark" id="banner-dark"></section>
+<section class="piece" id="social"></section>
+<script>
+{
+  const mark = document.getElementById('markT').innerHTML;
+  const body = document.getElementById('bodyT').innerHTML.replace('<slot-mark></slot-mark>', mark);
+  for (const id of ['banner', 'banner-dark', 'social']) document.getElementById(id).innerHTML = body;
+  if (location.search.includes('x2')) document.documentElement.classList.add('x2');
+  if (!location.hash) location.hash = 'banner';
+}
+</script>
+</body>
+</html>
