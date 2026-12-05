@@ -8,9 +8,21 @@
 The Book's AI skills and agents, packaged as one Claude Code plugin named `book`. Its skills are called
 with the plugin's name in front: `/book:self-review`, `/book:commit`, `/book:check-sources`.
 
+## How it works
+
+![The Book lifecycle: set up once, then for each feature plan, build, review, ship, a person signs off, and track progress; the guard checks every command](assets/lifecycle.png)
+
+Set up once with `/book:setup`. Then each feature goes round the same loop: `/book:plan` writes its plan from
+the spec, you build it on a work branch, `/book:self-review` gives a READY verdict for the commit,
+`/book:ship` runs the local CI and opens the pull request, a person reviews and merges it, and
+`/book:progress` records what is done. A changed spec comes in through `/book:sync-sources`, a defect or a
+question through `/book:raise`. The Book's guard checks every command throughout. Not sure what comes next?
+`/book:flow` names the steps for your situation.
+
 ## What is here, and what is not
 
-- **Here:** the skills (`plugins/book/skills/`) and the reviewer agent (`plugins/book/agents/`).
+- **Here:** the skills (`plugins/book/skills/`), the reviewer agent (`plugins/book/agents/`), and the
+  `claude plugin eval` suite (`evals/`, not shipped with the plugin; see [its README](evals/README.md)).
 - **Not here, by design:** a project's docs, its `devtools/factory/factory.toml`, its checks and scripts,
   its git hooks and its guard. CI and the hooks must find those inside the repository, and the guard
   must protect everyone who opens it, whether or not they installed this plugin. They come from the
@@ -60,7 +72,7 @@ stay in `factory.toml`: `[fe_guides]` (the Drive folder, the internal error code
 | Skill | Pack | Was, in the project |
 |---|---|---|
 | `/book:check-guides` | fe-guides | `/check-guides` (`/fe-guides-check` before 1.3) |
-| `/book:publish-guides` | fe-guides | `/publish-guides` (`/fe-guides-publish` before 1.3) |
+| `/book:publish-guides` | fe-guides (Windows only) | `/publish-guides` (`/fe-guides-publish` before 1.3) |
 | `/book:release-notes` | fe-guides | `/release-notes` |
 | `/book:deploy` | deploy | `/deploy` (`/deploy-dev-qa` before 1.3) |
 
@@ -81,10 +93,13 @@ A project names it in its shared `.claude/settings.json` (`extraKnownMarketplace
 ## Change it
 
 Edit the skills here, bump `version` in `plugins/book/.claude-plugin/plugin.json`, and run these before
-committing. Release the boilerplate first, its settings pinning this plugin's new version before that tag exists
-(`tests/test_book_commands.py` fails until the Book setup installs pins this plugin's version), fill
-`/book:setup`'s release commit and tree with it, then push this plugin's tag, so setup never names a Book release
-that is not there yet.
+committing. A release goes in this order, so `/book:setup` never names a Book release that is not there yet:
+1. Release the boilerplate first, its settings already pinning this plugin's new version (that tag does not
+   exist yet).
+2. Fill `/book:setup`'s release commit and tree with that Book release.
+3. Push this plugin's tag.
+
+Until step 1, `tests/test_book_commands.py` fails: the Book release it reads must pin this plugin's version.
 
 ```
 python tests/run.py
@@ -95,7 +110,8 @@ claude plugin validate .
 `tests/run.py` runs the plugin's self-tests and then `tests/check_skills.py`, which
 checks every skill and agent loads: frontmatter, names, a `## What next` section, each description at
 most 1,024 characters and all of them together under 9,000. It needs Python 3.11 or later and git, and
-nothing else. The skills' scripts, and their self-tests, are in the Book boilerplate's `devtools/skills/`.
+nothing else. The checks against the Book's release read a local clone of the boilerplate: `BOOK_CHECKOUT`, or
+a `book-boilerplate` folder beside this one; without one they are skipped, and say so. The skills' scripts, and their self-tests, are in the Book boilerplate's `devtools/skills/`.
 
 ## Licence
 

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!-- Source of assets/lifecycle.png. Render: a 1600x1000 browser window, screenshot the viewport. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Book lifecycle</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--dot:#eceef2;--ink:#0f1419;--mute:#5b6773;--line:#dde1e7;--rule:#aab3bd;--brand:#b4232a;--soft:#fbf1f1}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+#c{position:relative;width:1600px;height:1000px;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:var(--ink);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-size:22px 22px}
+#c>svg{position:absolute;inset:0;width:1600px;height:1000px}
+.head{position:absolute;left:72px;top:60px}
+.head h1{margin:0 0 6px;font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.head p{margin:0;font-size:18px;color:var(--mute)}
+.card{position:absolute;width:250px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 56px;box-shadow:0 10px 24px -14px rgba(15,20,25,.28),0 1px 2px rgba(15,20,25,.06)}
+.card .n{position:absolute;left:16px;top:15px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.card b{display:block;font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.card code{display:inline-block;margin-top:5px;font:500 13.5px/1.3 "JetBrains Mono",ui-monospace,Consolas,monospace;color:var(--brand)}
+.card span{display:block;margin-top:4px;font-size:13.5px;line-height:1.35;color:var(--mute)}
+.card.person{border-color:var(--brand);background:var(--soft)}
+.card.person .n{background:var(--brand)}
+.card.side{width:236px;padding-left:16px;border:1.5px dashed var(--rule);box-shadow:none;background:#fff}
+.card.side.solid{border:1px solid var(--line);box-shadow:0 10px 24px -14px rgba(15,20,25,.28)}
+.card.side b{font-size:16px}
+.center{position:absolute;text-align:center;width:240px}
+.center p{margin:0 0 8px;font-size:15px;color:var(--mute)}
+.center code{font:500 16px/1 "JetBrains Mono",ui-monospace,Consolas,monospace;color:#fff;background:var(--ink);padding:9px 14px;border-radius:999px;display:inline-block}
+.ringlabel{position:absolute;font-size:14px;font-weight:600;color:var(--ink);background:#fff;padding:4px 10px;border:1px solid var(--line);border-radius:999px;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.ringlabel i{width:8px;height:8px;border-radius:50%;background:var(--brand)}
+.foot{position:absolute;left:72px;bottom:40px;font-size:14px;color:var(--mute);display:flex;gap:28px}
+.foot span{display:flex;align-items:center;gap:8px}
+.k1{width:22px;height:14px;border-radius:4px;border:1px solid var(--brand);background:var(--soft)}
+.k2{width:22px;height:14px;border-radius:4px;border:1.5px dashed var(--rule)}
+</style>
+</head>
+<body>
+<div id="c">
+<svg id="s"></svg>
+<div class="head"><h1>The Book lifecycle</h1><p>One feature, once round the loop. Then the next.</p></div>
+<div id="cards"></div>
+<div class="foot"><span><i class="k1"></i>A person's step</span><span><i class="k2"></i>Comes in from outside the loop</span></div>
+</div>
+<script>
+{
+  const CX = 1000, CY = 560, R = 270, RING = 392;
+  const steps = [
+    {name:'Plan', cmd:'/book:plan', out:'a plan from the spec; gaps become questions'},
+    {name:'Build', cmd:'code + tests', out:'on a work branch, never on main'},
+    {name:'Review', cmd:'/book:self-review', out:'a READY verdict for this commit'},
+    {name:'Ship', cmd:'/book:ship', out:'local CI passed, pull request opened'},
+    {name:'Sign off', cmd:'a person merges', out:'review and approval stay human', person:true},
+    {name:'Track', cmd:'/book:progress', out:'what is done, what is left'}
+  ];
+  const W = 250, H = 112;
+  const pos = steps.map((_, i) => {
+    const a = (-90 + i * 60) * Math.PI / 180;
+    return [CX + R * Math.cos(a), CY + R * Math.sin(a)];
+  });
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let html = steps.map((s, i) => `<div class="card${s.person ? ' person' : ''}" style="left:${pos[i][0] - W / 2}px;top:${pos[i][1] - H / 2}px"><i class="n">${i + 1}</i><b>${esc(s.name)}</b><code>${esc(s.cmd)}</code><span>${esc(s.out)}</span></div>`).join('');
+
+  const setup = {x: 96, y: 236}, spec = {x: 96, y: 420}, defect = {x: 1300, y: 210};
+  html += `<div class="card side solid" style="left:${setup.x}px;top:${setup.y}px"><b>Set up once</b><code>/book:setup</code><span>or <code style="margin:0">/book:upgrade</code> to a new release</span></div>`;
+  html += `<div class="card side" style="left:${spec.x}px;top:${spec.y}px"><b>The spec changed</b><code>/book:sync-sources</code><span>new requirements reach the plans</span></div>`;
+  html += `<div class="card side" style="left:${defect.x}px;top:${defect.y}px"><b>Found a defect or a question</b><code>/book:raise</code><span>logged, then fixed in a plan</span></div>`;
+  html += `<div class="center" style="left:${CX - 120}px;top:${CY - 34}px"><p>Not sure what is next?</p><code>/book:flow</code></div>`;
+  html += `<div class="ringlabel" style="left:${CX + RING * Math.cos(140 * Math.PI / 180) - 130}px;top:${CY + RING * Math.sin(140 * Math.PI / 180) - 16}px"><i></i>The guard checks every command</div>`;
+  document.getElementById('cards').innerHTML = html;
+
+  // arcs between neighbouring steps, leaving room for the cards
+  const p = a => [CX + R * Math.cos(a), CY + R * Math.sin(a)];
+  const inside = (pt, k, m) => Math.abs(pt[0] - pos[k][0]) < W / 2 + m && Math.abs(pt[1] - pos[k][1]) < H / 2 + m;
+  const arc = (i) => {
+    const j = (i + 1) % steps.length, rad = d => d * Math.PI / 180;
+    let d0 = -90 + i * 60, d1 = -90 + (i + 1) * 60;
+    while (inside(p(rad(d0)), i, 10)) d0 += .5;
+    while (inside(p(rad(d1)), j, 14)) d1 -= .5;
+    const a0 = rad(d0), a1 = rad(d1);
+    const [x0, y0] = p(a0), [x1, y1] = p(a1);
+    return `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="var(--ink)" stroke-width="2.5" marker-end="url(#ah)"/>`;
+  };
+  const planL = [pos[0][0] - W / 2, pos[0][1]];
+  const buildR = [pos[1][0] + W / 2, pos[1][1]];
+  document.getElementById('s').innerHTML = `
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0f1419"/></marker>
+      <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#8a96a3"/></marker>
+    </defs>
+    <circle cx="${CX}" cy="${CY}" r="${RING}" fill="none" stroke="#b4232a" stroke-width="1.5" stroke-dasharray="6 7" opacity=".55"/>
+    ${steps.map((_, i) => arc(i)).join('')}
+    <path d="M${setup.x + 236} ${setup.y + 50} H${planL[0] - 10}" fill="none" stroke="var(--ink)" stroke-width="2.5" marker-end="url(#ah)" transform="translate(0 ${planL[1] - (setup.y + 50)})"/>
+    <path d="M${spec.x + 236} ${spec.y + 50} H${spec.x + 290} Q${spec.x + 316} ${spec.y + 50} ${spec.x + 316} ${spec.y + 24} V${planL[1] + 30} Q${spec.x + 316} ${planL[1]} ${spec.x + 346} ${planL[1]}" fill="none" stroke="#8a96a3" stroke-width="2" stroke-dasharray="6 5"/>
+    <path d="M${defect.x + 118} ${defect.y + 112} V${buildR[1] - 24} Q${defect.x + 118} ${buildR[1]} ${defect.x + 94} ${buildR[1]} H${buildR[0] + 10}" fill="none" stroke="#8a96a3" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ag)"/>`;
+}
+</script>
+</body>
+</html>
