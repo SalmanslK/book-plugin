@@ -32,7 +32,9 @@ over by hand what the tool never writes. One project, one branch, one pull reque
 ## What the tool never writes
 
 `book upgrade --apply` writes the `BEHIND` and `NEW` template files, and stamps
-`book_version` in `devtools/factory/factory.toml` once nothing is left to merge (step 3). Going to 1.6 it
+`book_version` in `devtools/factory/factory.toml` once nothing is left to merge (step 3). From 1.7.20 it
+also rewrites a stale rules table in `devtools/README.md` (`check-rules.py --write`) and stages it; before
+1.7.20, run that yourself before the first commit, or the pre-commit hook refuses it. Going to 1.6 it
 also rewrites the project's own files once: every `CLAUDE.md` (the `SPLIT` lines), `factory.toml`, and
 `devtools/factory/book-files.lock` ([legacy migrations](references/legacy-migrations.md)). **Everything else is this skill's to
 carry, by hand, with the person:**
@@ -78,7 +80,11 @@ carry, by hand, with the person:**
   every release. It also needs `[book] stack` and `[book] packs` (what was installed): without them the
   upgrade compares no pack files and verify skips the pack checks.
 - **Branch:** `chore/book-upgrade-<version>`, cut from the base with `--no-track`, holding nothing
-  else. Check it before the first edit.
+  else. Check it before the first edit. **A branch of that name already exists?** Fetch the base and
+  check whether it is merged (`git merge-base --is-ancestor <branch> origin/<base>`; a squash merge
+  shows instead as its pull request merged). Merged: never reuse it, since commits on it open no new
+  pull request; cut a fresh `chore/book-upgrade-<version>-2` from the base. Not merged: it is the
+  upgrade in progress; carry on there.
 
 ### 2. The report (read-only)
 

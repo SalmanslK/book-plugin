@@ -1,6 +1,6 @@
 {
   "name": "book",
-  "version": "1.0.20",
+  "version": "1.0.21",
   "description": "The Book's AI skills and agents: plan a feature, outline its API, raise a defect or a question, review a branch or a pull request, commit, ship, check the client's sources and carry them through the docs, fact-check the code against the FSD, keep the docs consistent and trim, track progress, write for a non-engineer, set up or upgrade a Book, and - where its pack is installed - check, publish and release-note the front-end guides or deploy to DEV and QA. It works on any codebase: /book:setup installs the Book (its docs, settings, checks and guard) into the repository, and the other skills work on it.",
   "keywords": [
     "book",

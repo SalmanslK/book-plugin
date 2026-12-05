@@ -2,6 +2,15 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.21
+
+`/book:setup` installs Book v1.7.20: the release-script tests no longer fail in projects, the upgrade report shows
+the template's change to a declined file, `upgrade --apply` rewrites a stale rules table, verify skips a skill
+folder holding only Python's cache, and check-rules refuses `book impact` as an enforcer (D166-D171).
+
+Skill fix: `/book:upgrade` checks whether a `chore/book-upgrade-<version>` branch of that name is already merged
+before using it, and cuts a fresh one if so; it says `--apply` now refreshes the rules table.
+
 ## 1.0.20
 
 `/book:setup` installs Book v1.7.19: the guard sees more ways onto a protected branch, more credential

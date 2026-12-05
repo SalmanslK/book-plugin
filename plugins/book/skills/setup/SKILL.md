@@ -39,7 +39,7 @@ Nothing is guessed: an answer the person has not given stays an empty string, wh
 
 ### 0. A repository with no Book yet: fetch the Book
 
-**The Book release this plugin installs:** `v1.7.19`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `92d8d701b361a542b1d46d493d7ecc51b62b13f2`, whose tree (the checksum of every file in it) is `e7bae9e7e82bb1eaaf9ff6cd307fc68a34404f1c`. Both are pinned in the download itself: it asks for that one commit by its id, and stops if the commit or the tree it receives is different.
+**The Book release this plugin installs:** `v1.7.20`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `087f429e5028e506af42dbe2ef1438b6bc81dfc6`, whose tree (the checksum of every file in it) is `56e49eab5cb4f0f9eea1e85234d1e0b7ab069cf8`. Both are pinned in the download itself: it asks for that one commit by its id, and stops if the commit or the tree it receives is different.
 
 If `devtools/book.py` is there, the repository has a Book: go to step 1. If it is not, the Book's command
 comes from that release, once:
@@ -53,7 +53,7 @@ comes from that release, once:
    ```sh
    python -c "import tempfile; print(tempfile.mkdtemp(prefix='book-template-'))"
    git init --quiet "<folder>/book"
-   git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate 92d8d701b361a542b1d46d493d7ecc51b62b13f2
+   git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate 087f429e5028e506af42dbe2ef1438b6bc81dfc6
    git -C "<folder>/book" checkout --quiet --detach FETCH_HEAD
    git -C "<folder>/book" rev-parse HEAD "HEAD^{tree}"
    ```
