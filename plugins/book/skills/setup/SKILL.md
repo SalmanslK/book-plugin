@@ -39,7 +39,7 @@ Nothing is guessed: an answer the person has not given stays an empty string, wh
 
 ### 0. A repository with no Book yet: fetch the Book
 
-**The Book release this plugin installs:** `v1.7.18`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `be09a09fa51dd45aff242040fda1d0e0eae60263`, whose tree (the checksum of every file in it) is `4551e95a349e87244141967e23d1532c4e9cb4ac`. Both are pinned in the download itself: it asks for that one commit by its id, and stops if the commit or the tree it receives is different.
+**The Book release this plugin installs:** `v1.7.19`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `92d8d701b361a542b1d46d493d7ecc51b62b13f2`, whose tree (the checksum of every file in it) is `e7bae9e7e82bb1eaaf9ff6cd307fc68a34404f1c`. Both are pinned in the download itself: it asks for that one commit by its id, and stops if the commit or the tree it receives is different.
 
 If `devtools/book.py` is there, the repository has a Book: go to step 1. If it is not, the Book's command
 comes from that release, once:
@@ -53,7 +53,7 @@ comes from that release, once:
    ```sh
    python -c "import tempfile; print(tempfile.mkdtemp(prefix='book-template-'))"
    git init --quiet "<folder>/book"
-   git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate be09a09fa51dd45aff242040fda1d0e0eae60263
+   git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate 92d8d701b361a542b1d46d493d7ecc51b62b13f2
    git -C "<folder>/book" checkout --quiet --detach FETCH_HEAD
    git -C "<folder>/book" rev-parse HEAD "HEAD^{tree}"
    ```
@@ -62,7 +62,7 @@ comes from that release, once:
    copy the person names is checked the same way).
    From here `<template>` is `<folder>/book`, and the Book's command is
    `python <template>/devtools/book.py`. Step 1's verify waits until init has installed the Book.
-4. Go on with step 2. After step 4's init — **or on any stop after this step** (a refused tag, a failed
+4. Go on with step 2. After step 4's init — **or on any stop after this step** (a refused commit or tree, a failed
    init, the person stopping part-way) — delete `<folder>` and say so: `rm -rf "<folder>"`, or in
    PowerShell `Remove-Item -Recurse -Force "<folder>"` (git marks some of its files read-only, which a plain
    delete skips). Check it is gone.
@@ -109,7 +109,7 @@ Ask in plain words, one at a time, and write each into `book.toml` at the reposi
 | `packs` | Which optional packs: `deploy` (DEV/QA deploys over SSH), `bitbucket` (pull requests on Bitbucket), `fe-guides` (FE integration guides and their Drive copy). A list, `[]` for none. Without a pack its skills stop with "pack not installed" |
 | `base_branch`, `protected_branches` | The integration branch, and every branch reached only by promotion |
 | `git_host`, `ci_live` | Bitbucket or another host; whether CI runs today (if not, the local CI gate is required) |
-| `owners` | The AI-file owners. On Bitbucket **each person runs `book pr whoami` themselves** and gives their account id; on another host write `[]` and say owner approval is then not enforced. Written `owners = [{ name = "A Person", account_id = "<id>" }]`, one table per owner, or `[]` |
+| `owners` | The AI-file owners. Before init there is no `devtools/book.py`, so `book pr whoami` cannot run yet: write the ids the person already has, else `[]`, which on Bitbucket leaves a `FILL` slot. After init, verify lists that slot; **each owner runs `python devtools/book.py pr whoami` themselves** and gives their account id, and this skill writes it into `[ai_files] owners` in `devtools/factory/factory.toml`. On another host `[]` stays: say owner approval is then not enforced. Written `owners = [{ name = "A Person", account_id = "<id>" }]`, one table per owner, or `[]` |
 | `jira_site`, `jira_key` | The Jira site and project key; `jira_site = "none"` for no tracker (Book 1.7.13 and later; empty means "not yet" and leaves a slot) |
 | `fsd_label`, `fsd_link` | The FSD's label in the index (`FSD`) and its live Google Doc link |
 | `fe_drive_folder_id` | With `fe-guides` only: the FE team's **existing** Drive folder, from its link — never created here; else `""` |

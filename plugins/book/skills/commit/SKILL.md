@@ -17,7 +17,8 @@ Follow these steps exactly.
 
 `git branch --show-current`. On a protected branch (`python devtools/book.py config --json protected_branches`), **stop**: CLAUDE.md
 forbids committing there. Say so and offer `git checkout -b <branch>`, which keeps
-the changes.
+the changes. A detached HEAD (it prints nothing) is no work branch either: **stop**, say so and offer
+`git checkout -b <branch>`.
 
 ## Step 1 — Code review
 
@@ -50,7 +51,8 @@ with no `Fingerprint:` line does not count. Anything else — no verdict, a diff
 **The review guards the push, not each commit.** `book pr open` refuses a pull request without a
 READY verdict for its HEAD, so a recipe that commits several times and reviews once at its end —
 `/book:sync-sources` commits once per phase, and `/book:upgrade` once per step, then each runs
-`/book:self-review` and `/book:ship` at its end — skips this step for those commits: say so in one line and go to Step 2. Outside such a
+`/book:self-review` and `/book:ship` at its end — skips this step for those commits: say so in one line and go to Step 2.
+Such a commit skips Step 5 too: there is no review fingerprint to record. Outside such a
 recipe, review here: a commit the person asked for alone is the change they are about to push.
 
 ## Step 2 — Test, once, then group by concern
@@ -136,7 +138,8 @@ commit again — never `--no-verify`. A **guard** refusal is different: report i
 ## Step 5 — Record the verdict
 
 After the last commit, record the Step 1 review for it, so `book pr open` needs no
-second review:
+second review. A recipe's phase commit that skipped Step 1 skips this step: say so in the Result
+(`Recorded: not recorded — recipe phase commit`); the recipe's own `/book:self-review` records it at its end.
 
 ```bash
 python devtools/book.py reviewed READY --fingerprint <the review's Fingerprint: hash>

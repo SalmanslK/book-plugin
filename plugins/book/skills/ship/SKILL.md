@@ -67,9 +67,17 @@ It takes minutes: run it in the background and wait for it to finish.
 
 ## Step 3 — Draft the description
 
-Write it to a file in the session's scratchpad (never the repository: `pr open`
-reads a body only from the repository or the temp folder, and a new file would
-dirty the tree). `pr open` refuses a description without each piece below, matched
+`pr open` reads a body file only from under the repository or the system temp folder
+(`tempfile.gettempdir()`), and a new file in the repository would dirty the tree. So make a folder in the
+temp folder, on any system:
+
+```bash
+python -c "import tempfile;print(tempfile.mkdtemp())"
+```
+
+and write the description (the Write tool) to a file inside the folder it prints; that path is the
+`<draft path>` below. Never the session's scratchpad: it need not be under the temp folder. `pr open`
+refuses a description without each piece below, matched
 on the heading words at the start of a line:
 
 ```markdown
@@ -140,7 +148,7 @@ On the person's open PR, when they ask to answer its comments:
    commit the PR no longer has — see *After a push or a rebase* below), or
    disagreed, with the evidence (the FSD section, the rule's owner).
 4. **Show each answer and post it only after the person approves that one.** Post it
-   with `pr comment --number <n> --path <file> --line <line> --body-file <file>`, at
+   with `pr comment --number <n> --path <file> --line <line> --body-file <file>` (a file in a `mkdtemp()` folder, as in Step 3), at
    the thread's position — `book pr` has no threaded reply. Mark a thread resolved
    only when the person says it is settled, and only then pass the flag that says so:
    `pr resolve --number <n> --comment-id <id> --confirm-author-settled`. Without it the

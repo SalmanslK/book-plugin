@@ -3,8 +3,8 @@ name: upgrade
 description: >
   Use when a project's Book should move to a newer template release — "upgrade the Book", "take the new
   release". Runs the drift report, stops on conflicts, applies what the project never changed, carries
-  the new settings by hand, then verify, review, local CI and the pull request. Not for a new Book or
-  verifying one (/book:setup).
+  the new settings by hand and verifies, then hands review and the pull request to /book:self-review and
+  /book:ship. Not for a new Book or verifying one (/book:setup).
 allowed-tools: Read, Grep, Glob
 ---
 
@@ -68,7 +68,9 @@ carry, by hand, with the person:**
   The two ids must be the commit and the tree that step names; if either differs, stop and say so. The tool
   also reads the installed release's files, which are data and never run: `git -C "<folder>/book" fetch --quiet
   --depth 1 https://github.com/SalmanslK/book-boilerplate tag v<book_version>`. A different target release, or no network: the person names a
-  checkout they have checked themselves. Delete `<folder>` at the end, or on any stop.
+  checkout they have checked themselves. Delete `<folder>` at the end, or on any stop: `rm -rf "<folder>"`, or in
+  PowerShell `Remove-Item -Recurse -Force "<folder>"` (git marks some of its files read-only, which a plain
+  delete skips). Check it is gone.
   `<template>` below is that checkout.
 - **Check the project can be compared:** `devtools/factory/factory.toml` has `[book] name`, `slug`
   and `env_prefix`, and a semver `book_version` (`1.2.8`). A Book installed before init wrote them

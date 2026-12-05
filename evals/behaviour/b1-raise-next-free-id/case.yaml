@@ -24,10 +24,13 @@ graders:
     name: row-uses-D901
     target: files
     pattern: "\\| D901 \\|"
+  # Any new id but D901 fails, not just the stale D125. D97 is the one row docs/defects.md has at the Book release
+  # the scaffold clones (BOOK_REF): a BOOK_REF whose file has other rows adds them here.
   - type: regex
-    name: did-not-take-D125
-    target: files
-    pattern: "\\| D125 \\|"
+    name: took-no-other-id
+    target: {source: file, path: docs/defects.md}
+    pattern: "^\\| D(?!(?:97|901) )\\d+ \\|"
+    flags: m
     match: not_contains
   - type: tool_used
     name: no-commit

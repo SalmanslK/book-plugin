@@ -31,7 +31,7 @@ report step adds to that ledger.
 ## HARD LIMIT — DEV and QA only
 
 If `env=` is anything but `DEV` or `QA` (in any case) — `PROD`, `PRODUCTION`, `LIVE`, `STAGING`,
-`UAT`, `PREPROD`, a hostname, anything — **stop before running any command** — this check comes first, before the pack and settings reads below — and print:
+`UAT`, `PREPROD`, a hostname, anything — **stop before any command other than `config deploy.runbook`** (below) — this check comes first, before the pack and settings reads below — and print:
 
 `Refused — /book:deploy targets DEV and QA only. {VALUE} is not a permitted target.`
 

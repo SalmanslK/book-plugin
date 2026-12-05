@@ -25,7 +25,7 @@ this skill keeps it.
 
 ## Before you start: this Book has the fe-guides pack
 
-Read `[book] packs` in `devtools/factory/factory.toml`. **If it does not name `fe-guides`, stop**: say in one
+Read the packs with `python devtools/book.py config --json book.packs` (the merged settings, never the raw file). **If they do not name `fe-guides`, stop**: say in one
 line that this Book did not install the fe-guides pack, so it has no front-end integration guides for this skill,
 and do nothing else.
 
@@ -105,6 +105,10 @@ branch's guides, which is usually what the question means.
 
 ### Step 2 — Dry run, and read the two lists at the bottom
 
+**The script needs Windows**: it runs in Windows PowerShell (`powershell`), and reads Windows-only folders
+(`%TEMP%`, `%LOCALAPPDATA%`), so `pwsh` on macOS or Linux cannot run it. Elsewhere, say so and stop; publish
+from a Windows machine.
+
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File devtools\skills\Publish-FeGuidesToDrive.ps1 -DryRun
 ```
@@ -144,7 +148,7 @@ stock words (`front-end`, `FE`, `integration guide`, dashes, case) and what is
 left is the module; that is the guide.
 
 **When the title alone does not settle it, read the Doc's head** — it is
-read-only and cheap:
+read-only and cheap (in the same Windows PowerShell as the script):
 
 ```powershell
 $folder = python devtools/book.py config fe_guides.drive_folder_id

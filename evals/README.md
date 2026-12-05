@@ -15,4 +15,6 @@ set about $15 at most; `--max-cost-usd` caps it). Cases with a `scaffold.sh` clo
 `evals/.stage/` (ignored).
 
 Last full run (2026-12-05, plugin 1.0.17): 39 of 41 triggering cases at 100%; `t27` 100% and `t26` 67% once
-scaffolded. With Book 1.7.17's deploy rule, `t26` scored 100% (3 of 3 runs, plugin 1.0.18).
+scaffolded. With Book 1.7.17's deploy rule, `t26` scored 100% (3 of 3 runs, plugin 1.0.18). These results
+predate the 1.0.19 scaffolds and the 1.0.20 graders (the Skill call itself, b1's any-other-id check, b2 on
+main): not re-run since.

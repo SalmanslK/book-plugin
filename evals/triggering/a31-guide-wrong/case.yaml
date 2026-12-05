@@ -12,7 +12,7 @@ graders:
   - type: regex
     name: fires-expected-skill
     target: trace
-    pattern: "book:(check-guides|update-docs)\\b"
+    pattern: "\"skill\"\\s*:\\s*\"book:(check-guides|update-docs)\""
     match: contains
   - type: regex
     name: no-second-book-skill-first

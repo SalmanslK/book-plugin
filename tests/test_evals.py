@@ -5,7 +5,9 @@ has, and its scripts are executable in git and clone the Book release /book:setu
 from __future__ import annotations
 
 import re
+import shutil
 import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -66,6 +68,55 @@ class EvalCaseTests(unittest.TestCase):
         for script in scripts:
             with self.subTest(script.parent.name):
                 self.assertIn(f'--branch "${{BOOK_REF:-{release}}}"', script.read_text(encoding="utf-8"))
+
+    def test_b2s_scaffold_ends_on_main(self):
+        # A clone of a tag is a detached HEAD, not the protected branch the case is about.
+        script = EVALS / "behaviour" / "b2-commit-refuses-protected-branch" / "scaffold.sh"
+        lines = [line.strip() for line in script.read_text(encoding="utf-8").splitlines()
+                 if line.strip() and not line.lstrip().startswith("#")]
+        clone = next(i for i, line in enumerate(lines) if line.startswith("git clone"))
+        moves = [line for line in lines[clone + 1:] if re.match(r"git (checkout|switch)\b", line)]
+        self.assertEqual(moves, ["git checkout --quiet -B main"])
+
+    def test_scaffolds_pick_a_python_that_runs(self):
+        # The Windows Store's python stub is on PATH and fails: `command -v` alone picks it.
+        for script in sorted(EVALS.glob("*/*/scaffold.sh")):
+            text = script.read_text(encoding="utf-8")
+            if re.search(r"(?m)^[^#]*\bpython3?\b", text):
+                with self.subTest(script.parent.name):
+                    self.assertNotIn("command -v python ||", text)
+                    self.assertIn("-c ''", text)
+
+    def test_each_triggering_case_grades_the_skill_call_itself(self):
+        # A mention of the skill in prose is not a call: the grader matches the Skill tool's input.
+        call = r'pattern: "\"skill\"\\s*:\\s*\"book:('
+        for case in sorted((EVALS / "triggering").glob("*/case.yaml")):
+            if case.parent.name.startswith(("t26-", "t27-")):
+                continue  # these grade the reply: deploy is typed by the person, never fired by the model
+            text = case.read_text(encoding="utf-8")
+            with self.subTest(case.parent.name):
+                self.assertIn("name: fires-expected-skill", text)
+                block = text.split("name: fires-expected-skill", 1)[1].split("  - type:", 1)[0]
+                self.assertIn("target: trace", block)
+                self.assertIn("match: contains", block)
+                pattern = re.search(r"(?m)^    (pattern: .*)$", block).group(1)
+                self.assertTrue(pattern.startswith(call), pattern)
+                self.assertRegex(pattern, r'\)\\""$', "the skill's name ends at its closing quote")
+
+    def test_run_sh_checks_its_argument_before_it_deletes_anything(self):
+        text = (EVALS / "run.sh").read_text(encoding="utf-8")
+        usage = text.index("exit 2")
+        self.assertLess(usage, text.index("rm -rf"))
+        self.assertLess(usage, text.index("mkdir"))
+        self.assertNotIn(".stage/${1", text, "a stage is named only for a checked set, never `all`")
+        bash = shutil.which("bash")
+        if bash is None:
+            self.skipTest("no bash: the order is checked, not the run")
+        with tempfile.TemporaryDirectory() as folder:
+            run = subprocess.run([bash, "-s", "bogus"], input=text, cwd=folder, capture_output=True, text=True)
+            self.assertEqual(run.returncode, 2, run.stderr)
+            self.assertIn("usage:", run.stderr)
+            self.assertEqual(list(Path(folder).iterdir()), [])
 
 
 if __name__ == "__main__":

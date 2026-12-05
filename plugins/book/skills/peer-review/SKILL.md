@@ -119,11 +119,11 @@ head: if the tool says the head moved, stop, report what was posted, and review 
 Before reading the diff:
 
 - Read the PR title and description for the intended purpose.
+- `git fetch origin` first, so `origin/<source>` is the PR's head.
 - **Read the PR's code, not the checkout's.** Unless `git rev-parse HEAD` is the PR's head commit, read each
   file with `git show origin/<source>:<path>` and search with `git grep <pattern> origin/<source>`; the
   Read and Grep tools see only the working tree, which may be another branch or an older commit.
-- `git fetch origin`, then
-  `python devtools/book.py review-scope --range origin/<destination>...origin/<source>`.
+- `python devtools/book.py review-scope --range origin/<destination>...origin/<source>`.
   **Read only the review checklist files it prints** — the
   [method](references/review-method.md) and [Pass A](references/review-pass-a.md) always,
   and the Pass B dimensions the triage leaves applicable (all of them when a path is not

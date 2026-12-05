@@ -17,5 +17,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # The commit and tag come from the setup skill, so the tests check the pin it names: the commit's tree, the
+      # tag's commit, and the scripts, commands and flags the skills use.
+      - name: fetch the Book release the setup skill pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          read -r release commit tree <<< "$(python tests/book_pin.py | tr -d '\r')"
+          book=../book-boilerplate
+          url=https://github.com/SalmanslK/book-boilerplate
+          git init --quiet "$book"
+          git -C "$book" fetch --quiet --depth 1 "$url" "$commit"
+          git -C "$book" checkout --quiet --detach FETCH_HEAD
+          git -C "$book" fetch --quiet --depth 1 "$url" "refs/tags/$release:refs/tags/$release"
+          echo "BOOK_CHECKOUT=$(cd "$book" && { pwd -W 2>/dev/null || pwd; })" >> "$GITHUB_ENV"
       - name: tests and the skills check
         run: python tests/run.py

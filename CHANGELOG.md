@@ -2,6 +2,27 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.20
+
+`/book:setup` installs Book v1.7.19: the guard sees more ways onto a protected branch, more credential
+printers and commands run through wrappers; upgrade, check-rules, `pr open`, local CI and the private-data scan
+are tighter; docs drift fixed (D152-D165).
+
+Skill fixes: `/book:commit` stops on a detached HEAD, and says a recipe's phase commit skips recording the
+verdict as well as the review. `/book:ship` writes the PR body in a `tempfile.mkdtemp()` folder, which `pr open`
+accepts on every system. `/book:setup` leaves the owners for after init (`book pr whoami` needs the Book) and
+names a refused commit or tree. `/book:upgrade`'s description says it hands review and the PR to
+`/book:self-review` and `/book:ship`, and it deletes the fetched copy as setup does (`Remove-Item -Recurse
+-Force` on Windows). `/book:publish-guides` reads the packs through `book config` and says its script needs
+Windows PowerShell; the README lists PowerShell. `/book:deploy` allows only `config deploy.runbook` before a
+refusal; `/book:peer-review` fetches before it reads `origin/<source>`.
+
+CI fetches the Book commit the setup skill pins (and its tag) and checks its tree, the tag's commit and every
+flag a skill passes, against that subcommand's own flags in the release's parser. Tests also check each README
+names the pinned tag and commit and the CHANGELOG's top heading is the plugin version. Evals: b2 really sits on
+`main`; b1 fails on any id but D901; triggering cases grade the Skill call itself; the scaffolds pick a python
+that runs; `run.sh` checks its argument before it deletes anything.
+
 ## 1.0.19
 
 `/book:setup` installs Book v1.7.18 (the guard refuses a git command built at run time and more credential
