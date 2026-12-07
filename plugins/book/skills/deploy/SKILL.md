@@ -113,14 +113,17 @@ a step to get a better answer, and never work around a check by running its comm
    - It prints the target block first; show it to the person.
    - It also records the commit the server runs now, before anything on the box changes: that is the
      commit a revert goes back to.
-   - **`WARN`** (stale backups, a failed nightly run with its log, the LAN path) is a loud warning at
-     the top of the report. It never blocks, and never try to fix it. A failed nightly run is a
-     defect: hand it to `/book:raise` after the report.
+   - **`WARN`** (stale backups, a failed nightly run with its log, the LAN path, Docker's disk use not
+     read in time) is a loud warning at the top of the report. It never blocks, and never try to fix
+     it. A failed nightly run is a defect: hand it to `/book:raise` after the report.
    - **`FIX`**: the only fixes are the ownership commands it names, run with `sudo` on the shared
      host. Show the person the exact commands and run the same step again with `--fix` **only on their
      explicit yes**; say so in the report.
    - **`BLOCK`**: stop. Uncommitted work, local and origin differing, a missing key, `.env` or
-     setting, or a full disk.
+     setting, a full disk, or the probe of the box cut off by its time limit.
+     - A probe cut off by its time limit names the step it stopped in. On a slow box the person
+       raises `[deploy] ssh_seconds` (default 120) in `factory.toml` through a pull request; never
+       retry with a longer limit yourself.
      - Never push for the person, never accept a password, never `docker system prune`. Suggest
        the prune; it is the person's call.
      - A setting the target doesn't supply goes in the overlay's `environment:` through a pull

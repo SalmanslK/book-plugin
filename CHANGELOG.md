@@ -2,6 +2,15 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.22
+
+`/book:setup` installs Book v1.7.21: `book deploy check` no longer stops on a box with a slow disk.
+`docker system df` has its own time limit and only warns when it runs out, an SSH call's limit is the
+`[deploy] ssh_seconds` setting, and a cut-off probe names the step it stopped in (D172).
+
+Skill fix: `/book:deploy` lists the new warning and the cut-off probe among the check's outcomes, and says
+the person raises `ssh_seconds` through a pull request; the agent never retries with a longer limit.
+
 ## 1.0.21
 
 `/book:setup` installs Book v1.7.20: the release-script tests no longer fail in projects, the upgrade report shows
