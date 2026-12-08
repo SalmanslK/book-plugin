@@ -303,6 +303,10 @@ capture's); `moved — not captured, waits for the capture day` (a source with n
 append a dated note** — what a revision changed goes in Part 3, what a
 comment answered goes on its question.
 
+**A file put in `requirements/` by mistake, or a snapshot to replace, is the person's.** The guard
+refuses a session every change there but a new file, so say what to move or replace and leave it to them
+(Book D175); never work around the refusal.
+
 **A design showing something the FSD does not specify is not a requirement.**
 
 **Where the FSD contradicts itself**, precedence does not help: a question for

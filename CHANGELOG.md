@@ -2,6 +2,16 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.23
+
+`/book:setup` installs Book v1.7.22: `close_defect.py` finds a defect in any table under `## Open` (D173); a
+change only to a smoke test runs the build tier, not the full local CI (D174); the guard's refusal of a change
+to `requirements/` says a wrong file is the person's to move (D175).
+
+Skill text: `/book:raise` says the close script reads every Open table; `/book:check-sources` says a file put
+in `requirements/` by mistake, or a snapshot to replace, is the person's to move, and never to work around the
+guard.
+
 ## 1.0.22
 
 `/book:setup` installs Book v1.7.21: `book deploy check` no longer stops on a box with a slow disk.
