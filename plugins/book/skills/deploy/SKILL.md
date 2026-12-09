@@ -127,7 +127,9 @@ a step to get a better answer, and never work around a check by running its comm
      - Never push for the person, never accept a password, never `docker system prune`. Suggest
        the prune; it is the person's call.
      - A setting the target doesn't supply goes in the overlay's `environment:` through a pull
-       request, never as an edit on the box.
+       request, never as an edit on the box. A settings check that timed out or did not reach the
+       box checked nothing (Book D177): it is the slow-box or connection case above, not a missing
+       setting.
 2. **Gate** — `deploy gate`, or `deploy gate --build-only` when the pre-tests are skipped and the
    smoke will run, since the smoke runs `--no-build`. With both skipped, run neither.
    - It builds the whole solution and runs the `[deploy.tests]` suites (`gate_filter`). It fails on any

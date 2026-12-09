@@ -2,6 +2,17 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.24
+
+`/book:setup` installs Book v1.7.23: a promotion pull request runs `ci-local.sh --base origin/<destination>`,
+which compares its task rows, tier and branch checks with the branch it merges into (D176); `book deploy check`
+says a settings check that timed out or did not reach the box checked nothing, not that settings are missing
+(D177).
+
+Skill text: `/book:ship` passes `--base origin/<destination>` to the local CI on a promotion pull request;
+`/book:deploy` says a settings check that timed out or missed the box is the slow-box or connection case, not a
+missing setting.
+
 ## 1.0.23
 
 `/book:setup` installs Book v1.7.22: `close_defect.py` finds a defect in any table under `## Open` (D173); a

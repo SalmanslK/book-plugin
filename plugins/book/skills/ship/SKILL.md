@@ -55,6 +55,9 @@ sh devtools/checks/ci-local.sh
 
 It picks its own tier (`book impact --ci`) — never pass a narrower one; `--full`
 only when the person asks (the project's `devtools/README.md` says how).
+**A promotion pull request** (into a protected branch other than the base, such as qa into uat): pass
+`--base origin/<destination>`, so the task rows, tier and branch checks compare with the branch it merges
+into, not the base (Book D176).
 It takes minutes: run it in the background and wait for it to finish.
 
 - **`LOCAL CI PASSED`** → keep the `## Local CI` section it printed, **verbatim**,
