@@ -23,7 +23,7 @@ sys.path.insert(0, str(HERE))
 import book_pin  # noqa: E402
 SETUP = PLUGIN / "skills" / "setup" / "SKILL.md"
 
-BOOK_RELEASE = "v1.7.23"
+BOOK_RELEASE = "v1.7.24"
 # Book 1.7.18's scripts: its core tree, and each pack's (installed only where the pack is).
 BOOK_SCRIPTS = {
     "devtools/book.py",
@@ -40,12 +40,12 @@ PACK_SCRIPTS = {"devtools/checks/check-fe-guides.py", "devtools/checks/gen-api-c
 # Book 1.7.18's `python devtools/book.py <command>`: the AI tools' commands and book.py's own.
 BOOK_COMMANDS = {"pr", "reviewed", "fingerprint", "protection", "pr-check", "ai-files", "jira", "fsd-threads",
                  "fsd-page", "requirements", "sync-plan", "review-scope", "impact", "deploy", "book", "settings",
-                 "config", "verify", "init", "upgrade", "defects"}
+                 "config", "verify", "init", "upgrade", "defects", "plan-check"}
 
 
 # The book plugin release Book 1.7.18's .claude/settings.json pins: a plugin release that installs a Book pinning an
 # older one hands every new project the older skills at its next session.
-BOOK_PINS_PLUGIN = "v1.0.24"
+BOOK_PINS_PLUGIN = "v1.0.25"
 PLUGIN_JSON = PLUGIN / ".claude-plugin" / "plugin.json"
 
 

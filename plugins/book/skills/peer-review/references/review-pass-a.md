@@ -85,6 +85,13 @@ Check the three that go stale fastest:
   Task statuses (`Moved`, `Dropped`) and §2 decisions, where a scope change should show up.
 - **`docs/api/fe-api-coverage.md`**, where the Book keeps it — a new or renamed endpoint needs its row.
 
+**A feature's code without its plan is a blocker.** Every feature gets a plan before it gets code: a branch
+that changes code is tied to a plan in `docs/plans/` — it changes it, names it in a commit
+(`docs/plans/<name>.md`), or carries a Jira key the plan's Tasks list. Where the Book has the command, run
+`python devtools/book.py plan-check` (Book 1.7.24 and later; `--base origin/<branch>` for another base): a
+failure is a HIGH finding, *New*, citing `.claude/book/rules.md` (Features). A defect fix on `fix/…` or a
+chore on `chore/…` needs no plan; a feature put on such a branch to dodge the check is the same finding.
+
 **Record the conformance verdict per FSD section, including the sections
 that pass.** It goes in the terminal review, not on the PR. A satisfied
 requirement leaves no comment behind, so without the table a reader cannot

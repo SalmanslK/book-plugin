@@ -134,6 +134,11 @@ From 1.6, on every upgrade:
   project's copy is `CHANGED` or a `CONFLICT`, delete its `permissions` block; a person keeps their own
   approvals in `.claude/settings.local.json`. A file settled by hand as other than the Book's copy is
   named by `--apply` (`CONFIRM ... settled by hand`): list it under `[book] declined` or `drift_accepted`.
+- **Going to 1.7.24.** `book plan-check` (boilerplate defect D180) refuses code tied to no plan. Set `[plans]
+  code_paths` to where the project's code lives (the default is `src/**`), and check the branch prefixes in
+  `exempt_branches` match the ones the project uses. A project that declined `ci-local.sh` or the pipeline
+  carries the `plan-check` step into its own copy by hand. A `CHANGED` `.claude/settings.json` takes the
+  `SessionStart` hook (`session_status.py`, D179) by hand.
 - **A `CONFLICT` is settled differently.** A Book file merged by hand that still differs from the
   Book's copy fails check-book's drift rule: carry the template's change, then move the project's
   change out as above, or keep it under `drift_accepted` with its reason until it moves.

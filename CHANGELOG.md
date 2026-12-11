@@ -2,6 +2,17 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.25
+
+`/book:setup` installs Book v1.7.24: the guard refuses a search that would print the closed history
+(`docs/archive`) into the session (D178); every session starts with `docs/project.md`'s generated status, through a
+`SessionStart` hook (D179); `book plan-check` refuses a branch whose code changes are tied to no plan, in the local CI,
+the pipeline and `book pr open` (D180).
+
+Skill text: the review's Pass A (`/book:self-review`, `/book:peer-review`) makes feature code tied to no plan a
+blocker and runs `book plan-check`; `/book:ship` names the plan refusal; `/book:upgrade` has the 1.7.24 hand steps
+(`[plans] code_paths`, the plan-check step in a project's own CI copy, the `SessionStart` hook).
+
 ## 1.0.24
 
 `/book:setup` installs Book v1.7.23: a promotion pull request runs `ci-local.sh --base origin/<destination>`,

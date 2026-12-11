@@ -134,7 +134,8 @@ python devtools/book.py pr open --title "<title>" --body-file <draft path>
 
 The PR opens in the person's name into the base branch — never `--destination` another
 protected branch. A refusal names what is missing (no push, no READY (or, when `[local_ci] required` is set, no Local CI PASS) for HEAD,
-a description section): fix that and run it again; never work around it. A guard
+a description section, or — from Book 1.7.24 — code tied to no plan, `book plan-check`): fix that and run
+it again; never work around it. A guard
 refusal: report it and stop.
 
 ## Answering review comments, as the author
