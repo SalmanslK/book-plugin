@@ -11,7 +11,7 @@
 4. `/book:check-permissions` — on the modules that changed since the last build.
 5. `/book:check-docs`.
 6. `/book:check-guides`.
-7. ✋ `/book:release-notes` — features, fixed defects, known gaps, FE changes, what to test; the person approves them.
+7. ✋ `/book:release-notes` — features, fixed defects, known gaps, FE changes (fe-guides pack), what to test; the person approves them.
 8. ✋ `/book:deploy QA`.
 9. ✋ `/book:write-for` — QA, from the notes; the person sends it.
 

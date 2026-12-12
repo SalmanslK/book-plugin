@@ -1,7 +1,7 @@
 ---
 name: peer-review
 description: >
-  Use when an open Bitbucket pull request needs reviewing — "/book:peer-review", "review PR #NN" — and
+  Use when an open pull request (Bitbucket or GitHub) needs reviewing — "/book:peer-review", "review PR #NN" — and
   the findings should be posted to it as inline comments after confirmation. Checks conformance to the
   FSD and our docs, then correctness. Never approves, merges, declines or edits a PR, and never prints
   the API token. Before a PR exists, use book:self-review.
@@ -49,7 +49,7 @@ can also **resolve** a comment (`pr resolve`), **open** a PR (`pr open`) and **r
 (`pr describe`): this skill calls none of them — resolving a thread, anyone's, is a person's step, and
 opening or describing a PR is `/book:ship`'s.
 
-**Fixing a posted finding is the person's step, in the Bitbucket UI.** A cosmetic fix (a typo, a wrong
+**Fixing a posted finding is the person's step, in the Git host's own page.** A cosmetic fix (a typo, a wrong
 line) they edit in place; a change of substance is never an edit — they withdraw the finding and this
 skill posts the corrected one as new. Replies are theirs to post.
 
@@ -69,9 +69,9 @@ report, not something to fix from here.
 
 ## Credentials
 
-**This session never holds the token.** Every Bitbucket call goes through
+**This session never holds the token.** Every call to the Git host goes through
 `python devtools/book.py pr …`, which reads your own stored credential
-inside its own process and sends it only to Bitbucket — never to the terminal, a
+inside its own process and sends it only to the Git host — never to the terminal, a
 file or this transcript (CLAUDE.md, *Private settings*; the guard refuses any read of
 the credential store from a session). Its writes go in **your** name, and it refuses a
 credential that is not a person's account.
@@ -94,7 +94,7 @@ newlines and quotes break. **If the tool reports no credential, say so and stop*
 
 ### Step 1 — Resolve the PR
 
-**The Git host first.** `git remote get-url origin`: **`book pr` works with Bitbucket only** (`bitbucket.org`), whatever packs the Book installed. Not Bitbucket: stop before reading anything, and say so in one
+**The Git host first.** `git remote get-url origin`: **`book pr` works with Bitbucket and GitHub** (`bitbucket.org`, `github.com`), whatever packs the Book installed. Any other host: stop before reading anything, and say so in one
 line — this skill posts through `book pr`; `/book:self-review` on the PR's branch gives the same review
 in the terminal.
 
@@ -237,7 +237,7 @@ the PR. They are how the reviewer judges the review; the PR gets the work.
 they get resolved as a unit and the unaddressed ones disappear.
 
 **Put nothing machine-readable in the body** — no hidden marker, tracking id or tool signature
-(`pr post` refuses an HTML comment, which Bitbucket would show as visible text).
+(`pr post` refuses an HTML comment, which Bitbucket would show as visible text and GitHub would hide).
 
 Inline comments go on the **line in the new file**. If a finding is about deleted
 code, or spans files, or genuinely has no honest anchor, it stays in the terminal
@@ -255,7 +255,7 @@ them with one call:
 python devtools/book.py pr post --number <id> --plan <file> --expect-head <head>
 ```
 
-The tool does the mechanics: it refuses a malformed or duplicate plan before reaching Bitbucket,
+The tool does the mechanics: it refuses a malformed or duplicate plan before reaching the Git host,
 checks the head, skips what this account already posted on that line (so a re-run keeps the
 wording), posts in order, stops at the first failure without re-sending it, reads the comments back,
 and prints `<n> posted, <n> skipped, <n> failed, <n> not attempted` with each comment's `#id`.
@@ -263,7 +263,7 @@ and prints `<n> posted, <n> skipped, <n> failed, <n> not attempted` with each co
 On a failure, **stop and report** what it printed. Do not post the rest by hand. Once the
 cause is fixed (or the person says to go on), run the same command again: it resumes, skipping
 what is already there. What the API accepts and refuses is in
-[`references/bitbucket-api.md`](references/bitbucket-api.md).
+[`references/bitbucket-api.md`](references/bitbucket-api.md) and [`references/github-api.md`](references/github-api.md).
 
 ### Step 6 — Report
 

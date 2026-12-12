@@ -54,5 +54,5 @@ it.
 - The person wants it sharper or shorter: redraft; never add points to fill.
 - It revealed a decision nobody has recorded: **`/book:raise question`**, with a recommendation; it moves
   to *Resolved* only once the decision is made and the FSD says it.
-- A whole QA build to describe: **`/book:release-notes <build>`** where the fe-guides pack is installed.
+- A whole build to describe: **`/book:release-notes <build> [env]`**.
 - **In a flow** (`/book:flow`): `spec-says-x` → done; `qa-build` → done; `status-report` → done.

@@ -15,4 +15,4 @@
 
 ## Done when
 
-No blocking finding is open; the person approves in Bitbucket.
+No blocking finding is open; the person approves on the Git host.

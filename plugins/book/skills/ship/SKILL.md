@@ -25,10 +25,10 @@ detached HEAD,
 must print nothing — uncommitted work is not what was reviewed; send the person to
 `/book:commit`.
 
-**The Git host.** `git remote get-url origin`: **`book pr` works with Bitbucket only** (`bitbucket.org`), whatever packs the Book installed. On any other host, Steps 1–3 still run — the verdict, the local CI and
+**The Git host.** `git remote get-url origin`: **`book pr` works with Bitbucket and GitHub** (`bitbucket.org`, `github.com`), whatever packs the Book installed. On any other host, Steps 1–3 still run — the verdict, the local CI and
 the description — and the result is the draft: say in one line that the person opens the pull request on
 that host themselves, and that nothing there checks the READY verdict or the Local CI section for them.
-Answering review comments needs Bitbucket too.
+Answering review comments needs Bitbucket or GitHub too.
 
 ## Step 1 — A READY verdict for HEAD
 

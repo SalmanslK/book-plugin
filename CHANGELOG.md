@@ -2,6 +2,17 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.26
+
+`/book:setup` installs Book v1.7.25: `book pr`, `book ai-files` and `book protection` work on GitHub as on Bitbucket
+(the host is read from `origin`; `github.py` returns Bitbucket's shapes, so each command is written once), a `github`
+pack adds the Actions workflow, and a build's release notes belong to every Book, as `<env>-build-<n>.md`.
+
+Skill text: `/book:peer-review` and `/book:ship` accept Bitbucket or GitHub (`references/github-api.md` is new);
+`/book:release-notes` is a core skill that takes `qa`, `uat` or `prod` and leaves out the front-end section where the
+fe-guides pack is not installed (it was an fe-guides pack skill); `/book:setup` offers the `github` pack;
+`/book:upgrade` has the 1.7.25 hand steps; the README names GitHub as a supported host.
+
 ## 1.0.25
 
 `/book:setup` installs Book v1.7.24: the guard refuses a search that would print the closed history

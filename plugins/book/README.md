@@ -31,7 +31,7 @@ publish script is Windows-only: `pwsh` on macOS or Linux cannot run it), and `ss
 
 1. Install the plugin (above) and open your repository in Claude Code.
 2. Run `/book:setup`. It asks a few questions (the product's name, its branches, its tracker), downloads the
-   Book release it is pinned to (v1.7.24, fetched by its commit id `d7681235af97…` and its tree checked, once, after your yes, into a temporary folder it removes afterwards),
+   Book release it is pinned to (v1.7.25, fetched by its commit id `b9b540d650d8…` and its tree checked, once, after your yes, into a temporary folder it removes afterwards),
    installs the Book into your repository on a `chore/book-setup-<name>` branch, and checks it. An existing
    repository keeps every file it has: setup only adds what is missing.
 3. Fill what `book verify` lists as `TO FILL` (the specification, the owners), then start with `/book:plan`
@@ -70,8 +70,9 @@ computer. The plugin has no telemetry and no server of its own: see [PRIVACY.md]
 - **What `/book:setup` installs**, in a repository with no Book and after your yes: it downloads the Book release it names from github.com (fetched by its exact commit id, and stopped if the commit or its tree differs) and runs its `book init`, which writes the Book's documents and checks, switches on its git hooks (`.githooks/`), and adds a Claude Code `PreToolUse` hook to `.claude/settings.json` that runs the Book's guard before each file edit, shell command, read and MCP tool call. All of it is in your repository, readable, and changes only through a pull request.
 
 - **Outside services**, each only on the skill that needs it and with your own credentials. The Git host is
-  **Bitbucket only** (`book pr`, `book protection`, `book ai-files`): on GitHub or elsewhere those commands
-  stop and say so, and the rest of the Book works. Bitbucket
+  **Bitbucket or GitHub** (`book pr`: show, comment, open, describe, resolve; `book ai-files`; `book protection`,
+  which on GitHub reads classic branch protection, not rulesets). On any other host those commands stop and say
+  so, and the rest of the Book works. The Git host
   (`/book:peer-review`, `/book:ship`), Google Drive (`/book:publish-guides`, `/book:check-sources`, and `/book:sync-threads`, which posts to the FSD's
   comment threads only what you approve), Jira,
   read only (`/book:progress`), and your own DEV or QA server (`/book:deploy`). Those skills pre-approve
@@ -93,8 +94,8 @@ computer. The plugin has no telemetry and no server of its own: see [PRIVACY.md]
   `.claude/settings.local.json` or `~/.claude/settings.json`, never in the shared file.
 - **"An older Book"** or **`devtools/skills/` not found**: the Book is older than 1.7.0, which brought the
   skills' scripts into the repository. Run `/book:upgrade`.
-- **`/book:peer-review` or `/book:ship` cannot reach the Git host**: `book pr` works with Bitbucket
-  only; on another host, open the pull request by hand.
+- **`/book:peer-review` or `/book:ship` cannot reach the Git host**: `book pr` works with Bitbucket and
+  GitHub only; on another host, open the pull request by hand.
 
 ## Support
 

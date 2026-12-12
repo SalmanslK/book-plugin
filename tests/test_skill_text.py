@@ -241,7 +241,7 @@ class RegisterTests(unittest.TestCase):
 class GitHostTests(unittest.TestCase):
     def test_the_skills_that_use_book_pr_check_the_host_first(self):
         for name in ("ship", "peer-review"):
-            self.assertIn("**`book pr` works with Bitbucket only**", skill(name), name)
+            self.assertIn("**`book pr` works with Bitbucket and GitHub**", skill(name), name)
 
 
 NO_BOOK = ("*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, "

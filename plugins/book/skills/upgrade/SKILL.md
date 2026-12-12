@@ -134,6 +134,12 @@ From 1.6, on every upgrade:
   project's copy is `CHANGED` or a `CONFLICT`, delete its `permissions` block; a person keeps their own
   approvals in `.claude/settings.local.json`. A file settled by hand as other than the Book's copy is
   named by `--apply` (`CONFIRM ... settled by hand`): list it under `[book] declined` or `drift_accepted`.
+- **Going to 1.7.25.** `book pr`, `ai-files` and `protection` work on GitHub as on Bitbucket (the host is read from
+  `origin`), and a build's release notes belong to every Book. A project on GitHub adds `"github"` to `[book] packs`
+  so `--apply` writes `.github/workflows/book.yml` (one that keeps its own workflow lists the file under `[book]
+  declined`), adds its stack's build and test steps after the Book's, and requires the AI-file owners' review in
+  CODEOWNERS and the branch protection. A project without the fe-guides pack creates `docs/release-notes/` with a
+  `.gitkeep` if it has none. A `CHANGED` `.claude/settings.json` moves `ref` to `v1.0.26` by hand.
 - **Going to 1.7.24.** `book plan-check` (boilerplate defect D180) refuses code tied to no plan. Set `[plans]
   code_paths` to where the project's code lives (the default is `src/**`), and check the branch prefixes in
   `exempt_branches` match the ones the project uses. A project that declined `ci-local.sh` or the pipeline

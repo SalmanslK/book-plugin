@@ -59,6 +59,7 @@ skill runs asks you first, and you may allow it for yourself.
 | `/book:trim` | Trims and restructures the docs without losing anything | `/docs-trim` |
 | `/book:progress` | Brings the task lists, and fixed defects' PRs, up to date with what merged; suggests (read-only) what the work tracker lacks | `/project-progress` |
 | `/book:write-for` | A short message for a named non-engineer | — |
+| `/book:release-notes` | Drafts a build's release notes for one environment (`qa`, `uat` or `prod`) from what merged since that environment's last build; the front-end section needs the fe-guides pack | `/release-notes` (an fe-guides pack skill before 1.0.26) |
 
 The agent is `book:reviewer` (formerly `book-reviewer`). From Book template v1.5.0 the old name does nothing:
 a project keeps no stub under it. The `book:tester` agent was retired in v1.0.9: the Book's self-tests run in
@@ -73,12 +74,11 @@ stay in `factory.toml`: `[fe_guides]` (the Drive folder, the internal error code
 |---|---|---|
 | `/book:check-guides` | fe-guides | `/check-guides` (`/fe-guides-check` before 1.3) |
 | `/book:publish-guides` | fe-guides (Windows only) | `/publish-guides` (`/fe-guides-publish` before 1.3) |
-| `/book:release-notes` | fe-guides | `/release-notes` |
 | `/book:deploy` | deploy | `/deploy` (`/deploy-dev-qa` before 1.3) |
 
 Each Book release pins the plugin release it works with, and its template names the oldest it accepts (`plugin_min`, 1.0.9 from Book 1.7.11). What each plugin release changed, and which Book needs which: [CHANGELOG.md](CHANGELOG.md).
 
-Today `/book:setup` fetches the Book release it names (v1.7.24), by its commit id `d7681235af97…` with its tree checked, into a repository that has none.
+Today `/book:setup` fetches the Book release it names (v1.7.25), by its commit id `b9b540d650d8…` with its tree checked, into a repository that has none.
 
 ## Use it
 

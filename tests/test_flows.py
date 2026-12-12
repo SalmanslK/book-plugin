@@ -12,8 +12,7 @@ from pathlib import Path
 SKILLS = Path(__file__).resolve().parents[1] / "plugins" / "book" / "skills"
 FLOWS = SKILLS / "flow" / "flows"
 # The skills that apply only where a pack is installed (`[book] packs`); from plugin v0.5.0 they are this plugin's.
-PACK_SKILLS = {"check-guides": "fe-guides", "publish-guides": "fe-guides", "release-notes": "fe-guides",
-               "deploy": "deploy"}
+PACK_SKILLS = {"check-guides": "fe-guides", "publish-guides": "fe-guides", "deploy": "deploy"}
 STEP = re.compile(r"^(\d+)\. (.*)$", re.M)
 COMMAND = re.compile(r"`/(book:)?([a-z-]+)")
 FRESH_SESSION = ("self-review", "peer-review")
