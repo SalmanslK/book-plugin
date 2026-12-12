@@ -134,6 +134,7 @@ From 1.6, on every upgrade:
   project's copy is `CHANGED` or a `CONFLICT`, delete its `permissions` block; a person keeps their own
   approvals in `.claude/settings.local.json`. A file settled by hand as other than the Book's copy is
   named by `--apply` (`CONFIRM ... settled by hand`): list it under `[book] declined` or `drift_accepted`.
+- **Going to 1.7.27.** A project whose code is not under `src/` sets `[plans] code_paths` and `[impact] source_roots` to its folders (`book init` now writes them from `code_dirs`). A `CHANGED` `.claude/settings.json` moves `ref` to `v1.0.28` by hand.
 - **Going to 1.7.26.** A project with its own `.githooks/pre-commit` moves its steps into scripts, lists them under `[hooks]
   pre_commit_extra` in `factory.toml`, and takes the Book's hook. A project of one person sets `[ai_files] solo = true`. One
   that keeps fake tokens in tests lists them in `devtools/checks/private-data-fixtures.txt` (new). A `CHANGED`

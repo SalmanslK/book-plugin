@@ -154,6 +154,23 @@ misdirected internal links.
 **Prefer few meaningful links to many.** A document where every third noun is a
 link is harder to read, not easier. Do not add a link merely because you can.
 
+### Phase 8 — Prose (only when asked: `/book:check-consistency prose`)
+
+The wording, not the facts: a pass over the same documents for what a reader trips on. It runs **after** Phases 1–7 on
+the same scope and is never part of a default Audit.
+
+- **Typos and doubled words** (`the the`), a sentence cut off, a list item that stops mid-thought.
+- **A defined term spelled two ways** inside one document, or in a way the glossary's preferred term is not (Phase 6
+  owns which is right; this finds the stragglers).
+- **Inconsistent form** where the project has a convention: heading case, how a date is written, `Q12` against `Q-12`.
+- **Skip** fenced code, inline code, quoted FSD or client text (verbatim, errors included), ids and anchors, and
+  anything under `docs/archive/` or `requirements/`.
+
+Report each with `path:line`, the text, the fix, and one tag: **safe** (a typo or doubled word: applied in Harmonize),
+or **ask** (a wording change that could shift meaning). **Never reword a rule, a requirement or a decision's *Why*** to
+make it read better: a sentence that is awkward but exact stays, and is listed for its owner. No finding is a matter of
+taste: name the convention it breaks or drop it.
+
 ---
 
 ## Modes
@@ -162,7 +179,7 @@ Default to **Audit** unless the invocation says otherwise.
 
 | Mode | Does | Ends with |
 |---|---|---|
-| **Audit** | Phases 1–7. Changes nothing. | The report |
+| **Audit** | Phases 1–7 (and Phase 8 when asked for `prose`). Changes nothing. | The report |
 | **Review** | Audit, plus sorting every finding into *safe*, *recommended*, or *needs a decision*. Changes nothing — applying any of it is Harmonize | The report, and a decision list |
 | **Harmonize** | Applies what is approved or unambiguously safe; duplicates it hands to `/book:trim` | A list of what changed, and what was left |
 

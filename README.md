@@ -79,7 +79,7 @@ stay in `factory.toml`: `[fe_guides]` (the Drive folder, the internal error code
 
 Each Book release pins the plugin release it works with, and its template names the oldest it accepts (`plugin_min`, 1.0.9 from Book 1.7.11). What each plugin release changed, and which Book needs which: [CHANGELOG.md](CHANGELOG.md).
 
-Today `/book:setup` fetches the Book release it names (v1.7.26), by its commit id `2ab08a38e862…` with its tree checked, into a repository that has none.
+Today `/book:setup` fetches the Book release it names (v1.7.27), by its commit id `4a0988d7fe8c…` with its tree checked, into a repository that has none.
 
 ## Use it
 

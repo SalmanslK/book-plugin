@@ -39,7 +39,7 @@ Nothing is guessed: an answer the person has not given stays an empty string, wh
 
 ### 0. A repository with no Book yet: fetch the Book
 
-**The Book release this plugin installs:** `v1.7.26`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `2ab08a38e86278a2f427d7922c657d8543ee0ec2`, whose tree (the checksum of every file in it) is `c3f186dcd2d612b3edab544f70d3f65ae2b97fcf`. Both are pinned in the download itself: it asks for that one commit by its id, and stops if the commit or the tree it receives is different.
+**The Book release this plugin installs:** `v1.7.27`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `4a0988d7fe8c121fec2d202d53235fbfce149b2f`, whose tree (the checksum of every file in it) is `43552dbcae5d8320a756ecc27efa60a0b6b272db`. Both are pinned in the download itself: it asks for that one commit by its id, and stops if the commit or the tree it receives is different.
 
 If `devtools/book.py` is there, the repository has a Book: go to step 1. If it is not, the Book's command
 comes from that release, once:
@@ -53,7 +53,7 @@ comes from that release, once:
    ```sh
    python -c "import tempfile; print(tempfile.mkdtemp(prefix='book-template-'))"
    git init --quiet "<folder>/book"
-   git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate 2ab08a38e86278a2f427d7922c657d8543ee0ec2
+   git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate 4a0988d7fe8c121fec2d202d53235fbfce149b2f
    git -C "<folder>/book" checkout --quiet --detach FETCH_HEAD
    git -C "<folder>/book" rev-parse HEAD "HEAD^{tree}"
    ```
@@ -107,6 +107,7 @@ Ask in plain words, one at a time, and write each into `book.toml` at the reposi
 | `stack` | `none` for any language (the core alone), or `dotnet` or `pytest`, whose stack packs add that stack's code rules and checks. **`dotnet` is one layout** (`src/<Name>.API`, `src/<Name>.Persistence`, `src/*.Application`, `tests/`): a .NET project laid out otherwise, and every other language, takes `none` and names its build and test in `[commands]`. A Python project's `requirements/` is the Book's read-only folder for the client's documents, not `requirements.txt`: they do not conflict |
 | `mode` | `greenfield` or `brownfield` (step 2) |
 | `packs` | Which optional packs: `deploy` (DEV/QA deploys over SSH), `bitbucket` (the pipeline, for a repository on Bitbucket) or `github` (the Actions workflow, for one on GitHub; never both), `fe-guides` (FE integration guides and their Drive copy). A list, `[]` for none. Without a pack its skills stop with "pack not installed" |
+| `code_dirs` | The folders the project's code lives in, from the repository root, as a list: `["src"]` (the default, and what it means to leave it out), `["app", "lib"]`, `["backend/service"]`. A branch that changes them is tied to a plan, and `book impact` reads them as source. A project with no code folder yet leaves the default |
 | `base_branch`, `protected_branches` | The integration branch, and every branch reached only by promotion |
 | `git_host`, `ci_live` | Bitbucket, GitHub or another host; whether CI runs today (if not, the local CI gate is required) |
 | `owners` | The AI-file owners. Before init there is no `devtools/book.py`, so `book pr whoami` cannot run yet: write the ids the person already has, else `[]`, which on Bitbucket leaves a `FILL` slot. After init, verify lists that slot; **each owner runs `python devtools/book.py pr whoami` themselves** and gives their account id, and this skill writes it into `[ai_files] owners` in `devtools/factory/factory.toml`. On another host `[]` stays: say owner approval is then not enforced. Written `owners = [{ name = "A Person", account_id = "<id>" }]`, one table per owner, or `[]` |
@@ -125,6 +126,7 @@ env_prefix = "EXAMPLE_"
 stack = "none"
 mode = "greenfield"
 packs = ["bitbucket", "fe-guides"]
+code_dirs = ["src"]
 base_branch = "dev"
 protected_branches = ["dev", "qa", "main"]
 git_host = "bitbucket"

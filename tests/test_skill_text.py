@@ -270,6 +270,47 @@ class BaselineTests(unittest.TestCase):
         self.assertIn("allowed-tools: Read, Grep, Glob", skill("baseline"))
 
 
+class CheckSourcesTrimTests(unittest.TestCase):
+    """The capture mechanics load only when a source moved, and the skill keeps the rules that bind every run."""
+
+    REFERENCE = SKILLS / "check-sources" / "references" / "capturing-and-deltas.md"
+
+    def test_the_skill_points_at_the_reference_and_keeps_the_cadence_rule(self):
+        text = skill("check-sources")
+        self.assertIn("references/capturing-and-deltas.md", text)
+        self.assertIn("**At most one capture per source per week**", text)
+        self.assertIn("`applies delta <stamp>`", text)
+        self.assertNotIn("### Between captures — a delta", text, "the mechanics live in the reference, once")
+
+    def test_the_reference_holds_the_mechanics(self):
+        text = self.REFERENCE.read_text(encoding="utf-8")
+        for needed in ("### Between captures — a delta", "### Capturing", "### After a capture — reconcile",
+                       "devtools/book.py requirements delta", "devtools/book.py requirements reconcile", "capture_day", "backup/"):
+            self.assertIn(needed, text, needed)
+
+    def test_the_rules_every_run_needs_stay_in_the_skill(self):
+        text = skill("check-sources")
+        for rule in ("## Blocked means stop", "**Never edit anything in `requirements/`.**", "## Rules", "## Report"):
+            self.assertIn(rule, text, rule)
+
+
+class ProsePassTests(unittest.TestCase):
+    """check-consistency's opt-in wording pass never rewrites meaning (Book v1.8)."""
+
+    def test_it_is_opt_in_and_after_the_audit(self):
+        text = skill("check-consistency")
+        self.assertIn("### Phase 8 — Prose (only when asked: `/book:check-consistency prose`)", text)
+        self.assertIn("never part of a default Audit", text)
+        self.assertLess(text.index("### Phase 7"), text.index("### Phase 8"))
+
+    def test_it_skips_what_is_verbatim_and_never_rewrites_a_rule(self):
+        text = skill("check-consistency")
+        for promise in ("Skip** fenced code", "quoted FSD or client text (verbatim, errors included)",
+                        "Never reword a rule, a requirement or a decision"):
+            self.assertIn(promise, text, promise)
+        self.assertIn("allowed-tools: Read, Grep, Glob", text)
+
+
 class GitHostTests(unittest.TestCase):
     def test_the_skills_that_use_book_pr_check_the_host_first(self):
         for name in ("ship", "peer-review"):

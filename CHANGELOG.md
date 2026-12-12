@@ -2,6 +2,16 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.28
+
+`/book:setup` installs Book v1.7.27: `book init` takes `code_dirs`, so a project whose code is not under `src/` has its
+branches tied to plans and `book impact` reading the right folders.
+
+Skill text: `/book:setup` asks for `code_dirs`; `/book:check-consistency prose` is an opt-in wording pass (typos, doubled words,
+terms spelled two ways) that never rewrites a rule; `/book:check-sources` moves its capture and delta mechanics into
+`references/capturing-and-deltas.md`, read only when a source moved (the skill is about 18% shorter); `/book:upgrade` has
+the 1.7.27 hand step.
+
 ## 1.0.27
 
 `/book:setup` installs Book v1.7.26 (see the Book's UPGRADE-NOTES): an existing `.gitignore` gets the Book's rules, every
