@@ -39,7 +39,7 @@ Nothing is guessed: an answer the person has not given stays an empty string, wh
 
 ### 0. A repository with no Book yet: fetch the Book
 
-**The Book release this plugin installs:** `v1.7.25`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `b9b540d650d858fb91501ca8e4782728e313881b`, whose tree (the checksum of every file in it) is `37c0233b5c68f2309c021f21afaa3b6cb48fa712`. Both are pinned in the download itself: it asks for that one commit by its id, and stops if the commit or the tree it receives is different.
+**The Book release this plugin installs:** `v1.7.26`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `2ab08a38e86278a2f427d7922c657d8543ee0ec2`, whose tree (the checksum of every file in it) is `c3f186dcd2d612b3edab544f70d3f65ae2b97fcf`. Both are pinned in the download itself: it asks for that one commit by its id, and stops if the commit or the tree it receives is different.
 
 If `devtools/book.py` is there, the repository has a Book: go to step 1. If it is not, the Book's command
 comes from that release, once:
@@ -53,7 +53,7 @@ comes from that release, once:
    ```sh
    python -c "import tempfile; print(tempfile.mkdtemp(prefix='book-template-'))"
    git init --quiet "<folder>/book"
-   git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate b9b540d650d858fb91501ca8e4782728e313881b
+   git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate 2ab08a38e86278a2f427d7922c657d8543ee0ec2
    git -C "<folder>/book" checkout --quiet --detach FETCH_HEAD
    git -C "<folder>/book" rev-parse HEAD "HEAD^{tree}"
    ```
@@ -104,7 +104,7 @@ Ask in plain words, one at a time, and write each into `book.toml` at the reposi
 |---|---|
 | `name`, `slug`, `env_prefix` | The product's name in PascalCase (dotted parts allowed: `Example.Shop`), its lower-case slug, its environment-variable prefix (`EXAMPLE_`) |
 | `title` | The product's title as the documents' headings carry it (`Example Shop`): letters, digits, spaces, dots and hyphens |
-| `stack` | `none` for any language (the core alone), or `dotnet` or `pytest`, whose stack packs add that stack's code rules and checks |
+| `stack` | `none` for any language (the core alone), or `dotnet` or `pytest`, whose stack packs add that stack's code rules and checks. **`dotnet` is one layout** (`src/<Name>.API`, `src/<Name>.Persistence`, `src/*.Application`, `tests/`): a .NET project laid out otherwise, and every other language, takes `none` and names its build and test in `[commands]`. A Python project's `requirements/` is the Book's read-only folder for the client's documents, not `requirements.txt`: they do not conflict |
 | `mode` | `greenfield` or `brownfield` (step 2) |
 | `packs` | Which optional packs: `deploy` (DEV/QA deploys over SSH), `bitbucket` (the pipeline, for a repository on Bitbucket) or `github` (the Actions workflow, for one on GitHub; never both), `fe-guides` (FE integration guides and their Drive copy). A list, `[]` for none. Without a pack its skills stop with "pack not installed" |
 | `base_branch`, `protected_branches` | The integration branch, and every branch reached only by promotion |
@@ -186,6 +186,7 @@ documents in this run. Show what init staged (`git status --short`); on the pers
 
 ## What next
 
+- **A brownfield project that is READY or READY WITH GAPS** — `/book:baseline` writes the docs it would have had from its FSD, else its code.
 - **READY** — start real work: a feature's plan (`/book:plan`) and its row in
   `docs/project.md`; `/book:check-sources all` before the first estimate.
 - **READY WITH GAPS** — fill the slots verify lists (the FSD link and V1 snapshot, the owners, the

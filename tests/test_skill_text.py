@@ -238,6 +238,38 @@ class RegisterTests(unittest.TestCase):
                       " ".join(text.split()))
 
 
+class BaselineTests(unittest.TestCase):
+    """/book:baseline fills gaps and never overwrites: the promises its text makes (Book v1.8)."""
+
+    def test_it_keeps_a_document_that_has_content_and_writes_nothing_unapproved(self):
+        text = skill("baseline")
+        for promise in ("never overwrites", "**It fills gaps and stops there:**", "Show **every draft and stop.**",
+                        "write only what is approved", "overwrite or reword a document that has content"):
+            self.assertIn(promise.lower(), text.lower(), promise)
+
+    def test_it_reads_the_fsd_before_the_code_and_marks_what_it_infers(self):
+        text = skill("baseline")
+        self.assertLess(text.index("the FSD (highest"), text.index("then **the code**"))
+        self.assertIn("[INFERRED]", text)
+
+    def test_it_never_marks_a_task_built_or_settles_a_disagreement(self):
+        text = skill("baseline")
+        self.assertIn("mark a task `Built`", text)
+        self.assertIn("`/book:progress`", text)
+        self.assertIn("settle a disagreement", text)
+
+    def test_it_says_there_is_nothing_to_baseline_for_a_project_the_book_carried(self):
+        self.assertIn("nothing to baseline", skill("baseline"))
+
+    def test_it_imports_plans_from_another_folder_by_copying(self):
+        text = skill("baseline")
+        self.assertIn("docs/superpowers/plans/", text)
+        self.assertIn("**copied**", text)
+
+    def test_it_is_read_only_until_a_person_approves(self):
+        self.assertIn("allowed-tools: Read, Grep, Glob", skill("baseline"))
+
+
 class GitHostTests(unittest.TestCase):
     def test_the_skills_that_use_book_pr_check_the_host_first(self):
         for name in ("ship", "peer-review"):

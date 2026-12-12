@@ -39,6 +39,7 @@ skill runs asks you first, and you may allow it for yourself.
 |---|---|---|
 | `/book:flow` | Lists the 18 ready-made recipes (which skills, in what order, where a person decides), or walks one | — (new in 0.3.0) |
 | `/book:setup` | Sets up the Book in a repository, or checks it is ready | `/book-setup` |
+| `/book:baseline` | After setup on a project with code or an FSD: drafts the missing owner documents from the FSD, else the code, for approval; never overwrites a document that has content | — (new in 1.0.27) |
 | `/book:upgrade` | Moves a Book to a newer template release | `/book-upgrade` |
 | `/book:check-sources` | Checks the client's documents are current | `/requirements-check` |
 | `/book:sync-sources` | Carries a new requirements revision through the whole Book | `/requirements-sync` |
@@ -78,7 +79,7 @@ stay in `factory.toml`: `[fe_guides]` (the Drive folder, the internal error code
 
 Each Book release pins the plugin release it works with, and its template names the oldest it accepts (`plugin_min`, 1.0.9 from Book 1.7.11). What each plugin release changed, and which Book needs which: [CHANGELOG.md](CHANGELOG.md).
 
-Today `/book:setup` fetches the Book release it names (v1.7.25), by its commit id `b9b540d650d8…` with its tree checked, into a repository that has none.
+Today `/book:setup` fetches the Book release it names (v1.7.26), by its commit id `2ab08a38e862…` with its tree checked, into a repository that has none.
 
 ## Use it
 

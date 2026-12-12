@@ -2,6 +2,17 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.27
+
+`/book:setup` installs Book v1.7.26 (see the Book's UPGRADE-NOTES): an existing `.gitignore` gets the Book's rules, every
+hook is made executable, a project's own pre-commit steps go in `[hooks] pre_commit_extra`, `[ai_files] solo` for a
+project of one, a reviewed fixtures list for fake test data, neutral documents for a project with no FSD, no tracker
+and stack `none`, a GitHub Actions workflow check, and archive links are checked (as warnings).
+
+New skill: `/book:baseline` drafts a brownfield project's missing owner documents from its FSD, else its code, for
+approval, and never overwrites a document that has content. Skill text: `/book:setup` says the `dotnet` stack is one
+layout and that a Python project's `requirements/` is not `requirements.txt`, and points to `/book:baseline`.
+
 ## 1.0.26
 
 `/book:setup` installs Book v1.7.25: `book pr`, `book ai-files` and `book protection` work on GitHub as on Bitbucket

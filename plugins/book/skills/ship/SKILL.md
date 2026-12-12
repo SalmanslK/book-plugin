@@ -105,7 +105,7 @@ results with the skip count, hand checks, open D/Q ids; then notes for FE/QA, "n
 carries the AI files line>
 ```
 
-- **Local CI:** required only when `[local_ci] required` is set (while CI is suspended); leave it out
+- **Local CI:** required only when `[local_ci] required` is set (while CI is not live); leave it out
   otherwise. **AI files:** `book pr open` checks the description's *AI files* line whenever the change
   touches the files that steer the AI; the pasted Local CI section carries it, else copy the line
   `ci-local.sh` prints.
