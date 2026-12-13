@@ -2,6 +2,20 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.29
+
+`/book:setup` installs Book v1.7.28: the fixes from the first GitHub projects (see the Book's UPGRADE-NOTES): `book upgrade
+--apply` merges the `.gitignore` block and creates `docs/release-notes/`; `book.yml` passes the pull request number the way
+the commands take it and works on a manual run; `book ai-files` lets the pull request that adds the first owners pass;
+`check-workflow.py` reads only `[checks] workflow_files`, so a project's own `ci.yml` is left alone; the github pack's
+self-test no longer fails in a project; `ci-local.sh` runs every self-test folder.
+
+Skill text, trimmed with nothing lost: `/book:sync-sources` (about 25% shorter; it points to `/book:check-sources` for
+the diff, delta and thread mechanics instead of restating them), `/book:fact-check` (the old matrix is one note and a
+column, not a parallel set of instructions), `/book:peer-review` (hard limits and posting steps tightened), and
+`/book:publish-guides` (the Drive-title matching moves to `references/matching-docs.md`, read only when the dry run
+lists unmatched Docs); `/book:upgrade` has the 1.7.28 hand steps.
+
 ## 1.0.28
 
 `/book:setup` installs Book v1.7.27: `book init` takes `code_dirs`, so a project whose code is not under `src/` has its

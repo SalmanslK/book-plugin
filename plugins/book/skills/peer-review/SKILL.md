@@ -9,84 +9,56 @@ description: >
 
 *`${CLAUDE_SKILL_DIR}` below is this skill's folder, the one that holds this `SKILL.md` (the base directory shown when the skill loads). If it reaches you unexpanded, write that folder's absolute path in its place; never run a command with the literal text.*
 
-Review the current pull request and **post the findings to it**.
-
-> **`/book:self-review` and `/book:peer-review` are not the same thing.** `/book:self-review`
-> reviews a branch locally before a PR exists and prints its verdict to the
-> terminal. This one requires an open PR and writes to it. Use `/book:self-review`
-> before opening; use this one after.
+Review the current pull request and **post the findings to it**. `/book:self-review` is the same review before a PR
+exists, printed to the terminal; this one requires an open PR and writes to it.
 
 **Run it in a fresh session or a subagent, never in the session that wrote the change** (CLAUDE.md, Git).
 
-**Arguments**
-
-| | |
+| Argument | |
 |---|---|
 | *(none)* | Find the open PR whose source branch is the current branch |
 | `pr=<id>` | Review that PR by number |
-| `dry-run` | Do everything except post. Prints exactly what would be posted |
+| `dry-run` | Do everything except post; print exactly what would be posted |
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
 *No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
 
 ---
 
-## HARD LIMITS
+## Hard limits
 
-**1. Never post without explicit confirmation.** Comments notify the whole
-reviewer list, are attributed to the token's owner, and cannot be tidied away
-cleanly on a 150-file diff. Present the findings, show the posting plan, and wait
-for the user to say yes. `dry-run` is the only mode that skips the question,
-because it skips the posting.
-
-**2. Never approve, merge, decline, or edit the PR.** This skill posts comments
-and nothing else. `POST .../approve`, `POST .../merge`, `POST .../decline` and any
-`PUT` to the pull request are out of scope — refuse them even if asked mid-run,
-and say that merging is the reviewer's decision, not the tool's.
-
-**3. Post new top-level comments only.** `book pr` has no reply, edit or delete. It
-can also **resolve** a comment (`pr resolve`), **open** a PR (`pr open`) and **rewrite its description**
-(`pr describe`): this skill calls none of them — resolving a thread, anyone's, is a person's step, and
-opening or describing a PR is `/book:ship`'s.
-
-**Fixing a posted finding is the person's step, in the Git host's own page.** A cosmetic fix (a typo, a wrong
-line) they edit in place; a change of substance is never an edit — they withdraw the finding and this
-skill posts the corrected one as new. Replies are theirs to post.
-
-**4. Never print, log or write the API token, even masked, nor ask for or accept one**
-(CLAUDE.md, *Private settings*; [Credentials](#credentials)).
-
-**5. Do not post a finding you have not verified in the code.** A false positive
-on a PR costs a reviewer more than a missed finding, because it is public and
-someone has to argue it down. If a concern survives only as a suspicion, put it in
-the terminal review as a question, never onto the PR as a finding.
-
-**6. Never edit the source under review.** This skill reviews and posts
-comments — it never touches the code itself. A finding is something to
-report, not something to fix from here.
-
----
+1. **Never post without explicit confirmation.** Comments notify the whole reviewer list, are attributed to the
+   token's owner, and cannot be tidied away on a 150-file diff. Show the findings and the posting plan, and wait for
+   a yes. `dry-run` skips the question because it skips the posting.
+2. **Never approve, merge, decline or edit the PR.** `POST .../approve`, `.../merge`, `.../decline` and any `PUT` to
+   the PR are out of scope even if asked mid-run; merging is the reviewer's decision, not the tool's.
+3. **Post new top-level comments only.** `book pr` has no reply, edit or delete. It can also **resolve** a thread
+   (`pr resolve`), **open** a PR (`pr open`) and **rewrite its description** (`pr describe`): this skill calls none of
+   them. Resolving is a person's step; opening and describing are `/book:ship`'s. **Fixing a posted finding is the
+   person's step, in the Git host's page:** a cosmetic fix is edited in place; a change of substance is withdrawn and
+   posted again as new. Replies are theirs.
+4. **Never print, log or write the API token, even masked, nor ask for or accept one** (CLAUDE.md, *Private settings*).
+5. **Do not post a finding you have not verified in the code.** A false positive on a PR is public and costs a
+   reviewer more than a miss. A suspicion goes in the terminal review as a question, never onto the PR.
+6. **Never edit the source under review.** A finding is something to report, not fix from here.
 
 ## Credentials
 
-**This session never holds the token.** Every call to the Git host goes through
-`python devtools/book.py pr …`, which reads your own stored credential
-inside its own process and sends it only to the Git host — never to the terminal, a
-file or this transcript (CLAUDE.md, *Private settings*; the guard refuses any read of
-the credential store from a session). Its writes go in **your** name, and it refuses a
-credential that is not a person's account.
+**This session never holds the token.** Every call to the Git host goes through `python devtools/book.py pr …`, which
+reads your own stored credential inside its own process and sends it only to the host, never to the terminal, a file
+or this transcript (the guard refuses any read of the credential store from a session). Writes go in **your** name; it
+refuses a credential that is not a person's account.
 
 | Need | Command |
 |---|---|
 | The PR for this branch, or `pr=<id>` | `book.py pr show` · `book.py pr show --number <id>` |
-| Comments already on it (the dedupe key) | `book.py pr comments --number <id>` — top-level only, as `path:line` |
-| Post the findings the person said yes to | `book.py pr post --number <id> --plan <file> --expect-head <head>` — `<file>` is a JSON list of `{"path", "line", "body"}` in plan order; `<head>` is the head commit recorded in Step 1. The tool refuses to post anything when the PR's head has moved ([Step 5](#step-5--post)) |
-| One more inline comment, later | `book.py pr comment --number <id> --path <file> --line <n> --body-file <file> --expect-head <head>` — the same head check, for one comment |
-| **Never, from this skill** | `book.py pr resolve`, `book.py pr open` — HARD LIMIT 3. `pr resolve` refuses without the author's confirmation flag, which this skill never passes |
+| Comments already on it (the dedupe key) | `book.py pr comments --number <id>`: top-level only, as `path:line` |
+| Post the findings the person said yes to | `book.py pr post --number <id> --plan <file> --expect-head <head>`: `<file>` is a JSON list of `{"path", "line", "body"}` in plan order; `<head>` is the head recorded in Step 1. It refuses to post anything when the PR's head has moved |
+| One more inline comment, later | `book.py pr comment --number <id> --path <file> --line <n> --body-file <file> --expect-head <head>` |
+| **Never, from this skill** | `book.py pr resolve`, `book.py pr open`: hard limit 3 |
 
-The findings go in a file in the scratchpad — never inline in the command, where
-newlines and quotes break. **If the tool reports no credential, say so and stop**
-(HARD LIMIT 4).
+Findings go in a file in the scratchpad, never inline in the command. **If the tool reports no credential, say so and
+stop** (hard limit 4).
 
 ---
 
@@ -94,92 +66,52 @@ newlines and quotes break. **If the tool reports no credential, say so and stop*
 
 ### Step 1 — Resolve the PR
 
-**The Git host first.** `git remote get-url origin`: **`book pr` works with Bitbucket and GitHub** (`bitbucket.org`, `github.com`), whatever packs the Book installed. Any other host: stop before reading anything, and say so in one
-line — this skill posts through `book pr`; `/book:self-review` on the PR's branch gives the same review
-in the terminal.
+**The Git host first.** `git remote get-url origin`: **`book pr` works with Bitbucket and GitHub** (`bitbucket.org`,
+`github.com`), whatever packs the Book installed. Any other host: stop before reading anything and say so in one line;
+`/book:self-review` on the PR's branch gives the same review in the terminal.
 
-`book.py pr show --number <id>` with `pr=<id>`; without it, `book.py pr show`
-finds the open PR whose source branch is the current branch. The tool reads the
-repository from `origin`, never assumes it.
+`book.py pr show --number <id>` with `pr=<id>`; without it, `pr show` finds the open PR whose source branch is the
+current branch (the repository comes from `origin`, never assumed). **No open PR: stop**, say which branch was
+searched, and suggest `/book:self-review`; opening a PR is the author's decision. **More than one matches:** list
+them and ask.
 
-**Stop if there is no open PR.** Do not create one — opening a PR is the author's
-decision. Say which branch was searched, and suggest `/book:self-review` instead, which
-needs no PR.
-
-**Stop if more than one matches.** List them and ask which.
-
-Record the PR's **source and destination branches**, and its **head commit**. The
-head commit matters: line numbers in inline comments refer to the file as the PR
-currently stands, so a PR that moves under you invalidates them. `pr post` (and any
-`pr comment`) passes it as `--expect-head`, so a comment from this review is never placed on a newer
-head: if the tool says the head moved, stop, report what was posted, and review the new head.
+Record the PR's **source and destination branches** and its **head commit**. Inline line numbers refer to the file as
+the PR stands, so a PR that moves under you invalidates them. `pr post` and `pr comment` pass the head as
+`--expect-head`; if the tool says the head moved, stop, report what was posted, and review the new head.
 
 ### Step 2 — Establish context
 
-Before reading the diff:
-
-- Read the PR title and description for the intended purpose.
-- `git fetch origin` first, so `origin/<source>` is the PR's head.
-- **Read the PR's code, not the checkout's.** Unless `git rev-parse HEAD` is the PR's head commit, read each
-  file with `git show origin/<source>:<path>` and search with `git grep <pattern> origin/<source>`; the
-  Read and Grep tools see only the working tree, which may be another branch or an older commit.
-- `python devtools/book.py review-scope --range origin/<destination>...origin/<source>`.
-  **Read only the review checklist files it prints** — the
-  [method](references/review-method.md) and [Pass A](references/review-pass-a.md) always,
-  and the Pass B dimensions the triage leaves applicable (all of them when a path is not
-  placed). A `book:<skill>/<path>` file is in this plugin, read it at `${CLAUDE_SKILL_DIR}/../<skill>/<path>`; any other path is the project's, from its root. Place every path in the method's
-  [scope-triage table](references/review-method.md#how-to-use-this-framework): it names the
-  affected features, the dimensions to press and what to read.
-- Read the plan section in `docs/plans/` for each affected feature, and the part
-  of `docs/architecture.md` the triage points at
-  — not the whole guide. These reads are independent: make them together.
-- Find a comparable existing implementation to compare against — this codebase has
-  strong conventions, and the nearest sibling feature is usually the standard the
-  PR should be held to.
-
-If the description is thin, infer the purpose from the code rather than asking.
+- Read the PR title and description for the purpose; if thin, infer it from the code rather than asking.
+- `git fetch origin`, so `origin/<source>` is the PR's head. **Read the PR's code, not the checkout's:** unless `git
+  rev-parse HEAD` is the head commit, read files with `git show origin/<source>:<path>` and search with `git grep
+  <pattern> origin/<source>`; Read and Grep see only the working tree.
+- `python devtools/book.py review-scope --range origin/<destination>...origin/<source>`. **Read only the checklist
+  files it prints:** the [method](references/review-method.md) and [Pass A](references/review-pass-a.md) always, and
+  the Pass B dimensions the triage leaves applicable (all when a path is not placed). A `book:<skill>/<path>` file is
+  in this plugin: read it at `${CLAUDE_SKILL_DIR}/../<skill>/<path>`; any other path is the project's. Place every
+  path in the method's [scope-triage table](references/review-method.md#how-to-use-this-framework).
+- Read the plan section in `docs/plans/` for each affected feature and the part of `docs/architecture.md` the triage
+  points at, not the whole guide; make these reads together.
+- Find the nearest comparable implementation: this codebase has strong conventions, and the sibling feature is
+  usually the standard the PR is held to.
 
 ### Step 3 — Review, in two passes
 
-```bash
-git diff origin/<destination>...origin/<source> --stat
-```
+`git diff origin/<destination>...origin/<source> --stat`. **Pass A (requirements → code: what is missing?), then
+Pass B (code → itself: what is wrong?).** Pass A runs first on every review, however small the diff, and is never
+skipped; why the order, and why only Pass A finds an omission: [Pass A](references/review-pass-a.md).
 
-**Two passes, in this order: Pass A (requirements → code: what is missing?), then Pass B
-(code → itself: what is wrong?).** Why the order, and why only Pass A finds an omission:
-[Pass A](references/review-pass-a.md). **Pass A runs first on every review, however small
-the diff, and is never skipped.**
+- **Pass A — Conformance:** run [`references/review-pass-a.md`](references/review-pass-a.md) in full (checks 1–15).
+  Its conformance table, passing rows included, goes in the terminal review.
+- **Pass B — Correctness:** work through the dimension files `review-scope` printed. Evaluate every dimension the
+  diff can plausibly touch, mark the rest N/A, and report only what has evidence ([Anti-noise
+  rules](references/review-method.md#anti-noise-rules)); a dimension not loaded is still a row in the coverage table.
 
-#### Pass A — Conformance
-
-Run [`references/review-pass-a.md`](references/review-pass-a.md) in full (checks 1–15): A1
-requirements → code, **what is absent is a finding**; A2 code → our docs, **the FSD wins**;
-A3 the docs the change invalidated. Its conformance table, passing rows included, goes in
-the terminal review.
-
-#### Pass B — Correctness
-
-Work through the Pass B dimension files `review-scope` printed — the coverage
-framework, not a checklist to paste anywhere: evaluate every dimension the diff can
-plausibly touch, mark the rest N/A, and report only what has evidence
-([Anti-noise rules](references/review-method.md#anti-noise-rules)). A dimension not loaded is still a row in the
-coverage table.
-
-**Review every changed file.** Do not stop at the first finding, and do not review
-only the largest diff — the one-line change to a configuration file is exactly
-where an authorization default flips.
-
-**Tag every finding New or Pre-existing** — whether the diff created the
-defect or merely touches, extends, or newly exposes one that was already
-there. See
-[How to use this framework, §4](references/review-method.md#how-to-use-this-framework).
-
-Severity is assigned per [Severity](references/review-method.md#severity) — CRITICAL / HIGH / MEDIUM / LOW / INFO.
-
-**Verify each finding before it becomes a finding**, per
-[Before a finding is reported](references/review-method.md#before-a-finding-is-reported) — this codebase records
-most of its deliberate oddities in
-*Known trade-offs* (the project's `docs/architecture.md`).
+**Review every changed file**; the one-line change to a configuration file is exactly where an authorization default
+flips. **Tag every finding New or Pre-existing** ([§4](references/review-method.md#how-to-use-this-framework)),
+assign [severity](references/review-method.md#severity) (CRITICAL / HIGH / MEDIUM / LOW / INFO), and **verify each
+finding before it counts** ([Before a finding is reported](references/review-method.md#before-a-finding-is-reported)):
+this codebase records most deliberate oddities in *Known trade-offs* in the project's `docs/architecture.md`.
 
 ### Step 4 — Show the plan and ask
 
@@ -198,132 +130,80 @@ Posting plan — PR #NN (feature/x → <destination>), head a1b2c3d
 Post these to PR #NN? Nothing is written until you say yes.
 ```
 
-**Wait for a yes.** "Looks good" about the *review* is not consent to *post* — ask
-again if it is ambiguous.
+**Wait for a yes.** "Looks good" about the *review* is not consent to *post*; ask again if ambiguous.
 
-**Every defect you know about appears in this plan, whatever its provenance.** A
-finding you discussed with the user, raised in an earlier run, or read in a plan
-still needs a severity, an anchor and a row here — see
-[what already counts as a finding](references/review-method.md#before-either-pass--what-already-counts-as-a-finding).
-The plan is the only place a reader can see the complete set, so anything absent
-from it is a defect nobody has been told about. **Never write "already reported" in
-a review; ask "reported to whom?"** — the audience here is the PR's author, who has
-read none of your conversation.
+**Every defect you know about appears in this plan, whatever its provenance**: one discussed with the user, raised in
+an earlier run, or read in a plan still needs a severity, an anchor and a row ([what already counts as a
+finding](references/review-method.md#before-either-pass--what-already-counts-as-a-finding)). **Never write "already
+reported"; ask "reported to whom?"** The PR's author has read none of your conversation.
 
 ### Step 5 — Post
 
-**Inline comments only. Do not post a summary comment.** The
-findings carry the review, and a summary alongside them restates on a thread what
-the reader is about to read on the lines themselves.
+**Inline comments only; no summary comment.** The findings carry the review, and a summary restates on a thread what
+the reader is about to read on the lines. The verdict, counts and conformance table go to the terminal.
 
-**So every finding needs a line.** A finding with no obvious location is not
-exempt — it is a finding whose anchor has not been thought about hard enough, and
-there is nearly always an honest one:
+- **Every finding needs a line**, on the **line in the new file**. A finding with no obvious location has an anchor not
+  yet thought through: "this logic has no test" belongs on the logic; "nothing runs this seed script" on the script;
+  "a required field is missing" on the command or DTO that should carry it. Pin it where the author would make the
+  change. Only when none exists (deleted code, a finding spanning files) does it stay in the terminal, and the report
+  says so.
+- **One comment per finding**; resolving happens as a unit and batched ones disappear. **Two findings on one line:**
+  merge them or move one, at plan time.
+- **Nothing machine-readable in the body**: no hidden marker, tracking id or signature (`pr post` refuses an HTML
+  comment, which Bitbucket shows as text and GitHub hides).
 
-| Looks location-less | Actually belongs on |
-|---|---|
-| "this logic has no test" | the logic, not the missing test file |
-| "nothing runs this seed script" | the script |
-| "a specified requirement is missing" | the command or DTO that should carry it |
-
-Pin it where the author would make the change. Only when that genuinely does not
-exist does the finding stay in the terminal review — and then say so out loud in
-the report, rather than letting it disappear.
-
-**The verdict, the counts and the conformance table go to the terminal**, not to
-the PR. They are how the reviewer judges the review; the PR gets the work.
-
-**One comment per finding.** Do not batch several findings into one inline comment;
-they get resolved as a unit and the unaddressed ones disappear.
-
-**Put nothing machine-readable in the body** — no hidden marker, tracking id or tool signature
-(`pr post` refuses an HTML comment, which Bitbucket would show as visible text and GitHub would hide).
-
-Inline comments go on the **line in the new file**. If a finding is about deleted
-code, or spans files, or genuinely has no honest anchor, it stays in the terminal
-review — an inline comment pinned to an arbitrary line reads as a mistake.
-
-**Two findings on one line is the case to handle at plan time, not post time.**
-Either merge them into one comment or move one to the line it really belongs on.
-
-**Only after the person's yes (HARD LIMIT 1)**, write the plan's inline findings, in the
-plan's order, to a JSON file in the scratchpad — `[{"path": "src/…/CreateUserCommand.cs",
-"line": 106, "body": "**🔴 CRITICAL — …**\n\n…"}, …]`, `path` as the diff spells it — and post
-them with one call:
+**Only after the yes (hard limit 1)**, write the plan's inline findings in plan order to a JSON file in the scratchpad
+(`[{"path": "src/…/CreateUserCommand.cs", "line": 106, "body": "**🔴 CRITICAL — …**\n\n…"}, …]`, `path` as the diff
+spells it) and post with one call:
 
 ```bash
 python devtools/book.py pr post --number <id> --plan <file> --expect-head <head>
 ```
 
-The tool does the mechanics: it refuses a malformed or duplicate plan before reaching the Git host,
-checks the head, skips what this account already posted on that line (so a re-run keeps the
-wording), posts in order, stops at the first failure without re-sending it, reads the comments back,
-and prints `<n> posted, <n> skipped, <n> failed, <n> not attempted` with each comment's `#id`.
-
-On a failure, **stop and report** what it printed. Do not post the rest by hand. Once the
-cause is fixed (or the person says to go on), run the same command again: it resumes, skipping
-what is already there. What the API accepts and refuses is in
-[`references/bitbucket-api.md`](references/bitbucket-api.md) and [`references/github-api.md`](references/github-api.md).
+The tool refuses a malformed or duplicate plan before reaching the host, checks the head, skips what this account
+already posted on that line (a re-run keeps the wording), posts in order, stops at the first failure without
+re-sending it, reads the comments back, and prints `<n> posted, <n> skipped, <n> failed, <n> not attempted` with each
+`#id`. On a failure, **stop and report** what it printed; do not post the rest by hand. Once the cause is fixed (or
+the person says to go on), run the same command again: it resumes. What each host accepts and refuses:
+[Bitbucket](references/bitbucket-api.md), [GitHub](references/github-api.md).
 
 ### Step 6 — Report
 
-State plainly: the PR, how many comments were posted, how many were skipped as
-duplicates — `pr post`'s counts, and the ids it printed — and the verdict. Include the
-[coverage summary](references/review-method.md#coverage-summary) and the
-conformance table. Give the PR URL. End with the method's
-[verdict block](references/review-method.md#the-verdict-block--every-review-ends-with-it) — its verdict rule is the
-one READY rule.
-
-**Never claim to have posted something that failed**, and never report a verdict
-in the report that differs from the one the findings support.
+State plainly: the PR, comments posted, skipped as duplicates (`pr post`'s counts and ids), the verdict, the PR URL,
+the [coverage summary](references/review-method.md#coverage-summary) and the conformance table. End with the method's
+[verdict block](references/review-method.md#the-verdict-block--every-review-ends-with-it); its verdict rule is the one
+READY rule. **Never claim to have posted something that failed**, and never report a verdict the findings do not support.
 
 ---
 
-## Comment format
+## Comment format and tone
 
-Inline comments are read in a narrow column beside the code. Keep them short —
-the reasoning belongs in the terminal review, and the comment carries what the
-author needs to act.
+Inline comments are read in a narrow column beside the code: short, carrying what the author needs to act; the
+reasoning belongs in the terminal review. Elements and definitions: [Finding
+format](references/review-method.md#finding-format). Cite the project's own rule where one applies.
 
 ```markdown
 **🔴 CRITICAL — two commits outside a transaction — New**
 
-The first `SaveChangesAsync` commits the `User` on its own; EF wraps each call in
-its own transaction. If token issuance or the second save fails, the user is
-committed with no invitation — and, given the email guard above, no way to issue
-one. The comment claiming both are committed together is the dangerous part.
+The first `SaveChangesAsync` commits the `User` on its own; EF wraps each call in its own transaction. If token
+issuance or the second save fails, the user is committed with no invitation.
 
-**Fix:** wrap both in `IUnitOfWork.ExecuteInTransactionAsync` (the dotnet pack's `.claude/book/dotnet/src.md`: *"Two
-saves that must succeed together…"*). The block is re-run safe as written.
+**Fix:** wrap both in `IUnitOfWork.ExecuteInTransactionAsync` (the dotnet pack's `.claude/book/dotnet/src.md`).
 ```
-
-The elements and their definitions: [Finding format](references/review-method.md#finding-format). Cite
-the project's own rule where one applies. What goes to the terminal instead: Step 5 and Step 6.
-
----
-
-## Tone
 
 The author is a colleague, and the comment outlives the conversation.
 
-- Describe the defect, never the person. "This commits before the token is issued",
-  not "you forgot".
-- Say what is right as well as what is wrong. A review of a sound PR that lists
-  only faults misrepresents it — the terminal review should name what was done well
-  where it is genuinely notable, and skip generic praise entirely.
-- Do not inflate severity to be heard ([Severity](references/review-method.md#severity)).
-- Where the requirements or the architecture are ambiguous, say so and ask. Do not
-  invent a requirement to justify a finding.
+- Describe the defect, never the person: "This commits before the token is issued", not "you forgot".
+- Say what is right as well as wrong where genuinely notable; skip generic praise. Do not inflate severity.
+- Where the requirements or architecture are ambiguous, say so and ask; never invent a requirement to justify a finding.
 
-**The point is the maximum number of real defects with the minimum number of false
-positives — not the maximum number of comments.**
-
----
+**The point is the maximum number of real defects with the minimum number of false positives, not the maximum number
+of comments.**
 
 ## What next
 
-- **Posted:** the author answers each comment or fixes it; review again after their new commits.
-  This skill never approves, merges or declines.
+- **Posted:** the author answers each comment or fixes it; review again after their new commits. This skill never
+  approves, merges or declines.
 - **Not posted:** the findings stay in the terminal; the person decides what to send.
 - **A confirmed defect in merged code:** `/book:raise defect` the day it is found (CLAUDE.md, Features).
 - **In a flow** (`/book:flow`): `review-teammate-pr` → done.
