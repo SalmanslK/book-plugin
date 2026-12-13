@@ -76,7 +76,7 @@ ports in `Application/Abstractions/`, endpoints in `API/Endpoints/`, EF
 configurations and repositories in `Persistence/`, interceptors, migrations and the
 model snapshot, `database-scripts/seed/`, external implementations in
 `Infrastructure/`, options and pipeline wiring in `API/Configuration/`,
-`Directory.Packages.props`, `bitbucket-pipelines.yml`, `Dockerfile`, `compose*.yaml`,
+`Directory.Packages.props`, `bitbucket-pipelines.yml` or `.github/workflows/*.yml`, `Dockerfile`, `compose*.yaml`,
 `appsettings*.json`.
 
 **Tests:** the folders `tests/CLAUDE.md` names (in the dotnet pack: unit tests for domain rules,

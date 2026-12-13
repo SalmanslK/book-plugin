@@ -311,6 +311,14 @@ class ProsePassTests(unittest.TestCase):
         self.assertIn("allowed-tools: Read, Grep, Glob", text)
 
 
+class ReviewStartsNoTestsTests(unittest.TestCase):
+    def test_self_review_starts_no_test_run_and_stops_any_it_started(self):
+        # Plugin 1.0.30 (Book D210): a review that ran the self-tests in the background left them running.
+        text = skill("self-review")
+        self.assertIn("starts no test run, build or `ci-local.sh`, in the foreground or the background", text)
+        self.assertIn("is stopped before the verdict", text)
+
+
 class GitHostTests(unittest.TestCase):
     def test_the_skills_that_use_book_pr_check_the_host_first(self):
         for name in ("ship", "peer-review"):

@@ -39,7 +39,7 @@ Nothing is guessed: an answer the person has not given stays an empty string, wh
 
 ### 0. A repository with no Book yet: fetch the Book
 
-**The Book release this plugin installs:** `v1.7.28`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `1d2b307779d5475e4f599152ea802c9ea127d9d1`, whose tree (the checksum of every file in it) is `f102596a5257b9ca9a91ed0751f7a62bb9c24a65`. Both are pinned in the download itself: it asks for that one commit by its id, and stops if the commit or the tree it receives is different.
+**The Book release this plugin installs:** `v1.7.29`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `e112ac73462bfc448f77e46030195a3a64c6e3d2`, whose tree (the checksum of every file in it) is `838898dd65b08837b9b6a0a81a13985c8bf188ce`. Both are pinned in the download itself: it asks for that one commit by its id, and stops if the commit or the tree it receives is different.
 
 If `devtools/book.py` is there, the repository has a Book: go to step 1. If it is not, the Book's command
 comes from that release, once:
@@ -53,7 +53,7 @@ comes from that release, once:
    ```sh
    python -c "import tempfile; print(tempfile.mkdtemp(prefix='book-template-'))"
    git init --quiet "<folder>/book"
-   git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate 1d2b307779d5475e4f599152ea802c9ea127d9d1
+   git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate e112ac73462bfc448f77e46030195a3a64c6e3d2
    git -C "<folder>/book" checkout --quiet --detach FETCH_HEAD
    git -C "<folder>/book" rev-parse HEAD "HEAD^{tree}"
    ```
@@ -110,7 +110,7 @@ Ask in plain words, one at a time, and write each into `book.toml` at the reposi
 | `code_dirs` | The folders the project's code lives in, from the repository root, as a list: `["src"]` (the default, and what it means to leave it out), `["app", "lib"]`, `["backend/service"]`. A branch that changes them is tied to a plan, and `book impact` reads them as source. A project with no code folder yet leaves the default |
 | `base_branch`, `protected_branches` | The integration branch, and every branch reached only by promotion |
 | `git_host`, `ci_live` | Bitbucket, GitHub or another host; whether CI runs today (if not, the local CI gate is required) |
-| `owners` | The AI-file owners. Before init there is no `devtools/book.py`, so `book pr whoami` cannot run yet: write the ids the person already has, else `[]`, which on Bitbucket leaves a `FILL` slot. After init, verify lists that slot; **each owner runs `python devtools/book.py pr whoami` themselves** and gives their account id, and this skill writes it into `[ai_files] owners` in `devtools/factory/factory.toml`. On another host `[]` stays: say owner approval is then not enforced. Written `owners = [{ name = "A Person", account_id = "<id>" }]`, one table per owner, or `[]` |
+| `owners` | The AI-file owners. Before init there is no `devtools/book.py`, so `book pr whoami` cannot run yet: write the ids the person already has, else `[]`, which on Bitbucket or GitHub leaves a `FILL` slot. After init, verify lists that slot; **each owner runs `python devtools/book.py pr whoami` themselves** and gives their account id, and this skill writes it into `[ai_files] owners` in `devtools/factory/factory.toml`. On another host `[]` stays: say owner approval is then not enforced (`book ai-files` and `book pr` work on Bitbucket and GitHub). Written `owners = [{ name = "A Person", account_id = "<id>" }]`, one table per owner, or `[]` |
 | `jira_site`, `jira_key` | The Jira site and project key; `jira_site = "none"` for no tracker (Book 1.7.13 and later; empty means "not yet" and leaves a slot) |
 | `fsd_label`, `fsd_link` | The FSD's label in the index (`FSD`) and its live Google Doc link |
 | `fe_drive_folder_id` | With `fe-guides` only: the FE team's **existing** Drive folder, from its link — never created here; else `""` |
@@ -125,7 +125,7 @@ slug = "example-shop"
 env_prefix = "EXAMPLE_"
 stack = "none"
 mode = "greenfield"
-packs = ["bitbucket", "fe-guides"]
+packs = ["bitbucket", "fe-guides"]   # on GitHub: packs = ["github", "fe-guides"] and git_host = "github"
 code_dirs = ["src"]
 base_branch = "dev"
 protected_branches = ["dev", "qa", "main"]

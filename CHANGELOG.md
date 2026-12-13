@@ -2,6 +2,18 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.30
+
+`/book:setup` installs Book v1.7.29: fixes from upgrading the first projects to 1.7.28 (see the Book's UPGRADE-NOTES): the
+upgrade's diff file goes to the git directory in a worktree too, `book verify` can no longer wait on a git prompt, the AI
+guide lists each skill once, `book review-scope` places tooling paths in a stack-free Book, and the tooling README says
+`book pr` works on GitHub.
+
+Skill text: `/book:upgrade` fetches the installed release's tag with the template before the report, so `--apply`
+records the new version the first time, and has the 1.7.29 hand steps (the AI guide and tooling README to refresh by hand,
+and the owners comment); `/book:self-review` says `book fingerprint` prints the hash alone and to write it as
+`Fingerprint: <hash>`; `/book:self-review` starts no test run, build or `ci-local.sh` (it read the tests, never ran them), and stops any it started before the verdict, so nothing is left running to block the local CI.
+
 ## 1.0.29
 
 `/book:setup` installs Book v1.7.28: the fixes from the first GitHub projects (see the Book's UPGRADE-NOTES): `book upgrade

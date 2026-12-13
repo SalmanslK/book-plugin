@@ -69,8 +69,7 @@ tree is on something else, or another session is using it, **do not switch branc
 **`-Worktree -WorktreeRoot <root>`**. The script fetches `origin`, adds a detached worktree at `<base_ref>` in
 `<root>\<repository name>\fe-guides-<base branch>-<time>`, publishes from it and removes it at the end, whether or
 not the publish worked. `<root>` is where the person's own instructions put worktrees; with none named, ask.
-`-WhatIf` shows the path and git commands without running them. A Book at 1.7.7 or earlier hard-codes `origin/dev`
-here: `/book:upgrade` first if the base is another branch. **A dry run does not need the worktree.**
+`-WhatIf` shows the path and git commands without running them. **A dry run does not need the worktree.**
 
 ### Step 2 — Dry run, and read the two lists at the bottom
 

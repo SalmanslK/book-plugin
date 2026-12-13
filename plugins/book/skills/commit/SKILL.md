@@ -50,7 +50,7 @@ with no `Fingerprint:` line does not count. Anything else — no verdict, a diff
 
 **The review guards the push, not each commit.** `book pr open` refuses a pull request without a
 READY verdict for its HEAD, so a recipe that commits several times and reviews once at its end —
-`/book:sync-sources` commits once per phase, and `/book:upgrade` once per step, then each runs
+a recipe that commits once per phase or step (`/book:sync-sources`, `/book:upgrade`) runs
 `/book:self-review` and `/book:ship` at its end — skips this step for those commits: say so in one line and go to Step 2.
 Such a commit skips Step 5 too: there is no review fingerprint to record. Outside such a
 recipe, review here: a commit the person asked for alone is the change they are about to push.

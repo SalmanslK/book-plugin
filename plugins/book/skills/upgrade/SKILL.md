@@ -67,9 +67,13 @@ carry, by hand, with the person:**
   git -C "<folder>/book" checkout --quiet --detach FETCH_HEAD
   git -C "<folder>/book" rev-parse HEAD "HEAD^{tree}"
   ```
-  The two ids must be the commit and the tree that step names; if either differs, stop and say so. The tool
-  also reads the installed release's files, which are data and never run: `git -C "<folder>/book" fetch --quiet
-  --depth 1 https://github.com/SalmanslK/book-boilerplate tag v<book_version>`. A different target release, or no network: the person names a
+  The two ids must be the commit and the tree that step names; if either differs, stop and say so. **Then, in the
+  same step and before the report**, fetch the installed release's tag, which the tool reads as data to rebuild
+  the old copy and never runs:
+  ```sh
+  git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate tag v<book_version>
+  ```
+  Skipped, the first `--apply` leaves `book_version` where it was and has to be run twice. A different target release, or no network: the person names a
   checkout they have checked themselves. Delete `<folder>` at the end, or on any stop: `rm -rf "<folder>"`, or in
   PowerShell `Remove-Item -Recurse -Force "<folder>"` (git marks some of its files read-only, which a plain
   delete skips). Check it is gone.
@@ -134,6 +138,7 @@ From 1.6, on every upgrade:
   project's copy is `CHANGED` or a `CONFLICT`, delete its `permissions` block; a person keeps their own
   approvals in `.claude/settings.local.json`. A file settled by hand as other than the Book's copy is
   named by `--apply` (`CONFIRM ... settled by hand`): list it under `[book] declined` or `drift_accepted`.
+- **Going to 1.7.29.** The upgrade never rewrites two files the project owns, so compare `AI-DEVELOPMENT-GUIDE.md` and `devtools/README.md` with their skeletons and take what 1.7.25 to 1.7.29 changed (the *Which docs skill* table with a row per skill, `book pr` on GitHub as on Bitbucket, *Turning CI on*, *The pull request description*); a guide that lists `/book:release-notes` twice drops the old `(fe-guides pack)` row. Add the owners comment above `[ai_files] owners` in `factory.toml` (the Book's UPGRADE-NOTES 1.7.29 has its text). A `CHANGED` `.claude/settings.json` moves `ref` to `v1.0.30` by hand.
 - **Going to 1.7.28.** `check-workflow.py` reads only `[checks] workflow_files` (default `.github/workflows/book.yml`): a project's own `ci.yml` beside it is not read unless listed there, and one that edited the script to read only `book.yml` takes the Book's again. A project on a 1.7.25 to 1.7.27 `book.yml` takes the new one, or changes `ai-files --number "<n>"` to `ai-files "<n>"`, the same for `pr-check`, and gives a manual run a base (`BASE: ${{ github.base_ref || github.event.repository.default_branch }}`). The project's own `AI-DEVELOPMENT-GUIDE.md` gets the six docs-skill rows it lacked, if it kept its copy. `--apply` now merges the Book's `.gitignore` block and creates `docs/release-notes/`. A `CHANGED` `.claude/settings.json` moves `ref` to `v1.0.29` by hand.
 - **Going to 1.7.27.** A project whose code is not under `src/` sets `[plans] code_paths` and `[impact] source_roots` to its folders (`book init` now writes them from `code_dirs`). A `CHANGED` `.claude/settings.json` moves `ref` to `v1.0.28` by hand.
 - **Going to 1.7.26.** A project with its own `.githooks/pre-commit` moves its steps into scripts, lists them under `[hooks]

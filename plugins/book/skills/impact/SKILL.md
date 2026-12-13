@@ -25,8 +25,7 @@ Answers one question: **what does this change reach?** The deterministic part is
 - **An FSD section** (for an FSD revision or a curveball): `python devtools/book.py impact
   --block "<section number or heading>"` prints only that section's rows of the requirements record (written
   by `/book:fact-check`; never read the whole record): the register, `docs/requirements/`, in a Book from
-  1.6, else `docs/Audit/spec-traceability.md`. (An older Book may still answer from the retired
-  matrix, and its "no block names" is no answer: search with the Grep tool, case-insensitive, for `<section name>` in `docs/requirements/`.) Take the code paths and tests its rows and plan tasks lead to, and analyse those.
+  1.6, else `docs/Audit/spec-traceability.md` (a Book without the register: `/book:upgrade`). "No block names" is no answer: search with the Grep tool, case-insensitive, for `<section name>` in `docs/requirements/`. Take the code paths and tests its rows and plan tasks lead to, and analyse those.
   A section with no rows is unbuilt — say so, and name the plan that would own it from `docs/project.md`.
 
 ## Steps

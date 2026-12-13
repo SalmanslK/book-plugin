@@ -56,8 +56,9 @@ It lists each pull request merged in that span — its branch, the plans it chan
 Jira ids it carries, the task rows already citing it — and the work branches not merged. It
 reads git only and changes nothing.
 
-It recognises Bitbucket and GitHub **merge commits** only (a Book at 1.7.8 or earlier: Bitbucket only). A host or setting that squashes or rebases leaves
-none: an empty report there proves nothing, so take the merged pull requests from the host or the person.
+It recognises Bitbucket and GitHub **merge commits** only. A host or setting that squashes or rebases (GitHub's
+common choice) leaves none: an empty report there proves nothing, so take the merged pull requests from the host
+(`git log --first-parent <base_ref>` shows each squash commit, its subject ending `(#<n>)`) or from the person.
 
 ### 3. Match each merged pull request to its tasks
 

@@ -18,6 +18,10 @@ displays, so no endpoint is missed. But a design is evidence, never a requiremen
 (`docs/open-questions.md`, *Which document wins*): a field, filter or
 action a frame shows and the FSD does not specify becomes a **question**, not an endpoint.
 
+**It draws HTTP routes** (methods, paths, status codes). A project whose API is another shape (GraphQL, RPC, events)
+keeps §6 for it in that shape: say so, draw the operations and their errors the same way, and mark where the table's
+columns do not fit.
+
 **Where it goes:** the module's plan, **§6 API surface** — the template's *before it is built*
 table, with the shapes beneath it. No new document. Once built, §6 becomes links to
 `api-contracts.md` (generated) and the module's FE guide,

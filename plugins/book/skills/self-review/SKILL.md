@@ -22,6 +22,12 @@ fixes the code it is reviewing, and never commits — that is
 [`/book:commit`](../commit/SKILL.md)'s job, which runs this review first.
 `/book:peer-review` is the same review against an open PR, posted to it.
 
+**It starts no test run, build or `ci-local.sh`, in the foreground or the background.** Tests belong to
+`/book:commit` (once, before it commits) and `/book:ship` (the local CI); a review that starts them leaves workers
+running after it reports, and they block the local CI ("Permission denied") or compete with it for memory. Judge
+the tests by reading them; for what a run showed, read the last `Local CI` section or ask the person to run
+`/book:ship`. A run this session did start is stopped before the verdict.
+
 **Run it in a fresh session or a subagent, never in the session that wrote the change** (CLAUDE.md, Git).
 **If this session wrote or edited any of the change**, do not review it here: start a subagent (the Agent
 tool, a general-purpose agent) with the instruction "Run the `book:self-review` skill on this branch and return
@@ -60,8 +66,9 @@ branch already changed under `docs/`.
 
 1. **Fingerprint, fix the base, then classify.**
    - **Fingerprint first:** `python devtools/book.py fingerprint`. It fetches, then hashes the change
-     against `<base_ref>` — committed, uncommitted and untracked — and prints the `Fingerprint:` line
-     `/book:commit` matches to reuse this verdict and records it with. No hash printed (fetch failed,
+     against `<base_ref>` — committed, uncommitted and untracked — and prints the hash alone, on one line. Write it
+     in the summary as `Fingerprint: <hash>`: that line is what `/book:commit` matches to reuse this verdict, and
+     the hash is what it records it with. No hash printed (fetch failed,
      no merge base): stop and say so. **That command is the only fingerprint** — never hash the diff
      by hand. It is `/book:commit`'s key, not the review's base.
    - **The base, with no second fetch** (the fingerprint just fetched, so both see the same origin):
@@ -93,7 +100,7 @@ branch already changed under `docs/`.
    that pattern checked.
 5. **Evaluate**, and verify each candidate per
    [Before a finding is reported](../peer-review/references/review-method.md#before-a-finding-is-reported).
-6. **Verify the tests**: do they prove the required behaviour, or only that
+6. **Verify the tests** by reading them, never by running them: do they prove the required behaviour, or only that
    something runs? Negative paths, authorization, tenant isolation, persistence
    and concurrency where the change touches them — and the **skip count**,
    since integration tests skip silently without a database.

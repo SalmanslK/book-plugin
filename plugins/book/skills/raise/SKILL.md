@@ -61,16 +61,11 @@ never guess a number. Re-run it just before the commit if the work took a while.
 
 - **Severity** as the ledger's key shows it; **Status** one of `Open` · `Mitigated` · `Partial` ·
   `Blocked — <Q id or party>`.
-- **Where the table has Type and Source columns** (a Book from 1.6): **Type** one of `spec-divergence` ·
+- **Type and Source** (a Book without the columns: `/book:upgrade`): **Type** one of `spec-divergence` ·
   `bug` · `regression` · `test-gap` · `security` · `data` · `config-infra` · `tooling-ci`, and **Source**
   as `<source>: <reference>`, the source one of `qa` · `fe` · `ba-product` · `requirement-sync` ·
   `code-review` · `audit` · `tests-ci` · `developer`: *code-review: PR #60*. What each means: the
   *Defects* rules in `.claude/book/docs.md`. The Note ends with the day found: *found YYYY-MM-DD*.
-- **Where it has a Found by column instead** (an older Book): **Found by** starting with one of the fixed
-  words (`Review`, `PR review`, `Spec audit`, `Requirements check`, `Test`, `Guard/CI`, `While building`,
-  `QA`, `Consumer`, `Client`, `Requirement change`), then the detail: *PR review, PR #60*; the text ends
-  with **its class and the day found**: *Class: api-contract · found YYYY-MM-DD*, one class from the
-  table in `docs/CLAUDE.md`.
 - The text short (about 600 characters): what is wrong, where, the FSD section. The investigation goes
   in the commit or the PR, not the row.
 
@@ -79,8 +74,7 @@ never guess a number. Re-run it just before the commit if the work took a while.
 `#### Q<n> · <title>` heading; `**State:** OPEN · NOT POSTED · **Posted:** — · **Answered:** — ·
 **In FSD text:** not yet · **Thread resolved:** no` — the State line only, no second status line; the
 question in plain words; and the recommendation line, headed with what
-`python devtools/book.py config book.recommendation_heading` prints. A Book before 1.6 keeps no State
-line: copy an existing question's shape. A plan
+`python devtools/book.py config book.recommendation_heading` prints. A plan
 that depends on it lists the id in its open questions, and marks what it built on the recommendation
 `[PROPOSED]`.
 
@@ -94,7 +88,7 @@ person approves its plan.
 python devtools/checks/check-book.py
 ```
 
-It holds the status words, the Type and Source (or, in an older Book, the class and *Found by*), the question State and duplicate ids *[enforced]*. Show the person the
+It holds the status words, the Type and Source, the question State and duplicate ids *[enforced]*. Show the person the
 entry. **Which branch:** a defect the current work found or fixes stays on the work's branch; one raised
 on its own goes on a `chore/docs-<slug>` branch cut from the base with `--no-track` (`docs/CLAUDE.md`,
 *Which branch a doc change goes on*). Commit only when asked; the id goes in the fixing commit's message.

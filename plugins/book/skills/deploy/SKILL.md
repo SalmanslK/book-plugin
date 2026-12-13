@@ -57,8 +57,7 @@ Read the settings with `python devtools/book.py config --json book.packs` and
 `python devtools/book.py config --json deploy` — factory.toml over the pack's defaults, never the raw file.
 
 - **If `packs` does not name `deploy`, stop**: say in one line that this Book did not install the deploy
-  pack, and do nothing else. (A Book before v1.3.0 may lack `[book] packs`: then the pack is installed when
-  `[deploy]` exists.)
+  pack, and do nothing else.
 - **`[deploy] runbook`** is the project's deployment plan: the platform, and why each check exists. Read
   the sections a step points you to there before explaining a finding. Empty: say there is none.
 - **`[deploy] audit_record`** is where the Book records its last audit, named on a QA deploy (below).

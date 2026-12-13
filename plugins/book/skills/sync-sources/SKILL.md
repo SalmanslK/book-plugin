@@ -56,8 +56,7 @@ names. No such line: run **full**; never search merge messages for "sync".
 - **`python devtools/book.py sync-plan`** (`--mode full|verify-only` when asked). Read-only: it fetches, then prints
   the checkout's real state, the pinned `<base_ref>` SHA, the last-sync line, the suggested mode, the changed-docs
   set, QA's deployed commit, the base branch minus QA and the skip rules. Work from its SHAs; if the base moves
-  mid-run, say so and never silently re-base. A Book at 1.7.7 or earlier pins `origin/dev`: a base other than dev
-  needs `/book:upgrade` first.
+  mid-run, say so and never silently re-base.
 - **The QA baseline is the commit deployed on the QA server**, never the `qa` branch. With the deploy pack,
   `sync-plan` reads it through `book deploy status --target qa` and prints a `→ baseline:` line: *from the ledger,
   NOT a live read*; say so and ask the person to confirm. None (no pack, or no ledger record): **ask for the QA
@@ -171,7 +170,7 @@ Commit.
 
 1. **Record the pass first:** rewrite the `**Last requirements sync:**` line under `project.md` Part 3 —
    `<date> · <base branch> <short sha> · <mode> · <tokens>`, measured through Phase 5 — and commit it, so the commit
-   reviewed below is the commit the PR opens. A Book at 1.7.8 or earlier reads only `· dev <sha>`: write `dev`.
+   reviewed below is the commit the PR opens.
 2. **`sh devtools/checks/ci-local.sh`**: for a docs-only pass its `checks` tier. A Phase 1 renumbering commit that
    touched code raises the tier to build and tests; **check the skip count**.
 3. `/book:self-review` in a fresh session or subagent, never the session that wrote the phases, then `/book:ship` on

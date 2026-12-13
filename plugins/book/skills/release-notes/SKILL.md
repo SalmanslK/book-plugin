@@ -28,7 +28,7 @@ production's notes never share a start.
 Every Book has the notes. The **Changes for the front end** section needs the fe-guides pack: read the packs with
 `python devtools/book.py config --json book.packs` (a Book before v1.3.0 may lack `[book] packs`: then the pack is
 installed when `devtools/checks/check-fe-guides.py` exists). **Without it, leave that section out** and say so in one
-line under the draft — never write *None* for a section the Book cannot fill. A Book before v1.8 has no
+line under the draft — never write *None* for a section the Book cannot fill. A Book before 1.7.25 has no
 `docs/release-notes/` folder or owner row: say `/book:upgrade` brings them, and stop.
 
 ---

@@ -43,6 +43,9 @@ or to a question record happens after the person says yes to the list that names
 - **A way to post**: a tool or connected service that can post, resolve and reopen FSD comments, if the
   session has one. Without one, the person posts what you hand over (step 5).
 
+**Blocked means stop.** The live threads cannot be read (no saved file, no Drive connector, no export): say so and
+stop. Never plan from the question ledger alone: a thread you have not read may already hold the answer.
+
 ## 2. Decide each thread
 
 For each question, by its **State** (`.claude/book/docs.md`, *Questions*), one action with its evidence:
