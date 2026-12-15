@@ -71,8 +71,9 @@ A large plan not yet started is one line (the plan and its open task numbers), n
 **4. Order each owner's list:** first what unblocks other people or the next release, then what can start now by
 severity and date, then what waits. A line never sits above one it depends on. Follow a plan's own task order.
 
-**5. Keep the old version, then write.** The file has no git history: first copy it to `<its name>.previous.md` beside
-it, replacing the last such copy. Write it in the shape below, then read the file once more, line by line: every line is open, appears once, has
+**5. Keep the old version, then write.** Another session or the person may have saved the file since step 1: read it again
+just before writing, and where it changed, carry those edits into the new version. The file has no git history: first copy
+it to `<its name>.previous.md` beside it, replacing the last such copy. Write it in the shape below, then read the file once more, line by line: every line is open, appears once, has
 an owner, and a wait names who or what it waits on. Compare with the tracker as it was: every line that is gone has a
 verdict. Put back any that has none.
 

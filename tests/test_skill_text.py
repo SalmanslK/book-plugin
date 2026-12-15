@@ -214,6 +214,8 @@ class LeadTrackerTests(unittest.TestCase):
         # task-evidence.py alone said "nothing merged" the day project.md changed, with a week of merges unread.
         self.assertIn("git log --first-parent --since=<as-of date> <base_ref>", self.text)
         self.assertIn("first copy it to `<its name>.previous.md`", self.text)
+        # The first real run found the file saved by another session between its read and its write.
+        self.assertIn("read it again just before writing, and where it changed, carry those edits", self.text)
 
     def test_it_acts_on_nothing_and_reading_runs_write_nothing(self):
         self.assertIn("no message, ticket, deploy, merge, pull request or branch deletion", self.text)
