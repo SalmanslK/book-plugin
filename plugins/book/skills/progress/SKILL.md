@@ -146,6 +146,6 @@ subagent, and records the verdict; the message: *"Record task progress through `
 
 - Drift between a plan and the code found on the way: `/book:check-docs`.
 - Asks of people and decisions awaited, which no task row holds — the tickets to create among them:
-  the person's private tracker, linking to the Book for the rest.
+  the lead's private tracker, **`/book:lead-tracker`**.
 - A merged fix whose defect is still open: **`/book:raise close <id>`**.
 - **In a flow** (`/book:flow`): `weekly-sweep` → done; `new-fsd-revision` → done; `qa-artifacts-changed` → done; `finish-feature` → done; `after-merge` → `/book:publish-guides`; `qa-build` → `/book:fact-check`; `status-report` → `/book:write-for`.

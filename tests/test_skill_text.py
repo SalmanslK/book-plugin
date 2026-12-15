@@ -195,6 +195,36 @@ class TrackerTests(unittest.TestCase):
         self.assertNotRegex(section, r"book\.py jira \S+ (create|edit|transition|comment)")
 
 
+class LeadTrackerTests(unittest.TestCase):
+    """/book:lead-tracker keeps a private file outside the repository, and acts on nothing in it."""
+
+    def setUp(self):
+        self.text = " ".join(skill("lead-tracker").split())
+
+    def test_the_file_stays_out_of_every_repository(self):
+        self.assertIn("never inside a repository, never staged, committed or pushed", self.text)
+        self.assertIn("A path inside a git work tree is refused", self.text)
+
+    def test_a_line_goes_only_with_evidence_and_an_unsettled_one_stays(self):
+        for promise in ("no source settles it, such as a chat reply or a call | keep, ending **(confirm)**",
+                        "every line that is gone has a verdict", "call one done without seeing its source"):
+            self.assertIn(promise, self.text, promise)
+
+    def test_it_counts_merges_from_the_trackers_own_date_and_keeps_the_old_version(self):
+        # task-evidence.py alone said "nothing merged" the day project.md changed, with a week of merges unread.
+        self.assertIn("git log --first-parent --since=<as-of date> <base_ref>", self.text)
+        self.assertIn("first copy it to `<its name>.previous.md`", self.text)
+
+    def test_it_acts_on_nothing_and_reading_runs_write_nothing(self):
+        self.assertIn("no message, ticket, deploy, merge, pull request or branch deletion", self.text)
+        self.assertIn("**List, never run:**", self.text)
+        self.assertEqual(len(re.findall(r"\*\*(?:Left|Browser)\*\* \| nothing \|", self.text)), 2)
+
+    def test_it_works_without_a_book_and_offers_setup(self):
+        self.assertIn("work from git, the pull requests and what the person says", self.text)
+        self.assertIn("`/book:setup`", self.text)
+
+
 class BeforeBuildTests(unittest.TestCase):
     def test_fact_check_lists_the_owed_tests_in_the_one_matrix(self):
         section = skill("fact-check").split("## Before build", 1)[1].split("\n## ", 1)[0]
@@ -335,8 +365,10 @@ class AnyRepositoryTests(unittest.TestCase):
     """From 0.9.0 the plugin works on any codebase: /book:setup installs the Book, the rest offer it."""
 
     def test_every_skill_and_agent_but_flow_and_setup_offers_setup_where_there_is_no_book(self):
-        # write-for drafts from what the person gives where there is no Book, its facts marked unconfirmed.
-        files = [p for p in sorted(SKILLS.glob("*/SKILL.md")) if p.parent.name not in ("flow", "setup", "write-for")]
+        # write-for drafts from what the person gives where there is no Book, its facts marked unconfirmed;
+        # lead-tracker works from git and the pull requests.
+        files = [p for p in sorted(SKILLS.glob("*/SKILL.md"))
+                 if p.parent.name not in ("flow", "setup", "write-for", "lead-tracker")]
         missing = [p.relative_to(SKILLS.parent).as_posix() for p in files
                    if NO_BOOK not in p.read_text(encoding="utf-8")]
         # An agent cannot offer anything to the person: it tells its caller, which offers /book:setup.

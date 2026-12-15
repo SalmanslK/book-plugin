@@ -59,6 +59,7 @@ skill runs asks you first, and you may allow it for yourself.
 | `/book:check-consistency` | Finds docs that disagree or repeat each other | `/docs-consistency` |
 | `/book:trim` | Trims and restructures the docs without losing anything | `/docs-trim` |
 | `/book:progress` | Brings the task lists, and fixed defects' PRs, up to date with what merged; suggests (read-only) what the work tracker lacks | `/project-progress` |
+| `/book:lead-tracker` | Keeps the project lead's private tracker, outside the repository: everything still open, by owner, in order, checked against the Book, git and the pull requests | — (the personal `pending-work-items` skill before) |
 | `/book:write-for` | A short message for a named non-engineer | — |
 | `/book:release-notes` | Drafts a build's release notes for one environment (`qa`, `uat` or `prod`) from what merged since that environment's last build; the front-end section needs the fe-guides pack | `/release-notes` (an fe-guides pack skill before 1.0.26) |
 
