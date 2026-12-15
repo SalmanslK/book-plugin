@@ -2,6 +2,17 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.31
+
+`/book:setup` installs Book v1.7.31, which carries 1.7.30 too: the FE guides publisher shows its own error when it stops
+early, removes its worktree, and a `-WhatIf` run exits 0 (D216); `book upgrade` names its diff file from the resolved
+path (D215).
+
+New skill, `/book:lead-tracker`: the project lead's private list of everything still open, kept outside the repository, by
+owner and in order. An update checks each line against the Book, git, the pull requests and the servers, removes a line
+only with evidence, and keeps the previous version beside it; asking what is left, or what needs a browser check, writes
+nothing. It works without a Book too. `/book:progress` points to it, and `/book:upgrade` has the 1.7.31 hand steps.
+
 ## 1.0.30
 
 `/book:setup` installs Book v1.7.29: fixes from upgrading the first projects to 1.7.28 (see the Book's UPGRADE-NOTES): the
