@@ -2,6 +2,12 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.32
+
+`/book:setup` installs Book v1.7.32: the dotnet pack's generated API contracts list every declared status by its number,
+where one such as `304` was listed as `0` (D217), and the Book's own self-tests pass on GitHub Actions again (D218).
+`/book:upgrade` has the 1.7.32 hand steps. No skill is added or removed.
+
 ## 1.0.31
 
 `/book:setup` installs Book v1.7.31, which carries 1.7.30 too: the FE guides publisher shows its own error when it stops
