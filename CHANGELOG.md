@@ -2,6 +2,12 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.33
+
+`/book:setup` installs Book v1.7.33: `book verify` no longer reads the `*None open*` row, which closing the last open
+defect leaves, as a defect, so such a project reads READY again (D219). `/book:upgrade` has the 1.7.33 hand step. No
+skill is added or removed.
+
 ## 1.0.32
 
 `/book:setup` installs Book v1.7.32: the dotnet pack's generated API contracts list every declared status by its number,
