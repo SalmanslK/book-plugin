@@ -39,22 +39,16 @@ Nothing is guessed: an answer the person has not given stays an empty string, wh
 
 ### 0. A repository with no Book yet: the person fetches the Book
 
-**The Book release this plugin installs:** `v1.7.35`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `881782310db6da286b36f7dcc5aa0575c24ad8e2`, whose tree (the checksum of every file in it) is `c53c4739a12f3f075bbc815b4283911559d96ca4`. The copy is checked against both before anything in it runs.
+**The Book release this plugin installs:** `v1.7.36`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `b3f52ebb62124b10aebe92f674eb06dc95fe520a`, whose tree (the checksum of every file in it) is `9771d81a8f41aa33c30c7cc86f4c50c01eebea5e`. The copy is checked against both before anything in it runs.
 
 If `devtools/book.py` is there, the repository has a Book: go to step 1. If it is not, the Book's command
 comes from that release, once. **This session downloads nothing: the person fetches the release in their own
 terminal** (the plugin never has Claude pull files from the internet), and this skill checks the copy:
 
 1. Check what it needs, and stop with what is missing: `git --version`, and `python --version` 3.11 or later. Say the Book runs on any language: its core needs nothing else.
-2. Ask for the folder of a copy of that release. A person who has none runs these in their own terminal, with
-   `<folder>` an empty folder outside the repository, and names `<folder>/book`:
-   ```sh
-   git init --quiet "<folder>/book"
-   git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate 881782310db6da286b36f7dcc5aa0575c24ad8e2
-   git -C "<folder>/book" checkout --quiet --detach FETCH_HEAD
-   ```
-   The fetch names the commit, not a tag, so nothing else can arrive. Wait until the person names the folder;
-   never run the fetch for them.
+2. Ask for the folder of a copy of that release. A person who has none finds how to get one in this plugin's
+   [README](../../README.md#get-the-book-release): say so, and wait until they name the folder that holds the copy
+   (`<folder>/book`).
 3. Check the copy, which reads only the local folder:
    ```sh
    git -C "<folder>/book" rev-parse HEAD "HEAD^{tree}"

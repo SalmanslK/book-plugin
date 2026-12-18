@@ -59,17 +59,11 @@ carry, by hand, with the person:**
 
 - **The template.** Ask where the newer template's checkout is, and which release (`git tag --list`,
   run in that checkout). It must hold the tag of the installed release, `v<book_version>`, too: the
-  tool rebuilds the installed copy from it. **No checkout:** this session downloads nothing. Give the person these to run in their own terminal, with `<folder>` an empty
-  folder outside the repository, for **only the release this plugin pins** (setup step 0), by its commit id, never by a tag or a branch,
-  and wait until they name `<folder>/book`:
-  ```sh
-  git init --quiet "<folder>/book"
-  git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate <the commit setup step 0 names>
-  git -C "<folder>/book" checkout --quiet --detach FETCH_HEAD
-  git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate tag v<book_version>
-  ```
-  The last line fetches the installed release's tag, which the tool reads as data to rebuild the old copy and never
-  runs; skipped, the first `--apply` leaves `book_version` where it was and has to be run twice. Then check the copy
+  tool rebuilds the installed copy from it. **No checkout:** this session downloads nothing. Point the person to the plugin's
+  [README](../../README.md#get-the-book-release), which says how to get **only the release this plugin pins** (setup
+  step 0) and the installed release's tag, and wait until they name `<folder>/book`.
+  The tool reads the installed release's tag as data to rebuild the old copy and never
+  runs it; without it, the first `--apply` leaves `book_version` where it was and has to be run twice. Then check the copy
   (it reads only the local folder): `git -C "<folder>/book" rev-parse HEAD "HEAD^{tree}"` must print the commit and
   the tree that step names; if either differs, stop and say so. A different target release, or no network: the
   person names a checkout they have checked themselves. At the end, say the person can delete `<folder>`
@@ -135,6 +129,7 @@ From 1.6, on every upgrade:
   project's copy is `CHANGED` or a `CONFLICT`, delete its `permissions` block; a person keeps their own
   approvals in `.claude/settings.local.json`. A file settled by hand as other than the Book's copy is
   named by `--apply` (`CONFIRM ... settled by hand`): list it under `[book] declined` or `drift_accepted`.
+- **Going to 1.7.36.** The Book no longer blanks Claude Code's `attribution`: each person's own setting decides whether a commit names the AI tool. A project that wants none adds `[commits]` with `attribution = "refuse"` to `factory.toml`: ask the person which. A `CHANGED` `.claude/settings.json` loses its `attribution` block (or keeps it on purpose) and moves `ref` to `v1.0.36` by hand.
 - **Going to 1.7.35.** Nothing to carry by hand: the template is unchanged. A `CHANGED` `.claude/settings.json` moves `ref` to `v1.0.35` by hand.
 - **Going to 1.7.34.** Nothing to carry by hand: the template is unchanged. A `CHANGED` `.claude/settings.json` moves `ref` to `v1.0.34` by hand.
 - **Going to 1.7.33.** Nothing to carry by hand: `book verify` now passes the `*None open*` row closing the last defect leaves. A `CHANGED` `.claude/settings.json` moves `ref` to `v1.0.33` by hand.

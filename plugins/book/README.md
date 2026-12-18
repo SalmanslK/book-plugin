@@ -30,12 +30,35 @@ to read an FSD that is a PDF, `rclone` and Windows PowerShell (`powershell`) to 
 publish script is Windows-only: `pwsh` on macOS or Linux cannot run it), and `ssh` to deploy.
 
 1. Install the plugin (above) and open your repository in Claude Code.
-2. Run `/book:setup`. It asks a few questions (the product's name, its branches, its tracker), gives you the
-   commands to fetch the Book release it is pinned to (v1.7.35, by its commit id `881782310db6…`; you run them in your own terminal, and
-   Claude downloads nothing), checks the copy's commit and tree, installs the Book into your repository on a `chore/book-setup-<name>` branch, and checks it. An existing
-   repository keeps every file it has: setup only adds what is missing.
+2. Get the Book release this plugin installs ([below](#get-the-book-release)), then run `/book:setup`. It asks a few
+   questions (the product's name, its branches, its tracker), checks the copy's commit and tree, installs the Book into
+   your repository on a `chore/book-setup-<name>` branch, and checks it. An existing repository keeps every file it
+   has: setup only adds what is missing.
 3. Fill what `book verify` lists as `TO FILL` (the specification, the owners), then start with `/book:plan`
    or `/book:flow`.
+
+## Get the Book release
+
+The plugin has Claude download nothing: you fetch the Book yourself, once, in your own terminal. This plugin installs
+Book v1.7.36, commit `b3f52ebb6212…`. With `<folder>` an empty folder outside your repository:
+
+```sh
+git init --quiet "<folder>/book"
+git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate b3f52ebb62124b10aebe92f674eb06dc95fe520a
+git -C "<folder>/book" checkout --quiet --detach FETCH_HEAD
+```
+
+The fetch names the commit, not a tag, so nothing else can arrive. Then give `/book:setup` the folder `<folder>/book`;
+it stops unless the copy's commit and tree are the ones it expects.
+
+**To upgrade a Book** (`/book:upgrade`), also fetch the release your project has now (`book_version` in
+`devtools/factory/factory.toml`), which the tool compares with and never runs:
+
+```sh
+git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate tag v<book_version>
+```
+
+You can delete `<folder>` afterwards.
 
 ## Try it
 
@@ -68,7 +91,7 @@ computer. The plugin has no telemetry and no server of its own: see [PRIVACY.md]
   front-end guides to Drive through your own `rclone`). Nothing pre-approves them: each asks you first,
   and you may allow the ones you trust for yourself.
 
-- **What `/book:setup` installs**, in a repository with no Book and after your yes: you fetch the Book release it names from github.com in your own terminal (by its exact commit id; setup stops if the commit or its tree differs), and setup runs that copy's `book init`, which writes the Book's documents and checks, switches on its git hooks (`.githooks/`), and adds a Claude Code `PreToolUse` hook to `.claude/settings.json` that runs the Book's guard before each file edit, shell command, read and MCP tool call. All of it is in your repository, readable, and changes only through a pull request.
+- **What `/book:setup` installs**, in a repository with no Book and after your yes: you fetch the Book release it names from github.com in your own terminal (by its exact commit id; setup stops if the commit or its tree differs), and setup runs that copy's `book init`, which writes the Book's documents and checks, switches on its git hooks (`.githooks/`), and writes `.claude/settings.json` with a `PreToolUse` hook that runs the Book's guard before each file edit, shell command, read and MCP tool call (its refusals are noted in a local, git-ignored `.factory/guard-log.jsonl`), a `SessionStart` hook that shows each session the project's open tasks, and this plugin's marketplace and plugin entries. All of it is in your repository, readable, and changes only through a pull request.
 
 - **Outside services**, each only on the skill that needs it and with your own credentials. The Git host is
   **Bitbucket or GitHub** (`book pr`: show, comment, open, describe, resolve; `book ai-files`; `book protection`,
@@ -99,6 +122,8 @@ computer. The plugin has no telemetry and no server of its own: see [PRIVACY.md]
   GitHub only; on another host, open the pull request by hand.
 
 ## Support
+
+Report a security problem privately: see [SECURITY.md](SECURITY.md).
 
 Report a problem or ask a question in [GitHub Issues](https://github.com/SalmanslK/book-plugin/issues).
 

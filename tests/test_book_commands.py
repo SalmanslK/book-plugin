@@ -23,7 +23,7 @@ sys.path.insert(0, str(HERE))
 import book_pin  # noqa: E402
 SETUP = PLUGIN / "skills" / "setup" / "SKILL.md"
 
-BOOK_RELEASE = "v1.7.35"
+BOOK_RELEASE = "v1.7.36"
 # Book 1.7.18's scripts: its core tree, and each pack's (installed only where the pack is).
 BOOK_SCRIPTS = {
     "devtools/book.py",
@@ -31,7 +31,7 @@ BOOK_SCRIPTS = {
     "devtools/checks/ci-local.sh", "devtools/checks/gen-task-rollup.py", "devtools/checks/run-self-tests.py",
     "devtools/checks/task-evidence.py", "devtools/checks/test-trend.py",
     "devtools/factory/bitbucket.py", "devtools/factory/book.py", "devtools/factory/deploy.py", "devtools/factory/github.py",
-    "devtools/factory/hooks/guard.py",
+    "devtools/factory/hooks/guard.py", "devtools/factory/hooks/session_status.py",
     "devtools/skills/Publish-FeGuidesToDrive.ps1", "devtools/skills/close_defect.py", "devtools/skills/fsd_comments.py", "devtools/skills/fsd_diff.py",
     "devtools/skills/guides_check.py", "devtools/skills/heading_guard.py", "devtools/skills/id_status.py",
     "devtools/skills/next_id.py", "devtools/skills/permission_map.py",
@@ -45,7 +45,7 @@ BOOK_COMMANDS = {"pr", "reviewed", "fingerprint", "protection", "pr-check", "ai-
 
 # The book plugin release Book 1.7.18's .claude/settings.json pins: a plugin release that installs a Book pinning an
 # older one hands every new project the older skills at its next session.
-BOOK_PINS_PLUGIN = "v1.0.35"
+BOOK_PINS_PLUGIN = "v1.0.36"
 PLUGIN_JSON = PLUGIN / ".claude-plugin" / "plugin.json"
 
 
@@ -184,7 +184,11 @@ class SetupPinTests(unittest.TestCase):
         self.assertIsNotNone(commit, "the setup skill names the release's full commit id")
         tree = re.search(r"whose tree .*? is `([0-9a-f]{40})`", text)
         self.assertIsNotNone(tree, "the setup skill names the release's tree id too")
-        self.assertIn(f'fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate {commit.group(1)}', text)
+        # The skills carry no command that downloads: the person's commands are the README's, for that one commit.
+        readme = (PLUGIN / "README.md").read_text(encoding="utf-8")
+        self.assertIn(f'fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate {commit.group(1)}', readme)
+        for path in sorted((PLUGIN / "skills").rglob("*.md")):
+            self.assertNotRegex(path.read_text(encoding="utf-8"), r"fetch[^\n]*https?://|curl |wget ", path.parent.name)
         self.assertIn('git -C "<folder>/book" rev-parse HEAD "HEAD^{tree}"', text)
         self.assertIn("stop", text[text.index('"HEAD^{tree}"'):][:500])
         self.assertNotIn("git clone", text, "a clone follows a tag or a branch, which can move")

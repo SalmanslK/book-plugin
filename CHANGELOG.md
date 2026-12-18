@@ -2,6 +2,14 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.36
+
+The skills carry no command that downloads: how a person fetches the pinned Book release is in the plugin's README, and
+`/book:setup` and `/book:upgrade` point there and check the copy. `/book:commit` leaves AI attribution to the person's own
+Claude Code setting and the project's `[commits] attribution`. `PRIVACY.md` adds the `SessionStart` hook, the marketplace
+and plugin entries a Book's settings hold, and the guard's local log; `SECURITY.md` says how to report a security problem
+privately. Installs Book v1.7.36. No skill is added or removed.
+
 ## 1.0.35
 
 `PRIVACY.md` is checked against every skill and completed: `/book:ship` reads Jira and posts replies to review comments;

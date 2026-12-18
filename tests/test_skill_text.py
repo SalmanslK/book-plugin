@@ -390,7 +390,10 @@ class AnyRepositoryTests(unittest.TestCase):
         self.assertIsNotNone(named, "setup names the one Book release it installs")
         tag = named.group(1)
         commit = re.search(r"at commit `([0-9a-f]{40})`", text).group(1)
-        self.assertEqual(sorted(set(re.findall(r"fetch --quiet --depth 1 \S+ ([0-9a-f]{40})", text))), [commit],
+        readme = (SKILLS.parent / "README.md").read_text(encoding="utf-8")
+        self.assertIn("README.md#get-the-book-release", text)
+        self.assertIn("README.md#get-the-book-release", skill("upgrade"))
+        self.assertEqual(sorted(set(re.findall(r"fetch --quiet --depth 1 \S+ ([0-9a-f]{40})", readme))), [commit],
                          "the download names that one commit, not a tag")
         self.assertNotIn("--branch", text, "no tag or branch is followed")
         self.assertIn("wait for the person's yes", text)

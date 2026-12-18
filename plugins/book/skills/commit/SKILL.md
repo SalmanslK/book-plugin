@@ -2,8 +2,8 @@
 name: commit
 description: >
   In a Book repository, use when the user asks to commit ("/book:commit", "commit this") on a work branch.
-  Reviews the branch first, stops on blockers, then commits in logical groups with short human-style messages,
-  no Claude/Anthropic attribution. Never on a protected branch.
+  Reviews the branch first, stops on blockers, then commits in logical groups with short messages in the
+  project's style. Never on a protected branch.
 ---
 
 Follow these steps exactly.
@@ -107,8 +107,12 @@ For each group: `git add` only its files, write its message (Step 3), commit
   tests, tooling and docs groups too; the commit-msg hook refuses one without
   (`… (D1)`, `… (PROJ-310)`). Elsewhere, the id when the commit fixes or answers one
 - has **no** body (the one exception: `applies delta <stamp>` or `records delta <stamp>` lines, for a commit
-  that carries or records a requirements delta), co-author line, trailer, or mention of Claude, Anthropic or AI
-  tooling
+  that carries or records a requirements delta) and no trailer but the attribution below
+
+**Attribution is the person's and the project's choice, never this skill's.** `python devtools/book.py config
+commits.attribution`: `allow` keeps whatever attribution line the person's own Claude Code settings add; `refuse`
+means the project's messages name no tool, so leave it out. A Book before 1.7.36 has no such key, and its commit-msg
+hook refuses the line: leave it out there, and say so once.
 
 ```
 Add UserPreference feature with API and DB migration

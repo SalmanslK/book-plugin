@@ -56,6 +56,20 @@ the plugin and its author run no server and receive nothing.
 
 `/book:setup` then runs that release's own `devtools/book.py init`, which installs the Book into the repository: its documents, checks and git hooks (`.githooks/`, switched on with `core.hooksPath`), and a Claude Code `PreToolUse` hook in `.claude/settings.json` that runs the Book's guard (`devtools/factory/hooks/guard.py`, through `run_guard.py`) on your computer before each file edit, shell command, read and MCP tool call. The guard sends nothing anywhere.
 
+The same `.claude/settings.json` holds two more things, for everyone who opens the project:
+
+- a Claude Code `SessionStart` hook (`devtools/factory/hooks/session_status.py`), which adds the project's own task
+  progress and open tasks, from `docs/project.md`, to each session; `[book] session_status_chars = 0` turns it off;
+- this plugin's marketplace (`SalmanslK/book-plugin` on GitHub, pinned to one release tag, with automatic updates off)
+  and the plugin marked as enabled, so Claude Code offers each person the same version. Remove the two entries to stop that.
+
+**The guard's log.** Each time the guard refuses or asks, it adds a line to `.factory/guard-log.jsonl` in your copy of
+the repository: the time, the session's id, the rule, the tool, the path, the reason and a one-way hash (SHA-256) of the
+command, never the command itself or a file's content. Git ignores the file, nothing sends it anywhere, and you can delete it at any time.
+
+**Commit messages.** The Book leaves Claude Code's own attribution setting as you have it. A project may refuse the
+attribution line with `[commits] attribution = "refuse"`.
+
 Each of these runs only as part of the skill you are using. Commands that post, publish, push or deploy wait
 for your yes in the session. The plugin never prints, stores or logs a credential.
 
@@ -75,4 +89,4 @@ repository.
 
 ## Contact
 
-Open an issue at [github.com/SalmanslK/book-plugin/issues](https://github.com/SalmanslK/book-plugin/issues).
+A security problem: report it privately, as [SECURITY.md](SECURITY.md) says. Anything else: open an issue at [github.com/SalmanslK/book-plugin/issues](https://github.com/SalmanslK/book-plugin/issues).
