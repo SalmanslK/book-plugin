@@ -2,6 +2,15 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.34
+
+For the Claude plugin directory's policy, the plugin has Claude download nothing. `/book:setup` and `/book:upgrade` give
+the person the commands to fetch the pinned Book release in their own terminal, then check the copy's commit and tree
+before anything in it runs; a copy the person already has works as before. The person deletes the copy, which is theirs.
+`PRIVACY.md` lists GitHub beside Bitbucket, and the read-only calls of `/book:lead-tracker` and `/book:release-notes`.
+Installs Book v1.7.34, which changes nothing but its plugin pin. `/book:upgrade` has the 1.7.34 hand step. No skill is
+added or removed.
+
 ## 1.0.33
 
 `/book:setup` installs Book v1.7.33: `book verify` no longer reads the `*None open*` row, which closing the last open

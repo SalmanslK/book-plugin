@@ -59,24 +59,21 @@ carry, by hand, with the person:**
 
 - **The template.** Ask where the newer template's checkout is, and which release (`git tag --list`,
   run in that checkout). It must hold the tag of the installed release, `v<book_version>`, too: the
-  tool rebuilds the installed copy from it. **No checkout:** offer to fetch one, after the person's yes, into a temporary folder outside the
-  repository, and **only the release this plugin pins** (setup step 0), by its commit id, never by a tag or a branch:
+  tool rebuilds the installed copy from it. **No checkout:** this session downloads nothing. Give the person these to run in their own terminal, with `<folder>` an empty
+  folder outside the repository, for **only the release this plugin pins** (setup step 0), by its commit id, never by a tag or a branch,
+  and wait until they name `<folder>/book`:
   ```sh
   git init --quiet "<folder>/book"
   git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate <the commit setup step 0 names>
   git -C "<folder>/book" checkout --quiet --detach FETCH_HEAD
-  git -C "<folder>/book" rev-parse HEAD "HEAD^{tree}"
-  ```
-  The two ids must be the commit and the tree that step names; if either differs, stop and say so. **Then, in the
-  same step and before the report**, fetch the installed release's tag, which the tool reads as data to rebuild
-  the old copy and never runs:
-  ```sh
   git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate tag v<book_version>
   ```
-  Skipped, the first `--apply` leaves `book_version` where it was and has to be run twice. A different target release, or no network: the person names a
-  checkout they have checked themselves. Delete `<folder>` at the end, or on any stop: `rm -rf "<folder>"`, or in
-  PowerShell `Remove-Item -Recurse -Force "<folder>"` (git marks some of its files read-only, which a plain
-  delete skips). Check it is gone.
+  The last line fetches the installed release's tag, which the tool reads as data to rebuild the old copy and never
+  runs; skipped, the first `--apply` leaves `book_version` where it was and has to be run twice. Then check the copy
+  (it reads only the local folder): `git -C "<folder>/book" rev-parse HEAD "HEAD^{tree}"` must print the commit and
+  the tree that step names; if either differs, stop and say so. A different target release, or no network: the
+  person names a checkout they have checked themselves. At the end, say the person can delete `<folder>`
+  (`rm -rf "<folder>"`, or in PowerShell `Remove-Item -Recurse -Force "<folder>"`); it is theirs, so this skill does not.
   `<template>` below is that checkout.
 - **Check the project can be compared:** `devtools/factory/factory.toml` has `[book] name`, `slug`
   and `env_prefix`, and a semver `book_version` (`1.2.8`). A Book installed before init wrote them
@@ -138,6 +135,7 @@ From 1.6, on every upgrade:
   project's copy is `CHANGED` or a `CONFLICT`, delete its `permissions` block; a person keeps their own
   approvals in `.claude/settings.local.json`. A file settled by hand as other than the Book's copy is
   named by `--apply` (`CONFIRM ... settled by hand`): list it under `[book] declined` or `drift_accepted`.
+- **Going to 1.7.34.** Nothing to carry by hand: the template is unchanged. A `CHANGED` `.claude/settings.json` moves `ref` to `v1.0.34` by hand.
 - **Going to 1.7.33.** Nothing to carry by hand: `book verify` now passes the `*None open*` row closing the last defect leaves. A `CHANGED` `.claude/settings.json` moves `ref` to `v1.0.33` by hand.
 - **Going to 1.7.32.** A project with the dotnet pack runs `python devtools/checks/gen-api-contracts.py` and commits the result in the same pull request: a status such as `304` was listed as `0`, and the contracts check fails until it is regenerated. A `CHANGED` `.claude/settings.json` moves `ref` to `v1.0.32` by hand.
 - **Going to 1.7.31.** Add the `/book:lead-tracker` row to the project's `AI-DEVELOPMENT-GUIDE.md`, under `/book:write-for`, from its skeleton. A worktree an earlier failed guides publish left behind (`fe-guides-*` in `git worktree list`) is named to the person, who removes it. A `CHANGED` `.claude/settings.json` moves `ref` to `v1.0.31` by hand.

@@ -30,9 +30,9 @@ to read an FSD that is a PDF, `rclone` and Windows PowerShell (`powershell`) to 
 publish script is Windows-only: `pwsh` on macOS or Linux cannot run it), and `ssh` to deploy.
 
 1. Install the plugin (above) and open your repository in Claude Code.
-2. Run `/book:setup`. It asks a few questions (the product's name, its branches, its tracker), downloads the
-   Book release it is pinned to (v1.7.33, fetched by its commit id `d030f9c64aec…` and its tree checked, once, after your yes, into a temporary folder it removes afterwards),
-   installs the Book into your repository on a `chore/book-setup-<name>` branch, and checks it. An existing
+2. Run `/book:setup`. It asks a few questions (the product's name, its branches, its tracker), gives you the
+   commands to fetch the Book release it is pinned to (v1.7.34, by its commit id `caaaf6490a7a…`; you run them in your own terminal, and
+   Claude downloads nothing), checks the copy's commit and tree, installs the Book into your repository on a `chore/book-setup-<name>` branch, and checks it. An existing
    repository keeps every file it has: setup only adds what is missing.
 3. Fill what `book verify` lists as `TO FILL` (the specification, the owners), then start with `/book:plan`
    or `/book:flow`.
@@ -68,7 +68,7 @@ computer. The plugin has no telemetry and no server of its own: see [PRIVACY.md]
   front-end guides to Drive through your own `rclone`). Nothing pre-approves them: each asks you first,
   and you may allow the ones you trust for yourself.
 
-- **What `/book:setup` installs**, in a repository with no Book and after your yes: it downloads the Book release it names from github.com (fetched by its exact commit id, and stopped if the commit or its tree differs) and runs its `book init`, which writes the Book's documents and checks, switches on its git hooks (`.githooks/`), and adds a Claude Code `PreToolUse` hook to `.claude/settings.json` that runs the Book's guard before each file edit, shell command, read and MCP tool call. All of it is in your repository, readable, and changes only through a pull request.
+- **What `/book:setup` installs**, in a repository with no Book and after your yes: you fetch the Book release it names from github.com in your own terminal (by its exact commit id; setup stops if the commit or its tree differs), and setup runs that copy's `book init`, which writes the Book's documents and checks, switches on its git hooks (`.githooks/`), and adds a Claude Code `PreToolUse` hook to `.claude/settings.json` that runs the Book's guard before each file edit, shell command, read and MCP tool call. All of it is in your repository, readable, and changes only through a pull request.
 
 - **Outside services**, each only on the skill that needs it and with your own credentials. The Git host is
   **Bitbucket or GitHub** (`book pr`: show, comment, open, describe, resolve; `book ai-files`; `book protection`,
@@ -84,9 +84,9 @@ computer. The plugin has no telemetry and no server of its own: see [PRIVACY.md]
 - **"No Book here"** or **"devtools/book.py not found"**: the repository has no Book yet. Run
   `/book:setup`; it installs one. To try the plugin first, open
   [book-demo](https://github.com/SalmanslK/book-demo).
-- **`/book:setup` cannot download the Book**: it needs git, Python 3.11+ and access to github.com. Behind a
-  proxy, fetch `https://github.com/SalmanslK/book-boilerplate` at the commit `/book:setup` names (`git fetch --depth 1 <url> <commit>`), check its tree, and
-  tell it where the copy is.
+- **Fetching the Book fails**: it needs git, Python 3.11+ and access to github.com. Behind a proxy, fetch
+  `https://github.com/SalmanslK/book-boilerplate` at the commit `/book:setup` names (`git fetch --depth 1 <url> <commit>`)
+  any way that works for you, and tell setup where the copy is; it checks the commit and tree.
 - **A skill is missing or has an old name**: run `claude plugin marketplace update book-plugins`, then
   restart Claude Code. A Book pins a version in `.claude/settings.json`; `/book:upgrade` moves it.
 - **`book verify` says NOT READY**: it names each gap and the file to fill; `/book:setup` walks them.

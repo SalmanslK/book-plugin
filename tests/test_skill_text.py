@@ -400,7 +400,7 @@ class AnyRepositoryTests(unittest.TestCase):
     def test_the_readme_names_the_release_setup_installs(self):
         tag = RELEASE.search(skill("setup")).group(1)
         readme = (SKILLS.parents[2] / "README.md").read_text(encoding="utf-8")
-        self.assertIn(f"fetches the Book release it names ({tag})", readme)
+        self.assertIn(f"installs the Book release it names ({tag})", readme)
 
 
 class CommandNameTests(unittest.TestCase):

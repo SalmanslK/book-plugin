@@ -2,7 +2,7 @@
 name: setup
 description: >
   Use to set up the Book in any repository, or to check one is ready — "set up the Book here", "verify
-  the Book". Fetches the pinned release if needed, asks for every answer, runs `book init` and
+  the Book". Checks the person's copy of the pinned release, asks for every answer, runs `book init` and
   `book verify`, and reports READY, READY WITH GAPS or NOT READY. Not for upgrading (book:upgrade).
 ---
 
@@ -30,42 +30,42 @@ Nothing is guessed: an answer the person has not given stays an empty string, wh
 - set the guard to `warn`, edit `settings.local.json`, point `core.hooksPath` anywhere but
   `.githooks`, or skip hooks;
 - commit to a protected branch — work on `chore/book-setup-<slug>`, cut from the base with `--no-track`;
-- download anything but the Book release named in step 0, from anywhere but its repository, or before
-  the person says yes; or leave the downloaded copy behind;
+- download anything: the person fetches the Book release named in step 0 in their own terminal, and this skill
+  only checks the copy — never run the fetch, from this session or a subagent;
 - delete a branch, or a file this run did not create;
 - report a check that could not run as passed — `COULD NOT CHECK` is written as it is.
 
 ## Steps
 
-### 0. A repository with no Book yet: fetch the Book
+### 0. A repository with no Book yet: the person fetches the Book
 
-**The Book release this plugin installs:** `v1.7.33`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `d030f9c64aecba073186f104907d162c1ed99485`, whose tree (the checksum of every file in it) is `dcf16881ddd53509b6d04d7b598ae257b1fbdbd2`. Both are pinned in the download itself: it asks for that one commit by its id, and stops if the commit or the tree it receives is different.
+**The Book release this plugin installs:** `v1.7.34`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `caaaf6490a7a94054948805aed0eb836a9aa5f4a`, whose tree (the checksum of every file in it) is `aec0a42acef7e7c203155b64d4fb9c485f574531`. The copy is checked against both before anything in it runs.
 
 If `devtools/book.py` is there, the repository has a Book: go to step 1. If it is not, the Book's command
-comes from that release, once:
+comes from that release, once. **This session downloads nothing: the person fetches the release in their own
+terminal** (the plugin never has Claude pull files from the internet), and this skill checks the copy:
 
 1. Check what it needs, and stop with what is missing: `git --version`, and `python --version` 3.11 or later. Say the Book runs on any language: its core needs nothing else.
-2. Say what will happen — one download of the Book release above into a temporary folder outside the
-   repository, removed at the end — and wait for the person's yes. A person who has a copy of that
-   release already (behind a proxy, say) names its folder: that folder is `<template>`, nothing is
-   downloaded, and nothing of theirs is deleted.
-3. Make the folder and fetch the release into it:
+2. Ask for the folder of a copy of that release. A person who has none runs these in their own terminal, with
+   `<folder>` an empty folder outside the repository, and names `<folder>/book`:
    ```sh
-   python -c "import tempfile; print(tempfile.mkdtemp(prefix='book-template-'))"
    git init --quiet "<folder>/book"
-   git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate d030f9c64aecba073186f104907d162c1ed99485
+   git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate caaaf6490a7a94054948805aed0eb836a9aa5f4a
    git -C "<folder>/book" checkout --quiet --detach FETCH_HEAD
+   ```
+   The fetch names the commit, not a tag, so nothing else can arrive. Wait until the person names the folder;
+   never run the fetch for them.
+3. Check the copy, which reads only the local folder:
+   ```sh
    git -C "<folder>/book" rev-parse HEAD "HEAD^{tree}"
    ```
-   The fetch names the commit, not a tag, so nothing else can arrive. The two ids `rev-parse` prints must be the
-   commit and the tree named above. If either differs, stop, delete `<folder>`, say so, and install nothing (a
-   copy the person names is checked the same way).
-   From here `<template>` is `<folder>/book`, and the Book's command is
-   `python <template>/devtools/book.py`. Step 1's verify waits until init has installed the Book.
-4. Go on with step 2. After step 4's init — **or on any stop after this step** (a refused commit or tree, a failed
-   init, the person stopping part-way) — delete `<folder>` and say so: `rm -rf "<folder>"`, or in
-   PowerShell `Remove-Item -Recurse -Force "<folder>"` (git marks some of its files read-only, which a plain
-   delete skips). Check it is gone.
+   The two ids must be the commit and the tree named above. If either differs, stop, say so, and install
+   nothing. From here `<template>` is `<folder>/book`, and the Book's command is
+   `python <template>/devtools/book.py`. Step 1's verify waits until init has installed the Book. Say what step 4's
+   init will write (below) and wait for the person's yes before it runs.
+4. Go on with step 2. At the end, or on any stop, say the copy is no longer needed: the person can delete `<folder>`
+   (`rm -rf "<folder>"`, or in PowerShell `Remove-Item -Recurse -Force "<folder>"`, since git marks some of its
+   files read-only). It is theirs, so this skill does not delete it.
 
 ### 1. Verify first, always
 
@@ -158,7 +158,7 @@ On a work branch cut with `--no-track` (a repository with no commit yet has no b
 python devtools/book.py init --params book.toml
 ```
 
-With the release fetched in step 0, or any other template copy, run the template's copy into this
+With the release checked in step 0, or any other template copy, run the template's copy into this
 repository instead: `python <template>/devtools/book.py init --params book.toml --target .`.
 
 It copies the template's files with the names replaced, writes skeletons with `<!-- FILL -->` slots,
