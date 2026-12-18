@@ -22,7 +22,7 @@ wrong**, and nothing in the code, tests or docs will contradict it. Every other 
 reasons from the snapshot, so run this **first** when requirements are in play.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
-*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*No Book here?* A repository without `devtools/book.py` has no Book: say this skill works only in a repository with a Book (`/book:setup` installs one, if the person wants it), and do nothing else.
 *An older Book?* One at 1.7.7 or earlier has no `requirements delta` or `reconcile`: say `/book:upgrade` brings them, and stop.
 *The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`book init` set it from the base-branch answer). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
 

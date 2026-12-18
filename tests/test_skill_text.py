@@ -357,8 +357,8 @@ class GitHostTests(unittest.TestCase):
             self.assertIn("**`book pr` works with Bitbucket and GitHub**", skill(name), name)
 
 
-NO_BOOK = ("*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, "
-           "which installs one, and do nothing else.")
+NO_BOOK = ("*No Book here?* A repository without `devtools/book.py` has no Book: say this skill works only in a "
+           "repository with a Book (`/book:setup` installs one, if the person wants it), and do nothing else.")
 RELEASE = re.compile(r"\*\*The Book release this plugin installs:\*\* `(v\d+\.\d+\.\d+)`, from "
                      r"`https://github\.com/SalmanslK/book-boilerplate`")
 

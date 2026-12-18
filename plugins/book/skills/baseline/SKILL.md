@@ -16,7 +16,7 @@ A project that adopts the Book after it has code has skeleton documents and no h
 something true to stand on. **It fills gaps and stops there:** a document with content is kept, whoever wrote it.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
-*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*No Book here?* A repository without `devtools/book.py` has no Book: say this skill works only in a repository with a Book (`/book:setup` installs one, if the person wants it), and do nothing else.
 *The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it. A baseline is a general refresh, so it goes on a `chore/docs-baseline-<slug>` branch cut from it with `--no-track` (`docs/CLAUDE.md`, *Which branch a doc change goes on*).*
 
 ## Must never

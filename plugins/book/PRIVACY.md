@@ -22,8 +22,13 @@ Anthropic to answer you; that is covered by Anthropic's own terms and privacy po
 
 ## What the plugin writes
 
-Only files inside your repository (for example a defect row, a plan, an audit report), and only where
-the skill says it will. Skills that change files show the change or ask first.
+Files inside your repository (for example a defect row, a plan, an audit report), and only where the skill says
+it will. Skills that change files show the change or ask first.
+
+One file is written outside the repository: `/book:lead-tracker` keeps the project lead's private tracker (open
+tasks, who owes what, people's names as they appear in the project) in a folder the lead names, on the lead's own
+computer. It refuses a path inside a repository, so it is never committed, pushed or sent anywhere, and the lead can
+delete it at any time. Each update keeps the one previous version beside it (`.previous.md`), and nothing older.
 
 ## Outside services, and when they are reached
 
@@ -54,7 +59,8 @@ for your yes in the session. The plugin never prints, stores or logs a credentia
 
 ## Retention
 
-The plugin keeps no data. Files it writes live in your repository, under your control.
+The plugin keeps no data. Files it writes live in your repository, or for the lead tracker in the lead's own folder,
+under your control.
 
 ## Children
 

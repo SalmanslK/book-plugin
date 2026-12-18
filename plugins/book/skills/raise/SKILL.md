@@ -1,10 +1,10 @@
 ---
 name: raise
 description: >
-  Use when a defect is confirmed or the requirements leave something open — "log this as a bug", "ask
-  the BA about X" — to sort a batch (QA findings, call notes), or to close a fixed defect ("close D12").
-  Writes each entry with the next free id (a batch once approved) and archives a fixed row. Drafts FSD
-  comments, never posts them. Not for fixing the defect.
+  In a Book repository, use when a defect is confirmed or the requirements leave something open — "log this as
+  a bug", "ask the BA about X" — to sort a batch (QA findings, call notes), or to close a fixed defect ("close
+  D12"). Writes each entry with the next free id and archives a fixed row. Drafts FSD comments, never posts
+  them. Not for fixing the defect.
 argument-hint: defect | question | <a list to sort> | close <D id>
 allowed-tools: Read, Grep, Glob
 ---
@@ -12,7 +12,7 @@ allowed-tools: Read, Grep, Glob
 # /book:raise defect | question | a list | close — each row written right
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
-*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*No Book here?* A repository without `devtools/book.py` has no Book: say this skill works only in a repository with a Book (`/book:setup` installs one, if the person wants it), and do nothing else.
 *The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`book init` set it from the base-branch answer). "The base" below is that branch.*
 *An older Book?* A Book before 1.7.0 has no `devtools/skills/`, where the scripts this skill runs live: say `/book:upgrade` brings them, and stop.
 

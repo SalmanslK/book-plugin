@@ -1,10 +1,10 @@
 ---
 name: ship
 description: >
-  Use when a reviewed branch is ready for its pull request — "/book:ship", "open the PR", "draft the PR
-  description" — or to answer review comments on it. Confirms a READY verdict for HEAD, runs the local
-  CI, drafts the description `book pr open` requires, and pushes and opens the PR only when asked in
-  this turn. Never on a protected branch; never approves, merges or declines.
+  In a Book repository, use when a reviewed branch is ready for its pull request — "/book:ship", "open the PR"
+  — or to answer review comments on it. Confirms a READY verdict for HEAD, runs the local CI, drafts the
+  description `book pr open` requires, and pushes and opens the PR only when asked in this turn. Never on a
+  protected branch; never approves, merges or declines.
 ---
 
 Takes a reviewed work branch to an opened pull request. The rules are the project's
@@ -13,7 +13,7 @@ tools are in the project's `devtools/README.md`. This skill
 does not restate them — it runs them in order and stops at the first that fails.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
-*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*No Book here?* A repository without `devtools/book.py` has no Book: say this skill works only in a repository with a Book (`/book:setup` installs one, if the person wants it), and do nothing else.
 
 *The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`book init` set it from the base-branch answer). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
 

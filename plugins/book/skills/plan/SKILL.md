@@ -1,10 +1,9 @@
 ---
 name: plan
 description: >
-  Use before a feature gets code — "plan the Invoices module", "start the plan for §7", "write the
-  design for this feature". Starts the plan from docs/plans/_template.md: its FSD sections quoted, its
-  project.md row, its Tasks in build order. A gap becomes a question, never a guess. Not for a feature
-  already planned (edit its plan).
+  In a Book repository, use before a feature gets code — "plan the Invoices module", "start the plan for §7".
+  Starts the plan from docs/plans/_template.md: its FSD sections quoted, its project.md row, its Tasks in
+  build order. A gap becomes a question, never a guess. Not for a feature already planned (edit its plan).
 argument-hint: <feature or FSD section>
 allowed-tools: Read, Grep, Glob
 ---
@@ -16,7 +15,7 @@ allowed-tools: Read, Grep, Glob
 likely — and stops for the person to approve it before any code is written.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
-*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*No Book here?* A repository without `devtools/book.py` has no Book: say this skill works only in a repository with a Book (`/book:setup` installs one, if the person wants it), and do nothing else.
 
 ## Must never
 

@@ -15,7 +15,7 @@ millions of subagent tokens). Read [`references/parallel-agents.md`](references/
 fanning out to subagents. Its helper scripts are the Book's, in `devtools/skills/`, run from the repository root.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
-*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*No Book here?* A repository without `devtools/book.py` has no Book: say this skill works only in a repository with a Book (`/book:setup` installs one, if the person wants it), and do nothing else.
 *The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`book init` set it from the base-branch answer). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
 *An older Book?* One before 1.7.0 has no `devtools/skills/`: say `/book:upgrade` brings it, and stop.
 

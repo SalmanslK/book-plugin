@@ -1,10 +1,10 @@
 ---
 name: self-review
 description: >
-  Use before committing or opening a pull request, or when asked to "review my branch / my changes / this",
-  to review everything that differs from the base branch against the team's review checklist. Read-only: prints a READY or NOT READY verdict
-  and records it, which `book pr open` requires. For an
-  open PR use book:peer-review; for FSD traceability, book:fact-check.
+  In a Book repository, use before committing or opening a pull request, or when asked to "review my branch",
+  to review everything that differs from the base branch against the team's checklist. Read-only: prints a
+  READY or NOT READY verdict and records it, which `book pr open` requires. For an open PR use
+  book:peer-review; for FSD traceability, book:fact-check.
 allowed-tools: Read, Grep, Glob
 ---
 
@@ -35,7 +35,7 @@ its full output", wait for it, and relay its verdict and findings word for word.
 subagent says so and asks the person to run `/book:self-review` in a fresh session.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
-*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*No Book here?* A repository without `devtools/book.py` has no Book: say this skill works only in a repository with a Book (`/book:setup` installs one, if the person wants it), and do nothing else.
 
 *The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`book init` set it from the base-branch answer). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
 

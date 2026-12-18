@@ -1,9 +1,9 @@
 ---
 name: lead-tracker
 description: >
-  Use when the project's lead wants their private tracker created, updated, cleaned or read — "update my
-  tracker", "who owes us what", "what do I do next", "what needs a Playwright check". Kept outside the
-  repository. Not for the plans' task statuses (book:progress).
+  Use when a project lead wants their private tracker created, updated, cleaned or read — "update my tracker",
+  "who owes us what", "what needs a Playwright check". Kept outside the repository. Not for the plans' task
+  statuses (book:progress).
 argument-hint: "[update | left | browser] [path to the tracker]"
 allowed-tools: Read, Grep, Glob
 ---
@@ -21,9 +21,9 @@ what the person says, use the repository's default branch as `<base_ref>`, and m
 
 ## Find the file
 
-1. The path given, else the folder the person's own instructions name for trackers.
-2. Else ask once for the folder, and look there for this project's existing tracker, whatever its name. Suggest the
-   person adds the folder to their own `CLAUDE.md`, so the next run does not ask.
+1. The path given, or a folder for trackers the person has already named in this session. This skill reads no memory,
+   chat history or other file to find one.
+2. Else ask once for the folder, and look there for this project's existing tracker, whatever its name.
 3. One exists: keep its path and name. None: create `<Project>-Tracker.md` there.
 4. More than one for the project (a `.previous.md` copy does not count): say so, use the newest undated one, and leave the others for the person to delete.
 

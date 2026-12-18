@@ -1,10 +1,9 @@
 ---
 name: flow
 description: >
-  Use when someone asks what to run for a situation — "fix this bug end to end", "what do I do for a
-  QA build", "start a feature" — or names a recipe. Lists the 18 ready-made recipes, or walks one
-  step by step: the skills in order, the loops, a stop at each approval, and a prompt to resume in the
-  next session. Holds no rules of its own.
+  Use when someone asks which Book skills to run for a situation — "fix this bug end to end", "what do I do
+  for a QA build" — or names a recipe. Lists the 18 recipes, or walks one step by step: the skills in order,
+  the loops, a stop at each approval, and a prompt to resume in the next session. Holds no rules of its own.
 argument-hint: "[flow name] [from step N]"
 allowed-tools: Read, Glob, Grep
 ---

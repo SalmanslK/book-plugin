@@ -1,9 +1,10 @@
 ---
 name: impact
 description: >
-  Use when asked what a change reaches — "what does this branch touch", "what does this FSD change land
-  on". Lists the modules, requirement ids, tests to run, FE guides, plans and generated docs to update,
-  and the local-CI tier. Changes no code. Not for a review (book:self-review) or an audit (book:fact-check).
+  In a Book repository, use when asked what a change reaches — "what does this branch touch", "what does this
+  FSD change land on". Lists the modules, requirement ids, tests to run, FE guides, plans and generated docs
+  to update, and the local-CI tier. Changes no code. Not for a review (book:self-review) or an audit
+  (book:fact-check).
 allowed-tools: Read, Grep, Glob
 ---
 
@@ -13,7 +14,7 @@ Answers one question: **what does this change reach?** The deterministic part is
 `book impact`; this skill adds what a path map cannot see. It changes no code.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
-*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*No Book here?* A repository without `devtools/book.py` has no Book: say this skill works only in a repository with a Book (`/book:setup` installs one, if the person wants it), and do nothing else.
 
 *The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`book init` set it from the base-branch answer). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
 

@@ -7,7 +7,11 @@ What each release of the book plugin changed, and which Book template release ne
 For the Claude plugin directory's policy, the plugin has Claude download nothing. `/book:setup` and `/book:upgrade` give
 the person the commands to fetch the pinned Book release in their own terminal, then check the copy's commit and tree
 before anything in it runs; a copy the person already has works as before. The person deletes the copy, which is theirs.
-`PRIVACY.md` lists GitHub beside Bitbucket, and the read-only calls of `/book:lead-tracker` and `/book:release-notes`.
+`PRIVACY.md` lists GitHub beside Bitbucket, the read-only calls of `/book:lead-tracker` and `/book:release-notes`, and
+the one file written outside the repository, the lead's private tracker. The skills that answer everyday requests
+(commit, ship, self-review, peer-review, raise, plan, progress, impact) say they are for a repository with a Book, and
+in one without a Book they say so and stop, mentioning `/book:setup` without offering it. `/book:lead-tracker` finds
+its folder from the path given or asks, reading no other file for it.
 Installs Book v1.7.34, which changes nothing but its plugin pin. `/book:upgrade` has the 1.7.34 hand step. No skill is
 added or removed.
 

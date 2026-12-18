@@ -1,15 +1,15 @@
 ---
 name: commit
 description: >
-  Use when the user asks to commit their changes ("/book:commit", "commit this") on a work branch.
-  Reviews the branch first, stops on blockers, then commits in logical groups with short human-style
-  messages and no Claude/Anthropic attribution. Never on a protected branch.
+  In a Book repository, use when the user asks to commit ("/book:commit", "commit this") on a work branch.
+  Reviews the branch first, stops on blockers, then commits in logical groups with short human-style messages,
+  no Claude/Anthropic attribution. Never on a protected branch.
 ---
 
 Follow these steps exactly.
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
-*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*No Book here?* A repository without `devtools/book.py` has no Book: say this skill works only in a repository with a Book (`/book:setup` installs one, if the person wants it), and do nothing else.
 
 *The base branch is the project's `base_ref`: `python devtools/book.py config base_ref` prints it (`book init` set it from the base-branch answer). `<base_ref>` below is what it prints; the base branch is that name without `origin/`.*
 

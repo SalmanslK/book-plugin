@@ -1,10 +1,10 @@
 ---
 name: progress
 description: >
-  Use after a run of merges, before a status meeting, or when asked "what is left" (that alone is answered
-  read-only). Brings each plan's tasks and docs/project.md up to date with what merged, regenerates the
-  roll-up, suggests what the work tracker lacks, and lands it through a pull request. Not for plan-versus-code
-  drift (book:check-docs).
+  In a Book repository, use after a run of merges, before a status meeting, or when asked "what is left"
+  (answered read-only). Brings each plan's tasks and docs/project.md up to date with what merged, regenerates
+  the roll-up, suggests what the work tracker lacks, and lands it through a pull request. Not for
+  plan-versus-code drift (book:check-docs).
 ---
 
 # /book:progress — the task lists, from what the base branch holds
@@ -15,7 +15,7 @@ written — and `docs/project.md`'s three generated tables follow — *Task prog
 and *Delivery pace* (and the *Ledgers* block) (`devtools/checks/gen-task-rollup.py`).
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*
-*No Book here?* A repository without `devtools/book.py` has no Book yet: say so, offer `/book:setup`, which installs one, and do nothing else.
+*No Book here?* A repository without `devtools/book.py` has no Book: say this skill works only in a repository with a Book (`/book:setup` installs one, if the person wants it), and do nothing else.
 
 **Only the base branch counts.** `Built` means merged into it, nothing else: not a green branch, not a
 deployed host, not a closed Jira issue. The evidence is read from `<base_ref>`; the working tree
