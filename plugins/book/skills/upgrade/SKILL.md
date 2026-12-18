@@ -135,6 +135,7 @@ From 1.6, on every upgrade:
   project's copy is `CHANGED` or a `CONFLICT`, delete its `permissions` block; a person keeps their own
   approvals in `.claude/settings.local.json`. A file settled by hand as other than the Book's copy is
   named by `--apply` (`CONFIRM ... settled by hand`): list it under `[book] declined` or `drift_accepted`.
+- **Going to 1.7.35.** Nothing to carry by hand: the template is unchanged. A `CHANGED` `.claude/settings.json` moves `ref` to `v1.0.35` by hand.
 - **Going to 1.7.34.** Nothing to carry by hand: the template is unchanged. A `CHANGED` `.claude/settings.json` moves `ref` to `v1.0.34` by hand.
 - **Going to 1.7.33.** Nothing to carry by hand: `book verify` now passes the `*None open*` row closing the last defect leaves. A `CHANGED` `.claude/settings.json` moves `ref` to `v1.0.33` by hand.
 - **Going to 1.7.32.** A project with the dotnet pack runs `python devtools/checks/gen-api-contracts.py` and commits the result in the same pull request: a status such as `304` was listed as `0`, and the contracts check fails until it is regenerated. A `CHANGED` `.claude/settings.json` moves `ref` to `v1.0.32` by hand.

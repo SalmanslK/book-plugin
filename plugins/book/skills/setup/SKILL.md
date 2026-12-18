@@ -39,7 +39,7 @@ Nothing is guessed: an answer the person has not given stays an empty string, wh
 
 ### 0. A repository with no Book yet: the person fetches the Book
 
-**The Book release this plugin installs:** `v1.7.34`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `caaaf6490a7a94054948805aed0eb836a9aa5f4a`, whose tree (the checksum of every file in it) is `aec0a42acef7e7c203155b64d4fb9c485f574531`. The copy is checked against both before anything in it runs.
+**The Book release this plugin installs:** `v1.7.35`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `881782310db6da286b36f7dcc5aa0575c24ad8e2`, whose tree (the checksum of every file in it) is `c53c4739a12f3f075bbc815b4283911559d96ca4`. The copy is checked against both before anything in it runs.
 
 If `devtools/book.py` is there, the repository has a Book: go to step 1. If it is not, the Book's command
 comes from that release, once. **This session downloads nothing: the person fetches the release in their own
@@ -50,7 +50,7 @@ terminal** (the plugin never has Claude pull files from the internet), and this 
    `<folder>` an empty folder outside the repository, and names `<folder>/book`:
    ```sh
    git init --quiet "<folder>/book"
-   git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate caaaf6490a7a94054948805aed0eb836a9aa5f4a
+   git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate 881782310db6da286b36f7dcc5aa0575c24ad8e2
    git -C "<folder>/book" checkout --quiet --detach FETCH_HEAD
    ```
    The fetch names the commit, not a tag, so nothing else can arrive. Wait until the person names the folder;

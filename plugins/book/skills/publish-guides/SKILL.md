@@ -77,7 +77,7 @@ not the publish worked. `<root>` is where the person's own instructions put work
 Linux cannot run it. Elsewhere, say so and stop; publish from a Windows machine.
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File devtools\skills\Publish-FeGuidesToDrive.ps1 -DryRun
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File devtools\skills\Publish-FeGuidesToDrive.ps1 -DryRun
 ```
 
 Nothing is renamed, created or uploaded; on Drive it only reads (an `lsjson` of the folder, the first 1,500 bytes of
@@ -108,7 +108,7 @@ Dry-run first (or reuse Step 3's table when nothing changed since), show its tab
 current), and run it for real only on the person's yes in this turn.
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File devtools\skills\Publish-FeGuidesToDrive.ps1 -Verify [-Worktree -WorktreeRoot <root>] [-RenameMap <path>]
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File devtools\skills\Publish-FeGuidesToDrive.ps1 -Verify [-Worktree -WorktreeRoot <root>] [-RenameMap <path>]
 ```
 
 In order: the renames, a first upload of guides with no Doc (so they have ids), then every guide not already

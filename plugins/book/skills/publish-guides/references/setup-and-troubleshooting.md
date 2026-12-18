@@ -44,6 +44,7 @@ rclone lsjson gdrive: --drive-root-folder-id $folder --drive-export-formats md
 
 | Symptom | Meaning | Do |
 |---|---|---|
+| `cannot be loaded` / `is not digitally signed` | Windows marks the script as downloaded (a ZIP of the repository, say); a git checkout is not marked | Run it from a git checkout. Never loosen the execution policy for it |
 | `rclone not found` | Not installed, or the shell predates the install | Install it from https://rclone.org/downloads/ and open a new shell; the script also finds a winget package path without a restart |
 | `didn't find section in config file` / `Failed to create file system for "gdrive:"` | rclone is installed but this developer has no `gdrive` remote yet | The `rclone config create` line in the setup section — the browser step, once |
 | `Failed to configure token` / `invalid_grant` on any call | The OAuth grant was revoked or expired | Re-run `rclone config create gdrive drive scope drive > $null`; it replaces the token in place |

@@ -2,6 +2,14 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.35
+
+`PRIVACY.md` is checked against every skill and completed: `/book:ship` reads Jira and posts replies to review comments;
+`/book:check-sources` can use the Google credential in the private settings, and saves the requirement documents and
+their comments in the repository; `/book:deploy` uses the smoke tests' accounts, and has the server pull and build the
+branch rather than sending it a build. `/book:publish-guides` runs its script under PowerShell's `RemoteSigned` policy,
+not `Bypass`. Installs Book v1.7.35, which changes nothing but its plugin pin. No skill is added or removed.
+
 ## 1.0.34
 
 For the Claude plugin directory's policy, the plugin has Claude download nothing. `/book:setup` and `/book:upgrade` give

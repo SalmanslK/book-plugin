@@ -31,7 +31,7 @@ publish script is Windows-only: `pwsh` on macOS or Linux cannot run it), and `ss
 
 1. Install the plugin (above) and open your repository in Claude Code.
 2. Run `/book:setup`. It asks a few questions (the product's name, its branches, its tracker), gives you the
-   commands to fetch the Book release it is pinned to (v1.7.34, by its commit id `caaaf6490a7a…`; you run them in your own terminal, and
+   commands to fetch the Book release it is pinned to (v1.7.35, by its commit id `881782310db6…`; you run them in your own terminal, and
    Claude downloads nothing), checks the copy's commit and tree, installs the Book into your repository on a `chore/book-setup-<name>` branch, and checks it. An existing
    repository keeps every file it has: setup only adds what is missing.
 3. Fill what `book verify` lists as `TO FILL` (the specification, the owners), then start with `/book:plan`
