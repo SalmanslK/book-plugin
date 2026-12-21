@@ -2,6 +2,14 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.38
+
+`/book:progress` rechecks every open task against every merge there has been, not only the merges since its last run: one
+an earlier run missed left its task open for good. It opens a merge's diff before marking a row, asks the person about
+work done outside the repository, and says when its fetch failed. `/book:lead-tracker` calls a change to the repository
+in progress only where an unmerged branch or an open pull request carries it. Installs Book v1.7.38, which changes
+nothing but its plugin pin. No skill is added or removed.
+
 ## 1.0.37
 
 `/book:lead-tracker` splits each owner's list into *Development* (the line ends in a change to the repository or in a
