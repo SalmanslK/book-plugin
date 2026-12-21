@@ -222,6 +222,17 @@ class LeadTrackerTests(unittest.TestCase):
         self.assertIn("**List, never run:**", self.text)
         self.assertEqual(len(re.findall(r"\*\*(?:Left|Browser)\*\* \| nothing \|", self.text)), 2)
 
+    def test_each_owners_list_is_split_by_one_test(self):
+        self.assertIn("does the line end in a change to the repository (a commit, a pull request, a merge) or in a "
+                      "deployment, a server's settings included?", self.text)
+        shape = skill("lead-tracker").split("## The shape", 1)[1].split("```")[1]
+        lead = shape.split("## 1. <Lead>", 1)[1].split("\n## 2.", 1)[0]
+        self.assertLess(lead.index("### Development"), lead.index("### Non-development"))
+        self.assertIn("Work that needs both is two lines", self.text)
+        # Both live trackers said "waits on 1", which means nothing once each part counts from 1.
+        self.assertIn("Name a line by its action or id, never its number", self.text)
+        self.assertIn("no line is lost or reworded for it", self.text)
+
     def test_it_works_without_a_book_and_offers_setup(self):
         self.assertIn("work from git, the pull requests and what the person says", self.text)
         self.assertIn("`/book:setup`", self.text)

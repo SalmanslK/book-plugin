@@ -2,6 +2,13 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.37
+
+`/book:lead-tracker` splits each owner's list into *Development* (the line ends in a change to the repository or in a
+deployment, a server's settings included) and *Non-development* (everything else). Work that needs both is two lines, and
+a line is named by its action or id, never its number. A tracker from before is sorted at its next update. Installs Book
+v1.7.37, which changes nothing but its plugin pin. No skill is added or removed.
+
 ## 1.0.36
 
 The skills carry no command that downloads: how a person fetches the pinned Book release is in the plugin's README, and

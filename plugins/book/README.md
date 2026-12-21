@@ -40,11 +40,11 @@ publish script is Windows-only: `pwsh` on macOS or Linux cannot run it), and `ss
 ## Get the Book release
 
 The plugin has Claude download nothing: you fetch the Book yourself, once, in your own terminal. This plugin installs
-Book v1.7.36, commit `b3f52ebb6212…`. With `<folder>` an empty folder outside your repository:
+Book v1.7.37, commit `f73c8eeedf1e…`. With `<folder>` an empty folder outside your repository:
 
 ```sh
 git init --quiet "<folder>/book"
-git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate b3f52ebb62124b10aebe92f674eb06dc95fe520a
+git -C "<folder>/book" fetch --quiet --depth 1 https://github.com/SalmanslK/book-boilerplate f73c8eeedf1eabd428c6d1688607543db20608fa
 git -C "<folder>/book" checkout --quiet --detach FETCH_HEAD
 ```
 

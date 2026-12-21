@@ -129,6 +129,7 @@ From 1.6, on every upgrade:
   project's copy is `CHANGED` or a `CONFLICT`, delete its `permissions` block; a person keeps their own
   approvals in `.claude/settings.local.json`. A file settled by hand as other than the Book's copy is
   named by `--apply` (`CONFIRM ... settled by hand`): list it under `[book] declined` or `drift_accepted`.
+- **Going to 1.7.37.** Nothing to carry by hand: the template is unchanged. A `CHANGED` `.claude/settings.json` moves `ref` to `v1.0.37` by hand.
 - **Going to 1.7.36.** The Book no longer blanks Claude Code's `attribution`: each person's own setting decides whether a commit names the AI tool. A project that wants none adds `[commits]` with `attribution = "refuse"` to `factory.toml`: ask the person which. A `CHANGED` `.claude/settings.json` loses its `attribution` block (or keeps it on purpose) and moves `ref` to `v1.0.36` by hand.
 - **Going to 1.7.35.** Nothing to carry by hand: the template is unchanged. A `CHANGED` `.claude/settings.json` moves `ref` to `v1.0.35` by hand.
 - **Going to 1.7.34.** Nothing to carry by hand: the template is unchanged. A `CHANGED` `.claude/settings.json` moves `ref` to `v1.0.34` by hand.

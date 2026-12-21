@@ -59,7 +59,7 @@ skill runs asks you first, and you may allow it for yourself.
 | `/book:check-consistency` | Finds docs that disagree or repeat each other | `/docs-consistency` |
 | `/book:trim` | Trims and restructures the docs without losing anything | `/docs-trim` |
 | `/book:progress` | Brings the task lists, and fixed defects' PRs, up to date with what merged; suggests (read-only) what the work tracker lacks | `/project-progress` |
-| `/book:lead-tracker` | Keeps the project lead's private tracker, outside the repository: everything still open, by owner, in order, checked against the Book, git and the pull requests | — (the personal `pending-work-items` skill before) |
+| `/book:lead-tracker` | Keeps the project lead's private tracker, outside the repository: everything still open, by owner, development and non-development apart, in order, checked against the Book, git and the pull requests | — (the personal `pending-work-items` skill before) |
 | `/book:write-for` | A short message for a named non-engineer | — |
 | `/book:release-notes` | Drafts a build's release notes for one environment (`qa`, `uat` or `prod`) from what merged since that environment's last build; the front-end section needs the fe-guides pack | `/release-notes` (an fe-guides pack skill before 1.0.26) |
 
@@ -80,7 +80,7 @@ stay in `factory.toml`: `[fe_guides]` (the Drive folder, the internal error code
 
 Each Book release pins the plugin release it works with, and its template names the oldest it accepts (`plugin_min`, 1.0.9 from Book 1.7.11). What each plugin release changed, and which Book needs which: [CHANGELOG.md](CHANGELOG.md).
 
-Today `/book:setup` installs the Book release it names (v1.7.36) into a repository that has none: the person fetches it by its commit id `b3f52ebb6212…` in their own terminal (the plugin has Claude download nothing), and setup checks its commit and tree before anything in it runs.
+Today `/book:setup` installs the Book release it names (v1.7.37) into a repository that has none: the person fetches it by its commit id `f73c8eeedf1e…` in their own terminal (the plugin has Claude download nothing), and setup checks its commit and tree before anything in it runs.
 
 ## Use it
 

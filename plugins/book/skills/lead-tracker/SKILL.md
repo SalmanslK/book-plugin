@@ -68,13 +68,23 @@ those is still owed, replace the task with that line.
 **3. Add what is missing:** each open task, defect, question, pull request and ask that is not there.
 A large plan not yet started is one line (the plan and its open task numbers), not one line a task.
 
-**4. Order each owner's list:** first what unblocks other people or the next release, then what can start now by
-severity and date, then what waits. A line never sits above one it depends on. Follow a plan's own task order.
+**4. Split each owner's list in two, then order each part.** One test decides: does the line end in a change to the
+repository (a commit, a pull request, a merge) or in a deployment, a server's settings included?
+
+| | Goes in |
+|---|---|
+| Yes: code, tests, migrations, a defect's fix, a plan, guide or other document in the repository, opening, reviewing or merging a pull request, a deploy, a setting on a server | **Development** |
+| No: a question to answer or chase, a decision or approval, a client or BA ask, a meeting, a message, an account or access to arrange | **Non-development** |
+
+Work that needs both is two lines: the decision under Non-development, and the change under Development, waiting on it.
+Order each part: first what unblocks other people or the next release, then what can start now by severity and date,
+then what waits. A line never sits above one it depends on in its own part; across the two, its wait names the other
+line. Name a line by its action or id, never its number: each part counts from 1. Follow a plan's own task order.
 
 **5. Keep the old version, then write.** Another session or the person may have saved the file since step 1: read it again
 just before writing, and where it changed, carry those edits into the new version. The file has no git history: first copy
 it to `<its name>.previous.md` beside it, replacing the last such copy. Write it in the shape below, then read the file once more, line by line: every line is open, appears once, has
-an owner, and a wait names who or what it waits on. Compare with the tracker as it was: every line that is gone has a
+an owner, sits in the right part, and a wait names who or what it waits on. Compare with the tracker as it was: every line that is gone has a
 verdict. Put back any that has none.
 
 **6. Report:** removed (each with its evidence), added, changed, every **(confirm)** line as a question to the person,
@@ -91,10 +101,15 @@ then the first three things to do. When the plans' Tasks lag behind what merged,
 - **DEV / QA / UAT / production:** <what each runs, and what it lacks>
 
 ## 1. <Lead>, in order
+### Development
 1. **<Action>** (<id>). *Waits on <who or what>.*
    - <a step, caution or condition that would be lost otherwise>
 
+### Non-development
+1. **<Action>** (<id>).
+
 ## 2. <Teammate>, in order
+### Development
 1. **<Action>** (<id>).
 
 ## 3. Waiting on others
@@ -111,15 +126,16 @@ then the first three things to do. When the plans' Tasks lag behind what merged,
 - **A line is one action, its id and its wait.** A sub-line holds only a step, caution, condition or date that someone
   needs to do the work. Background, history and reasons stay in the document the id leads to.
 - **An ask is written once, under the person who must act,** naming who chases it.
-- **A section with nothing in it is left out.**
+- **A section or part with nothing in it is left out.** *Waiting on others*, *Browser checks* and *Parked* are not split.
+- **A tracker from before the split** is sorted into the two parts at its next update: no line is lost or reworded for it.
 - **How-to notes** (a server command, a runbook) move to the project's runbook or a file beside the tracker. Propose the
   move; keep the note until the person agrees.
 - **Never in it:** passwords, tokens, connection strings, customer data.
 
 ## Left
 
-Read the tracker and check its lines against the sources above; change nothing. Print the open lines by owner, in
-order, leaving out any found done and saying which. Name what could not be checked. Offer **Update** when lines were stale.
+Read the tracker and check its lines against the sources above; change nothing. Print the open lines by owner, Development
+then Non-development, in order, leaving out any found done and saying which. Name what could not be checked. Offer **Update** when lines were stale.
 
 ## Browser
 
