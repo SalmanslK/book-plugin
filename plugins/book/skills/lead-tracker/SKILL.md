@@ -63,7 +63,8 @@ old as the last fetch.
 | Unconfirmed | no source settles it, such as a chat reply or a call | keep, ending **(confirm)** |
 
 `Built` in a plan means merged. It does not mean deployed, adopted by the front end or tested by QA: where one of
-those is still owed, replace the task with that line.
+those is still owed, replace the task with that line. Call a change to the repository in progress only where an unmerged
+branch or an open pull request carries it; where the person says it has started and neither exists, add **(confirm)**.
 
 **3. Add what is missing:** each open task, defect, question, pull request and ask that is not there.
 A large plan not yet started is one line (the plan and its open task numbers), not one line a task.

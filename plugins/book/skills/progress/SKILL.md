@@ -29,7 +29,8 @@ branch cut from `<base_ref>`, and its pull request into it opens only when the p
 
 **A question is answered, not acted on.** "What is left?", "where are we?", "what's open?" — read
 `docs/project.md`'s *Open tasks* and *Task progress* on `<base_ref>` (`git show <base_ref>:docs/project.md`),
-answer from them, say when they were last brought up to date, and **stop**: no branch, no edit, no commit.
+answer from them, say when they were last brought up to date, and **stop**: no branch, no edit, no commit. Run
+`git fetch origin` first; if the fetch fails, say the answer is as old as the last fetch.
 Offer the update below; run it only when the person asks to update the task lists.
 
 ---
@@ -40,7 +41,8 @@ Offer the update below; run it only when the person asks to update the task list
 
 1. `git status --short` — **if the checkout has any uncommitted change, stop and say so.** Whose it is
    cannot be told from here, and a new branch would carry it along. Never stash or carry it.
-2. `git fetch origin`, then
+2. `git fetch origin`. **If the fetch fails, say so and ask before going on**: the evidence is then only as new as
+   `git log -1 --format=%ci <base_ref>`, and later merges are missing from it. Then
    `git checkout --no-track -b chore/docs-project-progress-<YYYY-MM-DD> <base_ref>` — a general
    refresh, so `chore/docs-<slug>` (docs/CLAUDE.md, *Which branch a doc change goes on*).
    **`--no-track`**, so a push cannot land on the base branch. Check with `git branch -vv`.
@@ -74,6 +76,25 @@ text. Then:
 | A defect fix (a D id) | **No task row** — a defect lives in `defects.md`, not a task list — unless the plan lists the fix as a task. In `docs/defects.md` and its archive: a *Fixed* line or row whose *Fixed in* names this PR's branch gets the PR, `#n`, in its place. A D id it carries whose row is still open: report it for **`/book:raise close <id>`**, which re-verifies the fix — never close a defect here |
 | Docs, tooling, a sync | **Nothing** |
 | A task row cites it but is not `Built` | Correct the row, or say why it stays |
+
+**Then recheck every task still open**, not only those the new merges reach: a merge an earlier run missed is in no
+later run's span. List every merge there has been, one line each, squash merges included:
+
+```
+git log --first-parent --format="%h %as %s" <base_ref>
+```
+
+For each row not `Built`, `Dropped` or `Moved` (*Open tasks* in `docs/project.md` on `<base_ref>` lists them), look for a merge
+that delivered it: by its ids and ticket key, its branch name against the task's words, and, where the task names a file
+or folder, `git log --first-parent --format="%h %as %s" <base_ref> -- <path>`. **Open its diff before marking the row**: a
+matching name is a lead, not evidence.
+
+| What the recheck shows | What to do |
+|---|---|
+| A merge delivered it, all or part | The table above, with that merge's PR and date |
+| No merge, and the work is outside this repository (a server, an account, another repository) | The row stays; ask the person in the report |
+| `In progress`, with no merge and no work branch | The row stays; ask the person whether it stopped |
+| No merge | Nothing |
 
 **A task is `In progress` only with a work branch** in the report's second table carrying it.
 A plan that exists only on a branch is not on the base branch: its `project.md` row says *on
@@ -119,7 +140,8 @@ only**. Claude never creates, edits, moves or comments on a ticket: the person d
 ### 6. Report, then land it — with agreement
 
 Print one table: plan, task, old → new status, and the evidence (PR, branch or id), then the
-feature statuses the script changed. List what
+feature statuses the script changed. Say how many open tasks were rechecked, and which an older merge had
+delivered. List what
 was **not** changed and why — a merge with no task, a branch too quiet to call progress, a
 `Blocked` row left blocked — the defects to close, and the tracker suggestions, apart, as the person's
 to do. Then ask before committing. With agreement: **`/book:commit`** (its review runs fresh, in a

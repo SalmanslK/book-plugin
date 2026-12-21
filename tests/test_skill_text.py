@@ -180,6 +180,20 @@ class DefectLifecycleTests(unittest.TestCase):
         self.assertIn("never close a defect here", text)
         self.assertIn("**`/book:raise close <id>`**", text)
 
+    def test_progress_rechecks_every_open_task_not_only_the_new_merges(self):
+        # A merge one run missed is in no later run's span: its task stayed open for good. The list is git's own:
+        # `task-evidence.py --all` took over 90 seconds on both real projects, git log under two.
+        text = " ".join(skill("progress").split())
+        for promise in ("**Then recheck every task still open**", 'git log --first-parent --format="%h %as %s" <base_ref>',
+                        "Open its diff before marking the row", "how many open tasks were rechecked",
+                        "the work is outside this repository"):
+            self.assertIn(promise, text, promise)
+
+    def test_progress_says_when_its_fetch_failed(self):
+        text = " ".join(skill("progress").split())
+        self.assertIn("**If the fetch fails, say so and ask before going on**", text)
+        self.assertIn("if the fetch fails, say the answer is as old as the last fetch", text)
+
     def test_a_batch_is_sorted_and_approved_before_anything_is_written(self):
         section = skill("raise").split("## A batch", 1)[1].split("\n## ", 1)[0]
         for promise in ("**The FSD stays the only source of a requirement**", "**Show the table and stop.**",
@@ -216,6 +230,9 @@ class LeadTrackerTests(unittest.TestCase):
         self.assertIn("first copy it to `<its name>.previous.md`", self.text)
         # The first real run found the file saved by another session between its read and its write.
         self.assertIn("read it again just before writing, and where it changed, carry those edits", self.text)
+
+    def test_work_is_in_progress_only_with_a_branch_or_pull_request(self):
+        self.assertIn("in progress only where an unmerged branch or an open pull request carries it", self.text)
 
     def test_it_acts_on_nothing_and_reading_runs_write_nothing(self):
         self.assertIn("no message, ticket, deploy, merge, pull request or branch deletion", self.text)
