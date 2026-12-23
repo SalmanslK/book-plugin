@@ -34,7 +34,8 @@ DESCRIPTION_LIMIT = 1024
 # from the project's own listing: the session's total is the same, so the budget grew by their 1,400 characters.
 LISTING_BUDGET = 9_000
 KEYS = {"name", "description", "when_to_use", "allowed-tools", "argument-hint", "disable-model-invocation",
-        "user-invocable", "model", "license", "version", "metadata"}
+        "user-invocable", "model", "license", "version", "metadata", "effort", "context", "agent", "hooks",
+        "paths", "shell"}
 AGENT_KEYS = {"name", "description", "tools", "model", "color"}
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 TOP_KEY = re.compile(r"^([A-Za-z0-9_-]+):(.*)$")
