@@ -1,9 +1,8 @@
 ---
 name: trim
 description: >
-  Use when docs feel bloated, repetitive or hard to navigate, or check-book.py warns a document is
-  over size: trims, dedupes and restructures, losing nothing load-bearing. Reports before changing; applies only what the person approves. Not for deciding which
-  of two disagreeing sources is right (book:check-consistency, book:check-docs).
+  Use when docs feel bloated, repetitive or hard to navigate, or check-book.py warns a document is over size.
+  Not for deciding which of two disagreeing sources is right (book:check-consistency, book:check-docs).
 ---
 
 *The Book's command is `book`: `python devtools/book.py <command>` from the project's root.*

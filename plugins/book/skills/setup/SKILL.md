@@ -1,9 +1,8 @@
 ---
 name: setup
 description: >
-  Use to set up the Book in any repository, or to check one is ready — "set up the Book here", "verify
-  the Book". Checks the person's copy of the pinned release, asks for every answer, runs `book init` and
-  `book verify`, and reports READY, READY WITH GAPS or NOT READY. Not for upgrading (book:upgrade).
+  Use to set up the Book in any repository, or to check one is ready — "set up the Book here", "verify the
+  Book". Not for upgrading (book:upgrade).
 ---
 
 # /book:setup — a Book that is set up, or a list of what is not

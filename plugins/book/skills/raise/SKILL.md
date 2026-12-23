@@ -2,9 +2,8 @@
 name: raise
 description: >
   In a Book repository, use when a defect is confirmed or the requirements leave something open — "log this as
-  a bug", "ask the BA about X" — to sort a batch (QA findings, call notes), or to close a fixed defect ("close
-  D12"). Writes each entry with the next free id and archives a fixed row. Drafts FSD comments, never posts
-  them. Not for fixing the defect.
+  a bug", "ask the BA about X", a batch of QA findings or call notes — or to close a fixed defect ("close
+  D12"). Not for fixing the defect.
 argument-hint: defect | question | <a list to sort> | close <D id>
 allowed-tools: Read, Grep, Glob
 ---

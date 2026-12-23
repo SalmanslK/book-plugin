@@ -1,8 +1,8 @@
 ---
 name: check-permissions
 description: >
-  Use to check who may do what: FSD role rules changed, a module added, before a QA build. Sets the
-  FSD's role rules against authorization §2 and the code; reports gaps. Writes nothing.
+  Use to check who may do what — the FSD's role rules changed, a module was added, or before a QA build. Not
+  for FSD traceability in general (book:fact-check).
 argument-hint: "[module | branch | all]"
 allowed-tools: Read, Grep, Glob
 ---

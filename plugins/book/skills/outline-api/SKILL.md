@@ -1,10 +1,8 @@
 ---
 name: outline-api
 description: >
-  Use when a module or screen is about to be built — "draft the API for Account Settings". Draws the API
-  from the wireframes and the FSD (every endpoint, its request, response, errors and permission) into
-  the plan's §6, and raises a question for what the FSD does not settle. Not for an API already built
-  (api-contracts.md) or code against the FSD (book:fact-check).
+  Use when a module or screen is about to be built and needs its API drafted — "draft the API for Account
+  Settings". Not for an API already built (api-contracts.md) or code against the FSD (book:fact-check).
 ---
 
 # /book:outline-api — the API a screen needs, before anyone builds it

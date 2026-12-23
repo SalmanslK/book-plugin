@@ -1,10 +1,8 @@
 ---
 name: progress
 description: >
-  In a Book repository, use after a run of merges, before a status meeting, or when asked "what is left"
-  (answered read-only). Brings each plan's tasks and docs/project.md up to date with what merged, regenerates
-  the roll-up, suggests what the work tracker lacks, and lands it through a pull request. Not for
-  plan-versus-code drift (book:check-docs).
+  In a Book repository, use after a run of merges, before a status meeting, or when asked "what is left". Not
+  for plan-versus-code drift (book:check-docs) or a lead's own tracker (book:lead-tracker).
 ---
 
 # /book:progress — the task lists, from what the base branch holds

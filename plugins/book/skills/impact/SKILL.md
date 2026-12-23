@@ -2,9 +2,7 @@
 name: impact
 description: >
   In a Book repository, use when asked what a change reaches — "what does this branch touch", "what does this
-  FSD change land on". Lists the modules, requirement ids, tests to run, FE guides, plans and generated docs
-  to update, and the local-CI tier. Changes no code. Not for a review (book:self-review) or an audit
-  (book:fact-check).
+  FSD change land on". Not for a review (book:self-review) or an audit (book:fact-check).
 allowed-tools: Read, Grep, Glob
 ---
 

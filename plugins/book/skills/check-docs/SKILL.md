@@ -1,10 +1,9 @@
 ---
 name: check-docs
 description: >
-  Use when the docs and the code may disagree and it is not known which is wrong — before a release,
-  after a run of merges, or when a branch that changed docs/ is about to open its PR. Audits both ways,
-  reports with evidence and stops for approval. Not for refreshing docs from code already trusted
-  (book:update-docs), nor docs against each other (book:check-consistency).
+  Use when the docs and the code may disagree and it is not known which is wrong — before a release, after a
+  run of merges, or before a branch that changed docs/ opens its PR. Not for docs from trusted code
+  (book:update-docs) or docs against docs (book:check-consistency).
 allowed-tools: Read, Grep, Glob
 ---
 

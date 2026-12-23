@@ -2,9 +2,7 @@
 name: release-notes
 description: >
   Use when a build needs its notes — "write the release notes for QA build 12", "what goes to UAT in this
-  build". Drafts docs/release-notes/<env>-build-<n>.md (qa, uat or prod) from what merged since that
-  environment's last build: features, fixed defects, known gaps, FE changes where the fe-guides pack is
-  installed, and what to test; writes it on approval. Not for one person's summary (/book:write-for).
+  build". Not for one person's summary (book:write-for).
 argument-hint: "<build number> [qa | uat | prod]"
 allowed-tools: Read, Grep, Glob
 ---

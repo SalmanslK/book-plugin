@@ -2,9 +2,7 @@
 name: peer-review
 description: >
   In a Book repository, use when an open pull request (Bitbucket or GitHub) needs reviewing —
-  "/book:peer-review", "review PR #NN" — with the findings posted to it as inline comments after confirmation.
-  Checks conformance to the FSD and our docs, then correctness. Never approves, merges, declines or edits a
-  PR, and never prints the API token. Before a PR exists, use book:self-review.
+  "/book:peer-review", "review PR #NN". Before a PR exists, use book:self-review.
 ---
 
 *`${CLAUDE_SKILL_DIR}` below is this skill's folder, the one that holds this `SKILL.md` (the base directory shown when the skill loads). If it reaches you unexpanded, write that folder's absolute path in its place; never run a command with the literal text.*

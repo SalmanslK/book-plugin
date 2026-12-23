@@ -1,10 +1,9 @@
 ---
 name: baseline
 description: >
-  Use after /book:setup on a project that already has code or an FSD — "baseline the docs", "write the docs this
-  project would have had". Finds the owner documents that are missing or still skeletons and drafts them from the
-  FSD, else from the code; never overwrites a document that has content. Shows each for approval. Not for code
-  against docs (book:check-docs).
+  Use after /book:setup on a project that already has code or an FSD but empty or skeleton owner docs —
+  "baseline the docs", "write the docs this project would have had". Never overwrites a document that has
+  content. Not for code against docs (book:check-docs).
 argument-hint: "[module or folder to limit it to]"
 allowed-tools: Read, Grep, Glob
 ---
