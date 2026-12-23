@@ -47,7 +47,8 @@ Findings:
 | 12, 13 CLI table | Fixed as Book D220 (book-boilerplate PR #1) |
 | 15 trailer wording | Fixed as Book D221 (PR #1) |
 | 16 N22 message | Fixed as Book D222 (PR #1) |
-| 3, 4, 5 skill size, shared preamble, red flags | Open: a restructure, awaiting a decision |
-| 6 evals | Open: re-run the paid triggering set before the next release |
-| 14 v1.8 numbering | Open: awaiting a decision |
-| 17 trimming | Open: awaiting a decision |
+| 4 shared preamble | Withdrawn: `tests/test_skill_text.py` already holds the "No Book here?" and `base_ref` lines identical in every skill, and the "An older Book?" gates differ by design; a shared file would add a read before each skill's gate for no drift it prevents |
+| 3, 5 skill size, red flags | Open: not taken up |
+| 6 evals | Run on PR #3's branch, all 42 triggering cases: 33 at 100%. Each miss was checked against `main`'s old descriptions: a27, a28, a29, a34, a38 and t06 fail there too (the model answers an empty sandbox without a skill); a26 is better (67% vs 33%); t17 (self-review) fell to 3 of 6 against the old 6 of 9, so its description got back "everything that differs from the base branch" and now passes 4 of 6; t19 passes 5 of 6. t27 and t28 pass 100%. Behaviour cases not run |
+| 14 v1.8 numbering | Fixed: `docs/project.md` says a phase is a line of work, not a release; Phase 5 marked Built (book-boilerplate, PR #2) |
+| 17 trimming | Withdrawn: the Book's rules keep a one-line Fixed entry per id in `docs/defects.md`, and the pre-1.7 upgrade notes are still the steps a 1.5 or 1.6 project follows, so neither belongs in the archive |
