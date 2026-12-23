@@ -2,6 +2,15 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.39
+
+Each skill's description says only when to use it and what it is not for: the step summaries are gone, since a model can
+follow a summary in place of the skill. The descriptions total 5,495 characters, from 8,920 of the 9,000 budget, and a
+session's skill listing no longer cuts nine of them short. `/book:self-review`'s keeps "everything that differs from the
+base branch", which its triggering case needs. The pin reader names a missing pin line, the skills check accepts the
+newer frontmatter keys, and CI pins its actions by commit. Installs Book v1.7.39: `book verify` N22 says why a Book has
+no files lock, and the tooling README matches the CLI (Book D220, D221, D222). No skill is added or removed.
+
 ## 1.0.38
 
 `/book:progress` rechecks every open task against every merge there has been, not only the merges since its last run: one
