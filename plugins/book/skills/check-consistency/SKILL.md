@@ -1,9 +1,8 @@
 ---
 name: check-consistency
 description: >
-  Use when documents may disagree with each other: a rename, heavy doc edits, or a docs branch before its PR. Finds duplication, contradictions, terminology drift and missing links between docs, and
-  reports before changing anything. Not for docs against code
-  (book:check-docs) or bloat (book:trim).
+  Use when documents may disagree with each other: after a rename, heavy doc edits, or on a docs branch before
+  its PR. Not for docs against code (book:check-docs) or bloat (book:trim).
 allowed-tools: Read, Grep, Glob
 ---
 

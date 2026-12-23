@@ -2,9 +2,7 @@
 name: ship
 description: >
   In a Book repository, use when a reviewed branch is ready for its pull request — "/book:ship", "open the PR"
-  — or to answer review comments on it. Confirms a READY verdict for HEAD, runs the local CI, drafts the
-  description `book pr open` requires, and pushes and opens the PR only when asked in this turn. Never on a
-  protected branch; never approves, merges or declines.
+  — or to answer review comments on it. Not for the review itself (book:self-review).
 ---
 
 Takes a reviewed work branch to an opened pull request. The rules are the project's

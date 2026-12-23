@@ -1,10 +1,8 @@
 ---
 name: write-for
 description: >
-  Use when someone needs a short message for a named non-engineer — "write this up for the PM", "explain
-  it to the client", "a note for the QA lead". The answer first, at most five plain points, no
-  unexplained id or term. Drafts only; never sends. Not for docs in the repository or a build's release
-  notes.
+  Use when someone needs a short message for a named non-engineer — "write this up for the PM", "explain it to
+  the client", "a note for the QA lead". Not for docs in the repository or a build's release notes.
 allowed-tools: Read, Grep, Glob
 ---
 

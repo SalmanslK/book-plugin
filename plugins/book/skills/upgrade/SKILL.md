@@ -2,9 +2,7 @@
 name: upgrade
 description: >
   Use when a project's Book should move to a newer template release — "upgrade the Book", "take the new
-  release". Runs the drift report, stops on conflicts, applies what the project never changed, carries
-  the new settings by hand and verifies, then hands review and the pull request to /book:self-review and
-  /book:ship. Not for a new Book or verifying one (/book:setup).
+  release". Not for a new Book or verifying one (book:setup).
 allowed-tools: Read, Grep, Glob
 ---
 

@@ -1,10 +1,9 @@
 ---
 name: check-sources
 description: >
-  Use before trusting an FSD section, chasing a question or releasing, or when asked whether the
-  client's documents are current (the FSD and its comments, QA artifacts, Q&A, the release plan:
-  requirements/read-me.txt). `all` checks every live source and leads with UP TO DATE, STALE or COULD
-  NOT VERIFY. Not for carrying a change through the Book (book:sync-sources).
+  Use before trusting an FSD section, chasing a question or releasing, or when asked whether the client's
+  documents (FSD and comments, QA artifacts, Q&A, release plan) are current. Not for carrying a change through
+  the Book (book:sync-sources).
 ---
 
 > **One source or all of them.** Named sources (or the ones a question is about): the

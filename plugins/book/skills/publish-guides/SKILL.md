@@ -1,10 +1,8 @@
 ---
 name: publish-guides
 description: >
-  Use when the FE team needs the current guides on Drive — after a guide changes, or when the Drive copy
-  has drifted (missing, renamed or duplicated Docs). Publishes every guide in
-  docs/fe-integration-guides/ as a Google Doc, updating each in place so no link breaks. Not for writing
-  or correcting a guide (that happens in the repository) or for any other Doc.
+  Use when the FE team needs the current guides on Drive — after a guide changes, or when the Drive copy has
+  drifted (missing, renamed or duplicated Docs). Not for writing or correcting a guide, or for any other Doc.
 ---
 
 You are publishing **the repository's front-end integration guides to the FE team's Google Drive folder**.

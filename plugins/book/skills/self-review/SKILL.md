@@ -1,10 +1,8 @@
 ---
 name: self-review
 description: >
-  In a Book repository, use before committing or opening a pull request, or when asked to "review my branch",
-  to review everything that differs from the base branch against the team's checklist. Read-only: prints a
-  READY or NOT READY verdict and records it, which `book pr open` requires. For an open PR use
-  book:peer-review; for FSD traceability, book:fact-check.
+  In a Book repository, use before committing or opening a pull request, or when asked to "review my branch".
+  For an open PR use book:peer-review; for FSD traceability, book:fact-check.
 allowed-tools: Read, Grep, Glob
 ---
 

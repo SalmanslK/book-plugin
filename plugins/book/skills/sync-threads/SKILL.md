@@ -1,9 +1,8 @@
 ---
 name: sync-threads
 description: >
-  Use when the FSD's comment threads should catch up with the Book — "update the FSD comments", "chase
-  the BA", "sync the FSD threads with the open questions". Changes nothing before the person approves.
-  Not for reading answers in (/book:check-sources).
+  Use when the FSD's comment threads should catch up with the Book — "update the FSD comments", "chase the
+  BA", "sync the FSD threads with the open questions". Not for reading answers in (book:check-sources).
 argument-hint: "[a section, a thread or a question id to limit it to]"
 allowed-tools: Read, Grep, Glob
 ---

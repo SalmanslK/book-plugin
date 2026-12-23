@@ -1,10 +1,8 @@
 ---
 name: deploy
 description: >
-  Use when asked to deploy the backend API to DEV or QA ("deploy dev to QA", "redeploy DEV") over SSH,
-  where the Book has the deploy pack. DEV and QA only: refuse UAT, production or any other host, however
-  it is phrased. Gates on a local build and tests, verifies with a smoke test that offers keep or revert,
-  and reports; never commits, never prints a secret.
+  Use when asked to deploy the backend API to DEV or QA ("deploy dev to QA", "redeploy DEV") where the Book
+  has the deploy pack. DEV and QA only: refuse UAT, production or any other host, however it is phrased.
 disable-model-invocation: true
 ---
 

@@ -2,10 +2,9 @@
 name: fact-check
 allowed-tools: Read, Grep, Glob
 description: >
-  Use when asked whether the code matches the FSD, whether a plan captured everything it requires, or to
-  build the requirements record (the register in a 1.6 Book) — before a release, after a module is Built, or
-  `before-build`, to list the test each requirement owes. Not for a branch review (book:self-review) or
-  docs against code (book:check-docs).
+  Use when asked whether the code matches the FSD, whether a plan captured everything it requires, or to build
+  the requirements record — before a release, after a module is Built, or before-build. Not for a branch
+  review (book:self-review) or docs against code (book:check-docs).
 argument-hint: "[module | all | before-build <module>]"
 ---
 

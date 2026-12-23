@@ -1,9 +1,8 @@
 ---
 name: commit
 description: >
-  In a Book repository, use when the user asks to commit ("/book:commit", "commit this") on a work branch.
-  Reviews the branch first, stops on blockers, then commits in logical groups with short messages in the
-  project's style. Never on a protected branch.
+  In a Book repository, use when the user asks to commit ("/book:commit", "commit this"). Not for opening the
+  pull request (book:ship).
 ---
 
 Follow these steps exactly.

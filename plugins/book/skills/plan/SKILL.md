@@ -2,8 +2,7 @@
 name: plan
 description: >
   In a Book repository, use before a feature gets code — "plan the Invoices module", "start the plan for §7".
-  Starts the plan from docs/plans/_template.md: its FSD sections quoted, its project.md row, its Tasks in
-  build order. A gap becomes a question, never a guess. Not for a feature already planned (edit its plan).
+  Not for a feature already planned (edit its plan).
 argument-hint: <feature or FSD section>
 allowed-tools: Read, Grep, Glob
 ---

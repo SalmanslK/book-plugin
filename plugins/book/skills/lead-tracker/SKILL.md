@@ -2,8 +2,7 @@
 name: lead-tracker
 description: >
   Use when a project lead wants their private tracker created, updated, cleaned or read — "update my tracker",
-  "who owes us what", "what needs a Playwright check". Kept outside the repository. Not for the plans' task
-  statuses (book:progress).
+  "who owes us what", "what needs a Playwright check". Not for the plans' task statuses (book:progress).
 argument-hint: "[update | left | browser] [path to the tracker]"
 allowed-tools: Read, Grep, Glob
 ---

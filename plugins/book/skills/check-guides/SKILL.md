@@ -1,10 +1,9 @@
 ---
 name: check-guides
 description: >
-  Use when asked whether the FE integration guides are current — "are the FE guides up to date", "the
-  guide is wrong", before a QA build or /book:publish-guides. Checks every guide against
-  the contracts, the source and the ledgers; reports each CURRENT or STALE with evidence, then stops for
-  approval. Not for code against the FSD (/book:fact-check) or other docs (/book:check-docs).
+  Use when asked whether the FE integration guides are current — "are the FE guides up to date", "the guide is
+  wrong", before a QA build or /book:publish-guides. Not for code against the FSD (book:fact-check) or other
+  docs (book:check-docs).
 allowed-tools: Read, Grep, Glob
 ---
 
