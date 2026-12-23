@@ -1,8 +1,9 @@
 ---
 name: self-review
 description: >
-  In a Book repository, use before committing or opening a pull request, or when asked to "review my branch".
-  For an open PR use book:peer-review; for FSD traceability, book:fact-check.
+  In a Book repository, use to review a branch — everything that differs from the base branch — before
+  committing or opening its pull request: "review my branch", "is my branch ready for a PR". For an open PR use
+  book:peer-review; for FSD traceability, book:fact-check.
 allowed-tools: Read, Grep, Glob
 ---
 
