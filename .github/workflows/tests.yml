@@ -1,8 +1,13 @@
-# The plugin's tests and the skills check on Linux, macOS and Windows, on every push and pull request.
+# The plugin's tests and the skills check on Linux, macOS and Windows: on a pull request, on `main`, or started
+# by hand.
+# Not on a branch's or a tag's own push: that ran one commit twice, and GitHub cancels a Mac job that waits 15
+# minutes for a machine.
 name: tests
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
