@@ -2,6 +2,10 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.40
+
+Installs Book v1.7.40, the v1.7 plan's last two tasks: a project's own checks run in the pull request's checks through `[hooks] ci_extra`, without declining the Book's files (Book D97), and `check-requirements.py` holds the requirements register against the source in the local CI, the packs' CI files and `book verify`. `/book:upgrade` says what to carry by hand going to 1.7.40. No skill is added or removed.
+
 ## 1.0.39
 
 Each skill's description says only when to use it and what it is not for: the step summaries are gone, since a model can

@@ -127,6 +127,7 @@ From 1.6, on every upgrade:
   project's copy is `CHANGED` or a `CONFLICT`, delete its `permissions` block; a person keeps their own
   approvals in `.claude/settings.local.json`. A file settled by hand as other than the Book's copy is
   named by `--apply` (`CONFIRM ... settled by hand`): list it under `[book] declined` or `drift_accepted`.
+- **Going to 1.7.40.** A project that declined a pack's CI file adds its two new steps by hand (`python devtools/checks/check-requirements.py`, `sh devtools/checks/project-steps.sh ci_extra`); one that declined the pre-commit hook or `ci-local.sh` to run a check of its own moves that check to `[hooks] pre_commit_extra` or `ci_extra` and takes the Book's file back. With a register, run `check-requirements.py` once: a renamed test or an id no row has now fails the local CI. A `CHANGED` `.claude/settings.json` moves `ref` to `v1.0.40` by hand.
 - **Going to 1.7.39.** Nothing to carry by hand: the upgrade takes `book verify`'s N22 message and the tooling README into the files the project never changed. A `CHANGED` `.claude/settings.json` moves `ref` to `v1.0.39` by hand.
 - **Going to 1.7.38.** Nothing to carry by hand: the template is unchanged. A `CHANGED` `.claude/settings.json` moves `ref` to `v1.0.38` by hand.
 - **Going to 1.7.37.** Nothing to carry by hand: the template is unchanged. A `CHANGED` `.claude/settings.json` moves `ref` to `v1.0.37` by hand.

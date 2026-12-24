@@ -38,7 +38,7 @@ Nothing is guessed: an answer the person has not given stays an empty string, wh
 
 ### 0. A repository with no Book yet: the person fetches the Book
 
-**The Book release this plugin installs:** `v1.7.39`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `18823af893dd06968cb3a8dc45461f8d29ffef8c`, whose tree (the checksum of every file in it) is `690971eecf248c0b1b95196d7b2f85ab3f1c8ba5`. The copy is checked against both before anything in it runs.
+**The Book release this plugin installs:** `v1.7.40`, from `https://github.com/SalmanslK/book-boilerplate`, at commit `91244f43c61beba681d0f3bb378266b654e59bd4`, whose tree (the checksum of every file in it) is `4f50804e92954879d6c587f5fa4885e17238421c`. The copy is checked against both before anything in it runs.
 
 If `devtools/book.py` is there, the repository has a Book: go to step 1. If it is not, the Book's command
 comes from that release, once. **This session downloads nothing: the person fetches the release in their own
