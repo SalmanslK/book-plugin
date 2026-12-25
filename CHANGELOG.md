@@ -2,6 +2,10 @@
 
 What each release of the book plugin changed, and which Book template release needs it. The Book pins a release in its `.claude/settings.json` (`ref`); its manifest's `plugin_min` is the oldest it accepts.
 
+## 1.0.42
+
+Installs Book v1.7.42: the commit check reads a hyphenated credit (`Made-with: Cursor`) as attribution, as it reads "Made with" (Book D224). `/book:upgrade` says what changes going to 1.7.42. No skill is added or removed.
+
 ## 1.0.41
 
 Installs Book v1.7.41: the commit check lets through only an AI tool's own trailer, not any trailer that mentions a tool (Book D223). `/book:upgrade` says what changes going to 1.7.41. No skill is added or removed.
